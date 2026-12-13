@@ -112,6 +112,15 @@ export const MODULES: ModuleMeta[] = [
     blurb: "From indices and Z-scores to communality, eigenvalues, component loadings and saved SPSS scores.",
     chain: [1, 3, 4, 5, 6, 7, 8],
   },
+  {
+    slug: "which-test",
+    href: "/which-test",
+    number: "11",
+    title: "Which Test, When?",
+    short: "Which test",
+    blurb: "Levene, Welch, Tukey, Games–Howell, KMO and Bartlett: what each test answers and when to use it.",
+    chain: [4, 5, 6, 7],
+  },
 ];
 
 export const REVIEW_TOPICS = [
@@ -127,4 +136,5 @@ export const REVIEW_TOPICS = [
   { id: "variance", label: "Variance and residuals", href: "/variance#squares" },
   { id: "index", label: "Index and Cronbach's alpha", href: "/indices#try" },
   { id: "pca", label: "Principal components", href: "/pca#try" },
+  { id: "which-test", label: "Which test, when?", href: "/which-test#understand" },
 ] as const;

@@ -1,5 +1,5 @@
 /** Every public route. Deep links into these pages must keep working. */
-export const MODULE_ROUTES = ["/measurement", "/crosstabs", "/lazarsfeld", "/p-values", "/correlation", "/t-tests", "/anova", "/variance", "/indices"];
+export const MODULE_ROUTES = ["/measurement", "/crosstabs", "/lazarsfeld", "/p-values", "/correlation", "/t-tests", "/anova", "/variance", "/indices", "/which-test"];
 export const ROUTES = ["/", "/topics", ...MODULE_ROUTES, "/review", "/go-further", "/bonus/sopranos", "/about", "/privacy"];
 
 /** V3 laboratories integrated so far (src/content/curriculum/implemented-labs.ts) and the portfolio. */
