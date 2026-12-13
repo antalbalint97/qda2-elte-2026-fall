@@ -14,7 +14,7 @@
     "test:unit": "node --experimental-strip-types --disable-warning=ExperimentalWarning --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --import ./tests/unit/register.mjs --test tests/unit/*.test.ts",
     "test:e2e": "playwright test",
     "validate:reference": "python3 scripts/validation/reference.py",
-    "postinstall": "node scripts/copy-webr.mjs"
+    "postinstall": "node -e \"const f='scripts/copy-webr.mjs';if(require('fs').existsSync(f))import('./'+f)\""
   },
   "dependencies": {
     "@codemirror/commands": "6.10.0",
