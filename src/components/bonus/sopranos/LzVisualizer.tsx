@@ -17,25 +17,25 @@ const VIEWS: Record<View, { label: string; z: string; where: string; text: strin
     label: "Replication",
     z: "Finale episode",
     where: "Z is held constant, but it is not part of the story between X and Y.",
-    text: "Within finales and within ordinary episodes, the X–Y relationship looks the same as before. Controlling for Z changes nothing essential.",
+    text: "Within finales and within ordinary episodes, the X-Y relationship looks the same as before. Controlling for Z changes nothing essential.",
   },
   spec: {
     label: "Specification",
     z: "Finale episode",
-    where: "Z sets the conditions: it decides how strong the X–Y relationship is.",
-    text: "The X–Y relationship is strong in one category of Z and weak or absent in the other. Z specifies when the relationship holds.",
+    where: "Z sets the conditions: it decides how strong the X-Y relationship is.",
+    text: "The X-Y relationship is strong in one category of Z and weak or absent in the other. Z specifies when the relationship holds.",
   },
   expl: {
     label: "Explanation",
     z: "HBO policy change",
     where: "Z lives before X. It is antecedent: it influences both X and Y.",
-    text: "Z precedes X. When Z is held constant, the X–Y relationship weakens or disappears: it was produced by Z acting on both.",
+    text: "Z precedes X. When Z is held constant, the X-Y relationship weakens or disappears: it was produced by Z acting on both.",
   },
   interp: {
     label: "Interpretation",
     z: "Production budget",
     where: "Z lives between X and Y. It is intervening: X → Z → Y.",
-    text: "Z intervenes between X and Y. When Z is held constant, the X–Y relationship weakens or disappears: X works through Z.",
+    text: "Z intervenes between X and Y. When Z is held constant, the X-Y relationship weakens or disappears: X works through Z.",
   },
 };
 

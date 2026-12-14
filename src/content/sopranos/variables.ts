@@ -29,10 +29,10 @@ export const SOURCE_META: Record<Source, { label: string; text: string }> = {
 
 export const VARIABLES: VariableMeta[] = [
   { name: "episode_id", label: "Generic episode label (not a real episode)", values: "S1E01 … S6E11", level: "id", source: "synthetic" },
-  { name: "season", label: "Season", values: "1 – 6", level: "ordinal", source: "synthetic" },
-  { name: "episode_number", label: "Episode number within season", values: "1 – 13", level: "ordinal", source: "synthetic" },
+  { name: "season", label: "Season", values: "1 - 6", level: "ordinal", source: "synthetic" },
+  { name: "episode_number", label: "Episode number within season", values: "1 - 13", level: "ordinal", source: "synthetic" },
   { name: "runtime_minutes", label: "Runtime in minutes", values: "minutes", level: "scale", source: "synthetic" },
-  { name: "episode_rating", label: "Average audience rating", values: "0 – 10, one decimal", level: "scale", source: "synthetic" },
+  { name: "episode_rating", label: "Average audience rating", values: "0 - 10, one decimal", level: "scale", source: "synthetic" },
   { name: "tony_present", label: "Tony appears in the episode", values: "0 = no, 1 = yes", level: "nominal", source: "synthetic" },
   { name: "therapy_scene", label: "At least one therapy scene", values: "0 = no, 1 = yes", level: "nominal", source: "synthetic" },
   { name: "family_dinner_scene", label: "At least one family dinner scene", values: "0 = no, 1 = yes", level: "nominal", source: "synthetic" },
@@ -57,7 +57,7 @@ export const VARIABLES: VariableMeta[] = [
     source: "synthetic",
   },
   { name: "finale_episode", label: "Season finale", values: "0 = no, 1 = yes", level: "nominal", source: "synthetic" },
-  { name: "early_late", label: "Series period", values: "0 = seasons 1–3, 1 = seasons 4–6", level: "nominal", source: "synthetic" },
+  { name: "early_late", label: "Series period", values: "0 = seasons 1-3, 1 = seasons 4-6", level: "nominal", source: "synthetic" },
 ];
 
 export const SYNTHETIC_NOTICE =

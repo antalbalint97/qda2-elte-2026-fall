@@ -175,7 +175,7 @@ describe("ANOVA family vs SciPy / statsmodels", () => {
       close(row?.ci?.[1], ref.hi, 1e-6, "Tukey hi");
     }
   });
-  test("Games–Howell vs definition with scipy studentized_range", () => {
+  test("Games-Howell vs definition with scipy studentized_range", () => {
     const pw = R.pairwise(REF.welch.groups, "gameshowell");
     for (const ref of REF.gamesHowell) {
       const row = pw.rows.find((r) => r.i === ref.i && r.j === ref.j);
@@ -315,8 +315,8 @@ describe("PCA, eigen, reliability, probability, calculus", () => {
     assert.equal(C.gradientDescent((v) => v[0] ** 2, [1], 1.5, 200).diverged, true);
   });
   test("formatting is presentation-only and honest about undefined values", () => {
-    assert.equal(fmt(null), "—");
-    assert.equal(fmt(Number.NaN), "—");
+    assert.equal(fmt(null), "-");
+    assert.equal(fmt(Number.NaN), "-");
     assert.equal(fmtP(0.0004), "< .001");
     assert.equal(fmtP(0.0456), ".046");
   });

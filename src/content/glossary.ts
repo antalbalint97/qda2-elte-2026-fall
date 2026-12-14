@@ -1,15 +1,15 @@
 export const GLOSSARY = {
   zeroOrder: {
     term: "Zero-order relationship",
-    def: "The original bivariate X–Y relationship, before any control variable is introduced (the two-dimensional crosstab).",
+    def: "The original bivariate X-Y relationship, before any control variable is introduced (the two-dimensional crosstab).",
   },
   partial: {
     term: "Partial relationship",
-    def: "The X–Y relationship within one category of the control variable Z. Each partial table holds Z constant.",
+    def: "The X-Y relationship within one category of the control variable Z. Each partial table holds Z constant.",
   },
   control: {
     term: "Control variable (Z)",
-    def: "A third variable held constant by splitting the data into its categories, so we can see whether the X–Y relationship changes.",
+    def: "A third variable held constant by splitting the data into its categories, so we can see whether the X-Y relationship changes.",
   },
   antecedent: {
     term: "Antecedent variable",

@@ -1,6 +1,6 @@
 // Model Diagnostics Studio model: four seeded Anscombe-like scenarios (as the prototype) plus a collinear pair,
 // point edits, an optional second predictor correlated with x, and the diagnostics of engine ols(): leverage,
-// studentised residuals, Cook's D, HC3 and VIF, with the Koenker (studentised) Breusch–Pagan test added here.
+// studentised residuals, Cook's D, HC3 and VIF, with the Koenker (studentised) Breusch-Pagan test added here.
 import { chi2Sf } from "@/lib/engine/distributions";
 import { ols, type OlsResult } from "@/lib/engine/regression";
 import { sum } from "@/lib/engine/numeric";
@@ -53,7 +53,7 @@ export interface BreuschPagan {
   df: number;
   p: number;
 }
-/** Koenker's studentised Breusch–Pagan test: n·R² of e² regressed on the predictors (statsmodels default). */
+/** Koenker's studentised Breusch-Pagan test: n·R² of e² regressed on the predictors (statsmodels default). */
 export function breuschPagan(X: readonly (readonly number[])[], resid: readonly number[]): BreuschPagan | null {
   const e2 = resid.map((e) => e * e);
   const aux = ols(X, e2, undefined, { vif: false });

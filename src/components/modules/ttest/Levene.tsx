@@ -17,7 +17,7 @@ export function Levene() {
       <div className="space-y-4">
         <p className="text-sm leading-relaxed text-muted">
           <Term k="levene">Levene&apos;s test</Term> asks whether the group variances can be treated as equal. It does not
-          test your hypothesis; it only tells you which row to read.
+          test your hypothesis, it only tells you which row to read.
         </p>
         <Segmented
           label="Levene's Sig."

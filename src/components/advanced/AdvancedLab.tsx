@@ -111,7 +111,7 @@ function Residuals() {
   const result = chiSquareTest(OBS);
   const rowTotals = OBS.map((r) => r.reduce((a, b) => a + b, 0));
   const colTotals = OBS[0].map((_, j) => OBS.reduce((s, r) => s + r[j], 0));
-  const labels = ["18–29", "30–49", "50+"];
+  const labels = ["18-29", "30-49", "50+"];
 
   const asr = OBS.map((row, i) =>
     row.map((o, j) => {
@@ -176,7 +176,7 @@ function Residuals() {
           </div>
           <div className="rounded-2xl border border-warn/30 bg-warn-soft p-5 text-sm leading-relaxed text-muted">
             <strong className="text-ink">±1.96 is a heuristic, not a magic switch.</strong> An adjusted standardized residual
-            near zero means observed ≈ expected. Large positive values mean more cases than expected; large negative values
+            near zero means observed ≈ expected. Large positive values mean more cases than expected, large negative values
             mean fewer. Looking across many cells creates a multiple-comparisons issue, so do not label every positive or
             negative residual “important.”
           </div>
@@ -187,10 +187,10 @@ function Residuals() {
 }
 
 const AGE_ROWS = [
-  ["18–29", 55, 45],
-  ["30–39", 40, 60],
-  ["40–49", 42, 58],
-  ["50–59", 30, 70],
+  ["18-29", 55, 45],
+  ["30-39", 40, 60],
+  ["40-49", 42, 58],
+  ["50-59", 30, 70],
   ["60+", 18, 82],
 ] as const;
 
@@ -385,7 +385,7 @@ function PreGamma() {
         </div>
         <div className="rounded-2xl border border-line bg-surface p-5 sm:p-6">
           <p className="font-semibold text-ink">Gamma = direction among ordered pairs</p>
-          <p className="mt-2 text-sm leading-relaxed text-muted">For ordinal variables, concordant pairs move in the same direction; discordant pairs move in opposite directions.</p>
+          <p className="mt-2 text-sm leading-relaxed text-muted">For ordinal variables, concordant pairs move in the same direction, discordant pairs move in opposite directions.</p>
           <div className="mt-5 space-y-4">
             <Slider label="Concordant pairs" value={c} min={0} max={100} onChange={setC} />
             <Slider label="Discordant pairs" value={d} min={0} max={100} onChange={setD} />
@@ -404,7 +404,7 @@ function PreGamma() {
 const CHOOSER = {
   nominal: { label: "Nominal × nominal", answer: "Cramer’s V", extra: "Lambda can be useful if prediction is substantively meaningful." },
   ordinal: { label: "Ordinal × ordinal", answer: "Gamma / Spearman", extra: "Choose based on the data structure and whether the question is about ordered association or ranks." },
-  scale: { label: "Scale × scale", answer: "Pearson / Spearman", extra: "Pearson targets linear association; Spearman targets monotonic rank association." },
+  scale: { label: "Scale × scale", answer: "Pearson / Spearman", extra: "Pearson targets linear association, Spearman targets monotonic rank association." },
 } as const;
 
 function MeasureChooser() {
@@ -442,7 +442,7 @@ function MeasureChooser() {
           {challenge && (
             <p className={`mt-4 rounded-lg p-3 text-sm leading-relaxed ${challenge === "CHISQ + PHI/Cramer’s V" ? "bg-pos-soft text-pos" : "bg-neg-soft text-neg"}`}>
               {challenge === "CHISQ + PHI/Cramer’s V"
-                ? "Yes. χ² tests independence; Cramer’s V describes strength. Lambda needs a prediction question, and Gamma requires substantive ordinality."
+                ? "Yes. χ² tests independence, Cramer’s V describes strength. Lambda needs a prediction question, and Gamma requires substantive ordinality."
                 : "Not quite. Do not report a measure only because SPSS produced it. Justify each statistic from measurement level and research question."}
             </p>
           )}
@@ -512,7 +512,7 @@ function PValueDeep() {
               <div className="pb-1 text-sm text-muted">empirical p ≈ {sim.empirical.toFixed(3)}</div>
             </div>
             <p className="mt-4 text-sm leading-relaxed text-muted">
-              Larger effect usually lowers p; larger N usually lowers p; larger noise usually raises p. But <strong className="text-ink">p is not effect size</strong>.
+              Larger effect usually lowers p, larger N usually lowers p, larger noise usually raises p. But <strong className="text-ink">p is not effect size</strong>.
               Pair χ² with Cramer’s V, t-tests with Cohen’s d / Hedges’ g, while correlation r already carries strength information.
             </p>
           </div>

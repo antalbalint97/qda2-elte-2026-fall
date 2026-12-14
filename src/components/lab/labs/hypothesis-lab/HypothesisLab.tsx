@@ -319,7 +319,7 @@ export default function HypothesisLab(props: LabProps) {
             <AccessibleVisualization
               viewBox="0 0 760 260"
               summary={`${t.sim}: ${beyond}/500, p̂ = ${fmt(beyond / 500, 3)}, p = ${fmtP(p)}`}
-              table={{ caption: t.sim, columns: ["t", lang === "hu" ? "darab" : "count"], rows: counts.map((k, i) => [`${fmt(-5 + i * bw, 2)}–${fmt(-5 + (i + 1) * bw, 2)}`, k]) }}
+              table={{ caption: t.sim, columns: ["t", lang === "hu" ? "darab" : "count"], rows: counts.map((k, i) => [`${fmt(-5 + i * bw, 2)}-${fmt(-5 + (i + 1) * bw, 2)}`, k]) }}
             >
               {dens.map((d, i) => {
                 const mid = -5 + (i + 0.5) * bw;

@@ -233,11 +233,11 @@ export const SCENARIOS: Scenario[] = [
       [60, 63],
     ],
     zType: "inter",
-    zTypeWhy: "Gender is fixed first; working hours are a later outcome that is in turn related to income: X → Z → Y.",
+    zTypeWhy: "Gender is fixed first, working hours are a later outcome that is in turn related to income: X → Z → Y.",
     change: "weakens",
     pattern: "interp",
     conclusion:
-      "Within part-time and within full-time workers the gender gap shrinks to about 3 points. In this example the gap operates largely through working hours: interpretation. (In real data a gap often remains; then the interpretation is partial.)",
+      "Within part-time and within full-time workers the gender gap shrinks to about 3 points. In this example the gap operates largely through working hours: interpretation. (In real data a gap often remains, then the interpretation is partial.)",
   },
   {
     id: "s6",
@@ -351,7 +351,7 @@ export const SCENARIOS: Scenario[] = [
     change: "weakens",
     pattern: "expl",
     conclusion:
-      "Within education groups the reading gap shrinks to 2–3 points: the zero-order association is explained by education.",
+      "Within education groups the reading gap shrinks to 2-3 points: the zero-order association is explained by education.",
   },
 ];
 
@@ -367,7 +367,7 @@ export function patternWhy(picked: Pattern, correct: Pattern): string {
   if (correct === "spec")
     return picked === "rep"
       ? "Replication needs the relationship to be similar in every partial table. Here it is strong in one category of Z and weak in the other."
-      : "The relationship does not weaken in every partial table; it remains in one subgroup. When it differs by subgroup, the pattern is specification.";
+      : "The relationship does not weaken in every partial table, it remains in one subgroup. When it differs by subgroup, the pattern is specification.";
   return picked === "rep"
     ? "Replication would mean the relationship survives control. Here it almost disappears in every partial table."
     : "Specification means the relationship differs between subgroups. Here it weakens in all of them.";

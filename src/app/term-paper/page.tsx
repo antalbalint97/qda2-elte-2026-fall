@@ -53,7 +53,7 @@ const MAP: string[][] = [
   ["Introduction", "1. Introduction: topic and research questions"],
   ["Theoretical background, hypothesis", "2. Hypotheses and their justification"],
   ["Data and methods", "3. Data and variables, including the principal component"],
-  ["Findings (Tables 1–3, Figure 1)", "4. Cross-tabulation results · 5. ANOVA results"],
+  ["Findings (Tables 1-3, Figure 1)", "4. Cross-tabulation results · 5. ANOVA results"],
   ["Discussion and conclusion", "6. Conclusion and limitations"],
 ];
 
@@ -79,7 +79,7 @@ export default function Page() {
       <p className="mt-4 text-lg leading-relaxed text-muted">
         Your final term paper should read like a short empirical journal article. Our model is the paper we discussed in
         class: Fodor, É., Gregor, A., Koltai, J. and Kováts, E. (2021) ‘The impact of COVID-19 on the gender division of
-        childcare work in Hungary’, <em>European Societies</em>, 23(S1), S95–S110, doi:10.1080/14616696.2020.1817522.
+        childcare work in Hungary’, <em>European Societies</em>, 23(S1), S95-S110, doi:10.1080/14616696.2020.1817522.
       </p>
       <div className="mt-6 flex flex-wrap gap-3">
         <a href={PDF} download className="rounded-lg bg-accent px-4 py-2 text-sm font-semibold text-accent-ink hover:opacity-90">
@@ -180,8 +180,7 @@ export default function Page() {
         <Section id="tables" title="Tables">
           <p>
             Put your own tables in the paper, numbered and titled, and refer to each in the text. Never paste raw SPSS
-            output. Every table needs a source line, e.g. <em>Source: ESS Round X, Hungary, own calculation; weighted;
-            N = …</em>
+            output. Every table needs a source line, e.g. <em>Source: ESS Round X, Hungary, own calculation, weighted, N = …</em>
           </p>
           <ul className="list-disc space-y-1 pl-5">
             <li><strong>Table 1.</strong> Variables used: ESS item, role, categories after recoding, valid N.</li>
@@ -193,15 +192,15 @@ export default function Page() {
         </Section>
 
         <Section id="words" title="Writing a result in words">
-          <p>Give the finding first, then the number that supports it. The numbers below are invented; they only show the format.</p>
+          <p>Give the finding first, then the number that supports it. The numbers below are invented, they only show the format.</p>
           <ul className="list-disc space-y-2 pl-5">
             <li>
               <em>Respondents in poor health were twice as likely to be dissatisfied with their lives as those in good
-              health (38% vs 19%; χ²(4) = 52.3, p &lt; .001, Cramér’s V = .17).</em>
+              health (38% vs 19%, χ²(4) = 52.3, p &lt; .001, Cramér’s V = .17).</em>
             </li>
             <li>
               <em>Levene’s test indicated unequal variances (p = .002), so we report Welch’s test: the mean scores differed
-              between groups (Welch F(2, 512.4) = 14.6, p &lt; .001; η² = .03).</em>
+              between groups (Welch F(2, 512.4) = 14.6, p &lt; .001, η² = .03).</em>
             </li>
           </ul>
           <p>Always add the substantive meaning: a significant result can still be a small effect.</p>

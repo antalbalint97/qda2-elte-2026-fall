@@ -120,20 +120,20 @@ export default function AnovaStudio(props: LabProps) {
     rows = [r("A", tw.A), r("B", tw.B), r("A × B", tw.AB), ["Within", fmt(tw.within.ss, 1), tw.within.df, fmt(tw.within.ms, 2), "", ""], ["Total", fmt(tw.sst, 1), tw.A.df + tw.B.df + tw.AB.df + tw.within.df, "", "", ""]];
     tableNote = tw.method;
   } else if (rm && rmA) {
-    head = ["", "SS", "df", "MS", "F", "p", "p (G–G)"];
+    head = ["", "SS", "df", "MS", "F", "p", "p (G-G)"];
     rows = [
-      [lang === "hu" ? "Feltétel" : "Conditions", fmt(rmA.ssCond, 1), rmA.dfCond, fmt(rmA.ssCond / rmA.dfCond, 2), fmt(rmA.F, 3), fmtP(rmA.p), rmA.pGG === null ? "—" : fmtP(rmA.pGG)],
+      [lang === "hu" ? "Feltétel" : "Conditions", fmt(rmA.ssCond, 1), rmA.dfCond, fmt(rmA.ssCond / rmA.dfCond, 2), fmt(rmA.F, 3), fmtP(rmA.p), rmA.pGG === null ? "-" : fmtP(rmA.pGG)],
       [lang === "hu" ? "Személyek" : "Subjects", fmt(rmA.ssSubj, 1), rmA.n - 1, fmt(rmA.ssSubj / (rmA.n - 1), 2), "", "", ""],
       [lang === "hu" ? "Hiba" : "Error", fmt(rmA.ssErr, 1), rmA.dfErr, fmt(rmA.ssErr / rmA.dfErr, 2), "", "", ""],
       ["Total", fmt(rmA.sst, 1), rmA.n * rmA.k - 1, "", "", "", ""],
     ];
-    tableNote = (rmA.reason ? rmA.reason + " · " : "") + (rmA.epsGG === null ? "" : `Greenhouse–Geisser ε = ${fmt(rmA.epsGG, 3)}`);
+    tableNote = (rmA.reason ? rmA.reason + " · " : "") + (rmA.epsGG === null ? "" : `Greenhouse-Geisser ε = ${fmt(rmA.epsGG, 3)}`);
   } else {
     rows = [
       ["Between", fmt(a.ssb, 1), a.dfB, fmt(a.msb, 2), fmt(a.F, 3), fmtP(a.p)],
       ["Within", fmt(a.ssw, 1), a.dfW, fmt(a.msw, 2), "", ""],
       ["Total", fmt(a.sst, 1), a.dfB + a.dfW, "", "", ""],
-      ["Welch", "", welch.df2 === null ? "—" : fmt(welch.df2, 1), "", fmt(welch.F, 3), fmtP(welch.p)],
+      ["Welch", "", welch.df2 === null ? "-" : fmt(welch.df2, 1), "", fmt(welch.F, 3), fmtP(welch.p)],
     ];
     tableNote = a.zeroWithin ? t.noWithin : a.tooSmall ? t.tooSmall : welch.method;
   }
@@ -146,26 +146,26 @@ export default function AnovaStudio(props: LabProps) {
       { label: "F_B · p", value: `${fmt(tw.B.F, 2)} · ${fmtP(tw.B.p)}` },
       { label: "F_A×B · p", value: `${fmt(tw.AB.F, 2)} · ${fmtP(tw.AB.p)}`, tone: "residual" },
       { label: "partial η² (A, B, A×B)", value: `${fmt(tw.A.eta2p, 2)}, ${fmt(tw.B.eta2p, 2)}, ${fmt(tw.AB.eta2p, 2)}`, tone: "model" },
-      { label: t.grandMean, value: tw.grand ?? "—", digits: 2 },
+      { label: t.grandMean, value: tw.grand ?? "-", digits: 2 },
     ];
   } else if (rm && rmA) {
     readouts = [
-      { label: `F (${rmA.dfCond}, ${rmA.dfErr})`, value: rmA.F ?? "—", digits: 3 },
+      { label: `F (${rmA.dfCond}, ${rmA.dfErr})`, value: rmA.F ?? "-", digits: 3 },
       { label: "p", value: fmtP(rmA.p), tone: rmA.p !== null && rmA.p < 0.05 ? "residual" : undefined },
-      { label: "partial η²", value: rmA.eta2p ?? "—", digits: 3, tone: "model" },
-      { label: "ε (G–G) · p", value: rmA.epsGG === null ? "—" : `${fmt(rmA.epsGG, 3)} · ${fmtP(rmA.pGG)}` },
+      { label: "partial η²", value: rmA.eta2p ?? "-", digits: 3, tone: "model" },
+      { label: "ε (G-G) · p", value: rmA.epsGG === null ? "-" : `${fmt(rmA.epsGG, 3)} · ${fmtP(rmA.pGG)}` },
       { label: lang === "hu" ? "egyszempontos F · p" : "one-way F · p", value: `${fmt(a.F, 2)} · ${fmtP(a.p)}`, tone: "muted" },
       { label: t.grandMean, value: rmA.grand, digits: 2 },
     ];
   } else {
     readouts = [
-      { label: `F (${a.dfB}, ${a.dfW})`, value: a.F ?? "—", digits: 3 },
+      { label: `F (${a.dfB}, ${a.dfW})`, value: a.F ?? "-", digits: 3 },
       { label: "p", value: fmtP(a.p), tone: omnibusSig ? "residual" : undefined },
-      { label: "η²", value: a.eta2 ?? "—", digits: 3, tone: "model" },
-      { label: "ω²", value: om ?? "—", digits: 3, tone: "model" },
-      { label: "Welch F · df₂ · p", value: welch.F === null ? "—" : `${fmt(welch.F, 2)} · ${fmt(welch.df2, 1)} · ${fmtP(welch.p)}` },
-      { label: "F crit (α = .05)", value: a.dfW > 0 ? fQuantile(0.95, a.dfB, a.dfW) : "—", digits: 3 },
-      { label: t.grandMean, value: a.grand ?? "—", digits: 2 },
+      { label: "η²", value: a.eta2 ?? "-", digits: 3, tone: "model" },
+      { label: "ω²", value: om ?? "-", digits: 3, tone: "model" },
+      { label: "Welch F · df₂ · p", value: welch.F === null ? "-" : `${fmt(welch.F, 2)} · ${fmt(welch.df2, 1)} · ${fmtP(welch.p)}` },
+      { label: "F crit (α = .05)", value: a.dfW > 0 ? fQuantile(0.95, a.dfB, a.dfW) : "-", digits: 3 },
+      { label: t.grandMean, value: a.grand ?? "-", digits: 2 },
       ...(pw ? [{ label: t.sigPairs, value: `${pw.rows.filter((r) => r.p !== null && r.p < 0.05).length} / ${pw.rows.length}`, tone: "residual" as const }] : []),
     ];
   }
@@ -195,7 +195,7 @@ export default function AnovaStudio(props: LabProps) {
   const pick = (k2: AnovaPreset) => setMany({ preset: k2, groups: [], sep: 0, spread: 1 });
   const demos: TeachDemo[] = [
     { title: t.presets.null, note: t.insight.oneway, apply: () => setMany({ design: "oneway", preset: "null", groups: [], sep: 0, spread: 1 }) },
-    { title: t.presets.unequal, note: lang === "hu" ? "Eltérő szórások: hasonlítsd a Welch F-et a klasszikushoz, és válts Games–Howellre." : "Unequal spreads: compare Welch F with the classical F, then switch to Games–Howell.", apply: () => setMany({ design: "oneway", k: 5, preset: "unequal", groups: [], correction: "gameshowell", sep: 0, spread: 1 }) },
+    { title: t.presets.unequal, note: lang === "hu" ? "Eltérő szórások: hasonlítsd a Welch F-et a klasszikushoz, és válts Games-Howellre." : "Unequal spreads: compare Welch F with the classical F, then switch to Games-Howell.", apply: () => setMany({ design: "oneway", k: 5, preset: "unequal", groups: [], correction: "gameshowell", sep: 0, spread: 1 }) },
     { title: t.presets.interaction, note: t.insight.twoway, apply: () => setMany({ design: "twoway", preset: "interaction", groups: [], sep: 0, spread: 1 }) },
     { title: t.rm, note: t.insight.rm, apply: () => setMany({ design: "rm", k: 3, preset: "base", groups: [], sep: 0, spread: 1 }) },
   ];
@@ -242,8 +242,8 @@ export default function AnovaStudio(props: LabProps) {
       method={two && tw ? tw.method : rm && rmA ? rmA.method : `F, p: one-way ANOVA · ${welch.method}${pw?.rows[0] ? " · " + pw.rows[0].method : ""}`}
       validation={
         lang === "hu"
-          ? "F, Welch, Tukey, Games–Howell, kétszempontos SS: SciPy/statsmodels; ismételt mérés és G–G: alap R (tests/unit)"
-          : "F, Welch, Tukey, Games–Howell, two-way SS: SciPy/statsmodels; repeated measures and G–G: base R (tests/unit)"
+          ? "F, Welch, Tukey, Games-Howell, kétszempontos SS: SciPy/statsmodels, ismételt mérés és G-G: alap R (tests/unit)"
+          : "F, Welch, Tukey, Games-Howell, two-way SS: SciPy/statsmodels, repeated measures and G-G: base R (tests/unit)"
       }
       toolbar={
         <ChoiceControl<AnovaDesign>
@@ -277,7 +277,7 @@ export default function AnovaStudio(props: LabProps) {
           onPointerMove={drag.move}
           onPointerUp={drag.end}
           viewBox="0 0 760 410"
-          summary={`${t.title}: ${groups.map((g, j) => `${label(j)} ${t.mean} ${fmt(cols[j].m, 1)}, SD ${fmt(cols[j].sd, 1)}`).join("; ")}. ${live}`}
+          summary={`${t.title}: ${groups.map((g, j) => `${label(j)} ${t.mean} ${fmt(cols[j].m, 1)}, SD ${fmt(cols[j].sd, 1)}`).join(", ")}. ${live}`}
           table={{ caption: t.title, columns: [rm ? t.subject : "#", ...groups.map((_, j) => label(j))], rows: Array.from({ length: N_PER_GROUP }, (_, i) => [i + 1, ...groups.map((g) => g[i])]) }}
         >
           {[0, 25, 50, 75, 100].map((v) => (
@@ -385,11 +385,11 @@ export default function AnovaStudio(props: LabProps) {
               ) : (
                 <AccessibleVisualization
                   viewBox={`0 0 420 ${fy(prs.length) + 16}`}
-                  summary={`${t.pairs}: ${prs.map((r) => `${label(r.i)}−${label(r.j)} ${fmt(r.diff, 1)}, p ${fmtP(r.p)}`).join("; ")}`}
+                  summary={`${t.pairs}: ${prs.map((r) => `${label(r.i)}−${label(r.j)} ${fmt(r.diff, 1)}, p ${fmtP(r.p)}`).join(", ")}`}
                   table={{
                     caption: t.pairs,
                     columns: ["", "diff", "95 % CI", "p"],
-                    rows: prs.map((r) => [`${label(r.i)}−${label(r.j)}`, fmt(r.diff, 2), r.ci ? `[${fmt(r.ci[0], 2)}, ${fmt(r.ci[1], 2)}]` : "—", fmtP(r.p)]),
+                    rows: prs.map((r) => [`${label(r.i)}−${label(r.j)}`, fmt(r.diff, 2), r.ci ? `[${fmt(r.ci[0], 2)}, ${fmt(r.ci[1], 2)}]` : "-", fmtP(r.p)]),
                   }}
                 >
                   <line x1={FX(0)} x2={FX(0)} y1={8} y2={fy(prs.length) - 8} stroke="var(--border-strong)" />
@@ -469,7 +469,7 @@ export default function AnovaStudio(props: LabProps) {
                 const inter = m[3] - m[1] - (m[2] - m[0]);
                 return (
                   <p className="text-sm text-ink">
-                    {t.interactionContrast.replace("{v}", fmt(inter, 1))} — {Math.abs(inter) < 3 ? t.parallel : t.notParallel}
+                    {t.interactionContrast.replace("{v}", fmt(inter, 1))} - {Math.abs(inter) < 3 ? t.parallel : t.notParallel}
                   </p>
                 );
               })()}

@@ -43,7 +43,7 @@ export function SampleSizeDemo() {
               { x: XBAR, label: "observed mean 64", tone: "accent" },
             ]}
             xLabel="Sample means we would expect if H₀ were true (sampling distribution)"
-            ariaLabel={`Sampling distribution under H0 for N = ${n}; p ${formatP(p)}`}
+            ariaLabel={`Sampling distribution under H0 for N = ${n}, p ${formatP(p)}`}
           />
           <div className="mt-4">
             <Slider

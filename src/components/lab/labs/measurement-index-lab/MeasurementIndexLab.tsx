@@ -113,25 +113,25 @@ export default function MeasurementIndexLab(props: LabProps) {
 
   const g = Number(guess.replace(",", "."));
   const hasGuess = guess.trim() !== "" && Number.isFinite(g);
-  const alphaTxt = cr.alpha === null ? "—" : showAlpha ? fmt(cr.alpha, 3) : "?";
+  const alphaTxt = cr.alpha === null ? "-" : showAlpha ? fmt(cr.alpha, 3) : "?";
   const sk = skewness(index);
   const readouts: Readout[] =
     P.view === "atten" && att
       ? [
-          { label: t.rTrue, value: att.rTrue === null ? "—" : fmt(att.rTrue, 3), tone: "model" },
-          { label: t.rObs, value: att.rObs === null ? "—" : fmt(att.rObs, 3), tone: "residual" },
+          { label: t.rTrue, value: att.rTrue === null ? "-" : fmt(att.rTrue, 3), tone: "model" },
+          { label: t.rObs, value: att.rObs === null ? "-" : fmt(att.rObs, 3), tone: "residual" },
           { label: t.rho, value: fmt(att.rho, 3) },
-          { label: t.pred, value: att.predicted === null ? "—" : fmt(att.predicted, 3), tone: "explained" },
-          { label: t.alphas, value: `${att.alphaClean === null ? "—" : fmt(att.alphaClean, 3)} → ${att.alphaNoisy === null ? "—" : fmt(att.alphaNoisy, 3)}` },
+          { label: t.pred, value: att.predicted === null ? "-" : fmt(att.predicted, 3), tone: "explained" },
+          { label: t.alphas, value: `${att.alphaClean === null ? "-" : fmt(att.alphaClean, 3)} → ${att.alphaNoisy === null ? "-" : fmt(att.alphaNoisy, 3)}` },
         ]
       : [
           { label: t.k, value: String(k) },
           { label: t.alpha, value: alphaTxt, tone: cr.alpha !== null && showAlpha ? (cr.alpha < 0.7 ? "attention" : "explained") : "muted", note: showAlpha ? undefined : t.hidden },
-          { label: t.std, value: cr.standardized === null || !showAlpha ? (showAlpha ? "—" : "?") : fmt(cr.standardized, 3) },
-          { label: t.rbar, value: cr.avgInterItemR === null ? "—" : fmt(cr.avgInterItemR, 3) },
-          { label: t.idxMean, value: n ? `${fmt(mean(index) as number, 2)} · ${fmt(Math.sqrt(sum(index.map((v) => (v - (mean(index) as number)) ** 2)) / (n - 1)), 2)}` : "—" },
+          { label: t.std, value: cr.standardized === null || !showAlpha ? (showAlpha ? "-" : "?") : fmt(cr.standardized, 3) },
+          { label: t.rbar, value: cr.avgInterItemR === null ? "-" : fmt(cr.avgInterItemR, 3) },
+          { label: t.idxMean, value: n ? `${fmt(mean(index) as number, 2)} · ${fmt(Math.sqrt(sum(index.map((v) => (v - (mean(index) as number)) ** 2)) / (n - 1)), 2)}` : "-" },
           { label: t.catSizes, value: sizes.join(" / ") },
-          { label: t.skew, value: sk ? fmt(sk.g1, 2) : "—" },
+          { label: t.skew, value: sk ? fmt(sk.g1, 2) : "-" },
         ];
   const live = t.live.replace("{a}", alphaTxt);
 
@@ -179,7 +179,7 @@ export default function MeasurementIndexLab(props: LabProps) {
                       </label>
                       {row && (
                         <span className={row.corrected !== null && row.corrected < 0.3 ? "font-mono text-attention-ink" : "font-mono text-muted"}>
-                          r_it {row.corrected === null ? "—" : fmt(row.corrected, 2)}
+                          r_it {row.corrected === null ? "-" : fmt(row.corrected, 2)}
                         </span>
                       )}
                     </div>
@@ -299,10 +299,10 @@ export default function MeasurementIndexLab(props: LabProps) {
                           {it.names[i]}
                           {P.reverse.includes(it.names[i]) ? " (R)" : ""}
                         </td>
-                        <td className="py-1 text-right">{row?.mean == null ? "—" : fmt(row.mean, 2)}</td>
-                        <td className="py-1 text-right">{row?.sd == null ? "—" : fmt(row.sd, 2)}</td>
-                        <td className={row?.corrected != null && row.corrected < 0.3 ? "py-1 text-right text-attention-ink" : "py-1 text-right"}>{row?.corrected == null ? "—" : fmt(row.corrected, 3)}</td>
-                        <td className="py-1 text-right">{row?.alphaIfDeleted == null || !showAlpha ? (showAlpha ? "—" : "?") : fmt(row.alphaIfDeleted, 3)}</td>
+                        <td className="py-1 text-right">{row?.mean == null ? "-" : fmt(row.mean, 2)}</td>
+                        <td className="py-1 text-right">{row?.sd == null ? "-" : fmt(row.sd, 2)}</td>
+                        <td className={row?.corrected != null && row.corrected < 0.3 ? "py-1 text-right text-attention-ink" : "py-1 text-right"}>{row?.corrected == null ? "-" : fmt(row.corrected, 3)}</td>
+                        <td className="py-1 text-right">{row?.alphaIfDeleted == null || !showAlpha ? (showAlpha ? "-" : "?") : fmt(row.alphaIfDeleted, 3)}</td>
                       </tr>
                     );
                   })}
@@ -321,8 +321,8 @@ export default function MeasurementIndexLab(props: LabProps) {
               onPointerMove={drag.move}
               onPointerUp={drag.end}
               viewBox="0 0 740 260"
-              summary={`${t.hist}: c₁ = ${fmt(c[0], 2)}, c₂ = ${fmt(c[1], 2)}; ${t.cats.low} ${sizes[0]}, ${t.cats.mid} ${sizes[1]}, ${t.cats.high} ${sizes[2]} of ${n}.`}
-              table={{ caption: t.catTable, columns: ["", "n", "%"], rows: (["low", "mid", "high"] as const).map((key, j) => [t.cats[key], sizes[j], n ? fmt((100 * sizes[j]) / n, 1) : "—"]) }}
+              summary={`${t.hist}: c₁ = ${fmt(c[0], 2)}, c₂ = ${fmt(c[1], 2)}, ${t.cats.low} ${sizes[0]}, ${t.cats.mid} ${sizes[1]}, ${t.cats.high} ${sizes[2]} of ${n}.`}
+              table={{ caption: t.catTable, columns: ["", "n", "%"], rows: (["low", "mid", "high"] as const).map((key, j) => [t.cats[key], sizes[j], n ? fmt((100 * sizes[j]) / n, 1) : "-"]) }}
             >
               {counts.map((cnt, i) => {
                 const x0 = lo + ((hi - lo) * i) / BINS;
@@ -384,7 +384,7 @@ export default function MeasurementIndexLab(props: LabProps) {
           <div className="grid gap-4 lg:grid-cols-2">
             <section>
               <h2 className="text-xs font-semibold uppercase tracking-wider text-muted">{t.attenScatter}</h2>
-              <AccessibleVisualization viewBox="0 0 360 260" summary={`${t.attenScatter}: r = ${att.rObs === null ? "—" : fmt(att.rObs, 3)} (σ_e = ${fmt(P.errorSD, 1)}).`}>
+              <AccessibleVisualization viewBox="0 0 360 260" summary={`${t.attenScatter}: r = ${att.rObs === null ? "-" : fmt(att.rObs, 3)} (σ_e = ${fmt(P.errorSD, 1)}).`}>
                 {ax.map((v, i) => (
                   <circle key={i} cx={SX(v)} cy={SY(ay[i])} r={3} fill="var(--data)" fillOpacity={0.6} />
                 ))}
@@ -392,7 +392,7 @@ export default function MeasurementIndexLab(props: LabProps) {
                   {t.noisy} (σ_e = {fmt(P.errorSD, 1)})
                 </text>
                 <text x={44} y={14} fontSize={10} fill="var(--muted)">
-                  {t.crit} · r = {att.rObs === null ? "—" : fmt(att.rObs, 3)}
+                  {t.crit} · r = {att.rObs === null ? "-" : fmt(att.rObs, 3)}
                 </text>
               </AccessibleVisualization>
             </section>
@@ -400,7 +400,7 @@ export default function MeasurementIndexLab(props: LabProps) {
               <h2 className="text-xs font-semibold uppercase tracking-wider text-muted">{t.attenCurve}</h2>
               <AccessibleVisualization
                 viewBox="0 0 360 260"
-                summary={`${t.attenCurve}: ${curve.map((p) => `σ_e ${fmt(p.e, 1)}: r ${fmt(p.r, 3)}`).join("; ")}.`}
+                summary={`${t.attenCurve}: ${curve.map((p) => `σ_e ${fmt(p.e, 1)}: r ${fmt(p.r, 3)}`).join(", ")}.`}
                 table={{ caption: t.attenCurve, columns: ["σ_e", "r"], rows: curve.map((p) => [fmt(p.e, 1), fmt(p.r, 3)]) }}
               >
                 <line x1={40} x2={340} y1={CY(0)} y2={CY(0)} stroke="var(--border-strong)" />
@@ -408,7 +408,7 @@ export default function MeasurementIndexLab(props: LabProps) {
                 <path d={curve.map((p, i) => `${i ? "L" : "M"}${CX(p.e)},${CY(p.r)}`).join(" ")} fill="none" stroke="var(--residual)" strokeWidth={2} />
                 <circle cx={CX(P.errorSD)} cy={CY(att.rObs ?? 0)} r={6} fill="var(--residual)" stroke="var(--ink)" />
                 <text x={44} y={CY(att.rTrue ?? 0) - 6} fontSize={10} fill="var(--model-ink)" className="font-mono">
-                  r_true = {att.rTrue === null ? "—" : fmt(att.rTrue, 3)}
+                  r_true = {att.rTrue === null ? "-" : fmt(att.rTrue, 3)}
                 </text>
                 {[0, 1, 2, 3].map((e) => (
                   <text key={e} x={CX(e)} y={CY(0) + 16} textAnchor="middle" fontSize={10} fill="var(--muted)" className="font-mono">

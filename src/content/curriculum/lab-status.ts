@@ -47,8 +47,8 @@ const STATUS: Record<string, Partial<LabMaturity>> = {
   "categorical-lab": { numericallyValidated: true, accessibilityChecked: true },
   // Pearson, Spearman, OLS, logit: engine.test.ts (SciPy / statsmodels)
   "corr-reg-lab": { numericallyValidated: true, accessibilityChecked: true },
-  // one-way/Welch/two-way ANOVA (statsmodels), Tukey (SciPy), Games–Howell: engine.test.ts; repeated measures with
-  // Greenhouse–Geisser: rm-anova.test.ts (R aov Error strata + anova.mlm)
+  // one-way/Welch/two-way ANOVA (statsmodels), Tukey (SciPy), Games-Howell: engine.test.ts; repeated measures with
+  // Greenhouse-Geisser: rm-anova.test.ts (R aov Error strata + anova.mlm)
   "anova-studio": { numericallyValidated: true, accessibilityChecked: true },
   // svymean / svyby SEs and PPS π vs R survey + sampling on the studio's own samples: survey-design-studio.test.ts
   "survey-design-studio": { numericallyValidated: true, accessibilityChecked: true },

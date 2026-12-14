@@ -35,7 +35,7 @@ export const reverseItem = (x: readonly number[], scaleMin: number, scaleMax: nu
  */
 export function cronbach(items: readonly (readonly number[])[], reverse?: readonly boolean[], scaleMin = 1, scaleMax = 5, withItemStats = true): Cronbach {
   const k = items.length;
-  const method = "α = k/(k−1)(1 − Σs²ᵢ/s²ₜ); corrected item-total r; α-if-deleted";
+  const method = "α = k/(k−1)(1 − Σs²ᵢ/s²ₜ), corrected item-total r, α-if-deleted";
   const it = items.map((x, j) => (reverse && reverse[j] ? reverseItem(x, scaleMin, scaleMax) : [...x]));
   const n = it[0]?.length ?? 0;
   const empty: Cronbach = { alpha: null, k, n, itemVariances: [], totalVariance: null, itemTotal: [], avgInterItemR: null, standardized: null, total: [], method };

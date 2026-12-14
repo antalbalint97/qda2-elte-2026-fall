@@ -158,7 +158,7 @@ export function adjust(pop: CalPopulation, resp: readonly Person[], d: number, a
     converged: r.converged,
     log: r.log,
     negative: r.negative,
-    method: method === "poststrat" ? "post-stratification (survey::postStratify; linear calibration on the cell dummies)" : r.method,
+    method: method === "poststrat" ? "post-stratification (survey::postStratify, linear calibration on the cell dummies)" : r.method,
   };
 }
 

@@ -176,7 +176,7 @@ export default function DistributionStudio(props: LabProps) {
   const maxD = Math.max(...H.bins.map((bn) => bn.density), 1e-12);
   const DY = (v: number) => 250 - (v / maxD) * 200;
   const big = Math.abs(dhi) > 1000;
-  const ff = (v: number | null | undefined) => (v === null || v === undefined ? "—" : big ? Math.round(v).toLocaleString(lang === "hu" ? "hu-HU" : "en-US") : fmt(v, 2));
+  const ff = (v: number | null | undefined) => (v === null || v === undefined ? "-" : big ? Math.round(v).toLocaleString(lang === "hu" ? "hu-HU" : "en-US") : fmt(v, 2));
 
   const readouts: Readout[] =
     P.mode === "theory"
@@ -184,8 +184,8 @@ export default function DistributionStudio(props: LabProps) {
           { label: "P(a < X ≤ b)", value: prob, digits: 4, tone: "explained" },
           { label: "F(a)", value: F.cdf(a), digits: 4 },
           { label: "F(b)", value: F.cdf(b), digits: 4 },
-          { label: "E[X]", value: F.mean === null ? (lang === "hu" ? "— (nem létezik)" : "— (undefined)") : F.mean, digits: 3, tone: "model" },
-          { label: "SD", value: F.sd === null ? (lang === "hu" ? "— (nem létezik)" : "— (undefined)") : F.sd, digits: 3, tone: "model" },
+          { label: "E[X]", value: F.mean === null ? (lang === "hu" ? "- (nem létezik)" : "- (undefined)") : F.mean, digits: 3, tone: "model" },
+          { label: "SD", value: F.sd === null ? (lang === "hu" ? "- (nem létezik)" : "- (undefined)") : F.sd, digits: 3, tone: "model" },
           { label: "q₀.₀₂₅ / q₀.₉₇₅", value: `${fmt(F.quantile(0.025), 2)} / ${fmt(F.quantile(0.975), 2)}` },
         ]
       : [
@@ -193,9 +193,9 @@ export default function DistributionStudio(props: LabProps) {
           { label: "x̄", value: ff(d.mean), tone: "residual" },
           { label: lang === "hu" ? "medián" : "median", value: ff(fn?.median), tone: "explained" },
           { label: "s", value: ff(d.sd) },
-          { label: "g₁ (G₁)", value: sk ? `${fmt(sk.g1, 3)} (${fmt(sk.G1, 3)})` : "—" },
+          { label: "g₁ (G₁)", value: sk ? `${fmt(sk.g1, 3)} (${fmt(sk.G1, 3)})` : "-" },
           { label: lang === "hu" ? "csúcsosság (többlet)" : "kurtosis (excess)", value: kurtosis(xs), digits: 3 },
-          { label: "Q1 · Q3", value: fn ? `${ff(fn.q1)} · ${ff(fn.q3)}` : "—" },
+          { label: "Q1 · Q3", value: fn ? `${ff(fn.q1)} · ${ff(fn.q3)}` : "-" },
           { label: lang === "hu" ? "kiugrók (> 1,5·IQR)" : "outliers (> 1.5·IQR)", value: String(fn?.outliers.length ?? 0) },
         ];
 
@@ -251,7 +251,7 @@ export default function DistributionStudio(props: LabProps) {
       title={t.title}
       aside={aside}
       demos={demos}
-      method={P.mode === "theory" ? `${famTitle}: ${lang === "hu" ? "sűrűség, eloszlásfüggvény, kvantilis" : "density, CDF, quantile"}` : lang === "hu" ? "Kvantilisek R 7-es típus; ferdeség g₁ és G₁; kiugrók 1,5·IQR" : "Quantiles R type 7; skewness g₁ and G₁; outliers beyond 1.5·IQR"}
+      method={P.mode === "theory" ? `${famTitle}: ${lang === "hu" ? "sűrűség, eloszlásfüggvény, kvantilis" : "density, CDF, quantile"}` : lang === "hu" ? "Kvantilisek R 7-es típus, ferdeség g₁ és G₁, kiugrók 1,5·IQR" : "Quantiles R type 7, skewness g₁ and G₁, outliers beyond 1.5·IQR"}
       toolbar={<ChoiceControl<Mode> label={t.mode} hideLabel size="md" param="mode" value={P.mode} onChange={(v) => set("mode", v)} options={(["theory", "data"] as const).map((v) => ({ value: v, label: t[v] }))} />}
       below={
         <div>
@@ -362,7 +362,7 @@ export default function DistributionStudio(props: LabProps) {
             <AccessibleVisualization
               viewBox="0 0 760 330"
               summary={`${varLabel}: ${live}`}
-              table={{ caption: varLabel, columns: [lang === "hu" ? "sáv" : "bin", lang === "hu" ? "darab" : "count"], rows: H.bins.map((bn) => [`${ff(bn.lo)}–${ff(bn.hi)}`, bn.count]) }}
+              table={{ caption: varLabel, columns: [lang === "hu" ? "sáv" : "bin", lang === "hu" ? "darab" : "count"], rows: H.bins.map((bn) => [`${ff(bn.lo)}-${ff(bn.hi)}`, bn.count]) }}
             >
               {H.bins.map((bn, i) => (
                 <rect key={i} x={DX(bn.lo)} width={Math.max(1, DX(bn.hi) - DX(bn.lo) - 1)} y={DY(bn.density)} height={250 - DY(bn.density)} fill="var(--data)" fillOpacity={0.75} />
@@ -406,13 +406,13 @@ export default function DistributionStudio(props: LabProps) {
                   </>
                 )}
                 <text x={700} y={42} fill="var(--model-ink)" textAnchor="end">
-                  — — N(x̄, s)
+                  - - N(x̄, s)
                 </text>
               </g>
             </AccessibleVisualization>
           </>
         )}
-        <p className="text-xs text-faint">{P.mode === "theory" ? t.note.theory : `${src.ds.title[lang]}: ${src.ds.provenance.limits ?? ""}. ${lang === "hu" ? "Kvantilisek: R 7-es típus; ferdeség g₁ = m₃/m₂^1,5 és korrigált G₁ (SPSS); kiugró = 1,5·IQR-en túl." : "Quantiles use R type 7; skewness g₁ = m₃/m₂^1.5 and the adjusted G₁ (SPSS); outliers lie beyond 1.5·IQR."}`}</p>
+        <p className="text-xs text-faint">{P.mode === "theory" ? t.note.theory : `${src.ds.title[lang]}: ${src.ds.provenance.limits ?? ""}. ${lang === "hu" ? "Kvantilisek: R 7-es típus, ferdeség g₁ = m₃/m₂^1,5 és korrigált G₁ (SPSS), kiugró = 1,5·IQR-en túl." : "Quantiles use R type 7, skewness g₁ = m₃/m₂^1.5 and the adjusted G₁ (SPSS), outliers lie beyond 1.5·IQR."}`}</p>
         <p className="sr-only" aria-live="polite">
           {live}
         </p>

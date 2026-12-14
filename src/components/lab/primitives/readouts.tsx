@@ -20,7 +20,7 @@ const toneClass: Record<Tone, string> = {
 
 export interface Readout {
   label: ReactNode;
-  /** A number is formatted with `digits`; a string is shown as is; null/NaN shows "—". */
+  /** A number is formatted with `digits`; a string is shown as is; null/NaN shows "-". */
   value: number | string | null | undefined;
   digits?: number;
   tone?: Tone;
@@ -31,7 +31,7 @@ export interface Readout {
 }
 
 export function formatValue(v: Readout["value"], digits = 2): string {
-  if (v === null || v === undefined) return "—";
+  if (v === null || v === undefined) return "-";
   if (typeof v === "string") return v;
   return fmt(v, digits);
 }

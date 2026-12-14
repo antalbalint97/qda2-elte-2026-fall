@@ -7,7 +7,7 @@ export interface Bilingual {
   hu: string;
 }
 
-/** Concept-graph domains A–K (Mathematical foundations … Measurement & research practice). */
+/** Concept-graph domains A-K (Mathematical foundations … Measurement & research practice). */
 export type DomainId = "A" | "B" | "C" | "D" | "E" | "F" | "G" | "H" | "I" | "J" | "K";
 
 export interface Concept {
@@ -95,7 +95,7 @@ export interface Block {
   concepts: string[];
   software: string[];
   objective: string;
-  /** Where the content came from (repo file, prototype) — provenance, not a link. */
+  /** Where the content came from (repo file, prototype) - provenance, not a link. */
   src: string | null;
   lab?: string;
   config?: Record<string, unknown>;

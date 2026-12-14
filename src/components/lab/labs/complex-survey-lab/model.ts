@@ -1,6 +1,6 @@
 // Complex Survey Inference Lab model: a seeded population of H strata × 40 PSUs, a stratified two-stage
 // sample (a PSUs per stratum, then 8 units per PSU), and the estimators the lab compares: naive s/√n,
-// Taylor linearisation, JK1 / JKn / BRR replicate weights, domain means, Rao–Scott tests and survey-weighted
+// Taylor linearisation, JK1 / JKn / BRR replicate weights, domain means, Rao-Scott tests and survey-weighted
 // regression. All design-based results are checked against R survey (tests/unit/complex-survey.test.ts).
 import { mean, sum } from "@/lib/engine/numeric";
 import { gaussian, mulberry32, sampleIndices, type Rand } from "@/lib/engine/rng";
@@ -28,7 +28,7 @@ export interface CsPopulation {
 }
 
 const r1 = (v: number) => Math.round(v * 10) / 10;
-/** H strata of 40 PSUs (30–60 units each); y depends on stratum, PSU (ICC), x and group; agree depends on y and group. */
+/** H strata of 40 PSUs (30-60 units each); y depends on stratum, PSU (ICC), x and group; agree depends on y and group. */
 export function makeCsPopulation(H: number, seed: number): CsPopulation {
   const rand = mulberry32(seed);
   const z = gaussian(rand);
@@ -218,7 +218,7 @@ export function rCode(opts: { method: VarMethod; fpc: boolean; domain: { key: st
     "svymean(~y, des, deff = TRUE)",
     ...(rep ? [`rep <- as.svrepdesign(des, type = "${rep}")`, "svymean(~y, rep)"] : []),
     `svymean(~y, subset(des, ${opts.domain.key} == "${opts.domain.value}"))`,
-    'svychisq(~group + agree, des, statistic = "Chisq")   # first-order Rao–Scott',
+    'svychisq(~group + agree, des, statistic = "Chisq")   # first-order Rao-Scott',
     "svychisq(~group + agree, des)                        # second-order (F), R default",
     `summary(svyglm(${opts.model}, design = des))`,
   ].join("\n");

@@ -46,7 +46,7 @@ export function MonotonicExample() {
   const rho = spearman(xs, ys);
   return (
     <div className="grid gap-6 rounded-2xl border border-line bg-surface p-4 sm:p-6 lg:grid-cols-[minmax(0,1fr)_17rem]">
-      <Scatter xs={xs} ys={ys} xLabel="X" yLabel="Y" tone="z" ariaLabel={`Monotonic curved relationship; Pearson ${r.toFixed(2)}, Spearman ${rho.toFixed(2)}`} />
+      <Scatter xs={xs} ys={ys} xLabel="X" yLabel="Y" tone="z" ariaLabel={`Monotonic curved relationship, Pearson ${r.toFixed(2)}, Spearman ${rho.toFixed(2)}`} />
       <div className="space-y-3">
         <div className="grid grid-cols-2 gap-2">
           <div className="rounded-xl bg-surface-2 p-3">

@@ -57,8 +57,8 @@ export function SpssGuides() {
             <BeforeSpss
               items={[
                 { q: "What is the research question?", a: "Do politically interested and uninterested respondents differ in happiness?" },
-                { q: "What are X and Y?", a: <><Role r="X">political interest (2 groups)</Role> <Role r="Y">happiness 0–10</Role></> },
-                { q: "Measurement levels?", a: "X: categorical with two groups; Y: scale (by convention)." },
+                { q: "What are X and Y?", a: <><Role r="X">political interest (2 groups)</Role> <Role r="Y">happiness 0-10</Role></> },
+                { q: "Measurement levels?", a: "X: categorical with two groups, Y: scale (by convention)." },
                 { q: "What are we comparing?", a: "Means of two independent groups." },
                 { q: "Which method?", a: "Independent-samples t-test, H₀: μ₁ = μ₂." },
               ]}
@@ -90,7 +90,7 @@ export function SpssGuides() {
               items={[
                 { q: "What is the research question?", a: "Do respondents rate education and healthcare differently?" },
                 { q: "What is compared?", a: <>Two variables from the same respondents: <Role r="Y">rating of education</Role> and <Role r="Y">rating of healthcare</Role></> },
-                { q: "Measurement levels?", a: "Both 0–10, treated as scale." },
+                { q: "Measurement levels?", a: "Both 0-10, treated as scale." },
                 { q: "What are we comparing?", a: "Two measurements per person: test the mean of the differences." },
                 { q: "Which method?", a: "Paired-samples t-test, H₀: μ_d = 0." },
               ]}

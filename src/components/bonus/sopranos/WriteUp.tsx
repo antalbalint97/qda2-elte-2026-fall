@@ -72,7 +72,7 @@ export function WriteUp({
       />
       {causal && (
         <p className="rounded-lg bg-warn-soft px-3 py-2 text-xs text-warn">
-          Your text uses causal wording. Fine if you are saying what the data cannot show; otherwise prefer “is associated with”.
+          Your text uses causal wording. Fine if you are saying what the data cannot show, otherwise prefer “is associated with”.
         </p>
       )}
       <div className="flex flex-wrap items-center gap-3">

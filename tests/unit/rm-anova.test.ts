@@ -17,7 +17,7 @@ describe("rmAnova vs R aov(Error()) and anova.mlm(test = 'Spherical')", () => {
       assert.equal(r.dfErr, c.dfErr);
       close(r.F, c.F, 1e-9, "F");
       close(r.p, c.p, 1e-8, "p");
-      if (c.pGG !== undefined) close(r.pGG, c.pGG, 1e-8, "p (Greenhouse–Geisser)");
+      if (c.pGG !== undefined) close(r.pGG, c.pGG, 1e-8, "p (Greenhouse-Geisser)");
       else assert.equal(r.epsGG, null);
     });
   }

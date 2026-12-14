@@ -175,7 +175,7 @@ export function CrosstabViz() {
       </div>
       {withinX && (
         <p className="border-t border-line px-4 py-3 text-sm text-ink sm:px-6">
-          Reading: {((COUNTS[0][0] / 500) * 100).toFixed(1)}% of 18–34-year-olds speak a foreign language, compared with{" "}
+          Reading: {((COUNTS[0][0] / 500) * 100).toFixed(1)}% of 18-34-year-olds speak a foreign language, compared with{" "}
           {((COUNTS[2][0] / 500) * 100).toFixed(1)}% of those aged 55+. Younger age groups are more likely to speak a
           foreign language (an association, not a causal claim).
         </p>

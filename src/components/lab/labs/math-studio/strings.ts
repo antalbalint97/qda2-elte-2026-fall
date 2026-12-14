@@ -26,7 +26,7 @@ const ms_t_en = {
   squares: "Each term is a square whose side is a deviation",
   ssCurve: "Σ(xᵢ − c)² as a function of c",
   total: "total",
-  bowlMap: "Contours of SSE(a, b); the marker is your line",
+  bowlMap: "Contours of SSE(a, b), the marker is your line",
   bowlFit: "Your line through the data, residuals in orange",
   slice: "Slice at fixed a: SSE as a function of b",
   aLabel: "intercept a",
@@ -71,11 +71,11 @@ const ms_t_en = {
   lead: {
     functions: "A function maps every x to one y. a stretches vertically, d shifts up, b compresses horizontally and c shifts left (f(x + c) moves the graph left, not right). The dashed curve is the untransformed f.",
     log: "ln is the inverse of exp: reflect one graph across the line y = x to get the other. Drag x₀ on the log curve: its mirror point lies on the exponential.",
-    sum: "A sum of squares is a finite list of specific terms. Each (xᵢ − x̄)² is a square whose side is a deviation; the deviations themselves always add to zero.",
-    derivative: "Drag the point along the curve. The tangent's slope is the derivative. The dashed secant uses the step h; shrink h and watch its slope settle on the tangent's.",
+    sum: "A sum of squares is a finite list of specific terms. Each (xᵢ − x̄)² is a square whose side is a deviation, the deviations themselves always add to zero.",
+    derivative: "Drag the point along the curve. The tangent's slope is the derivative. The dashed secant uses the step h, shrink h and watch its slope settle on the tangent's.",
     integral: "The area under g between a and b is approximated by rectangles. Increase their number and the Riemann sum approaches the exact integral. Drag the limits.",
-    bowl: "SSE(a, b) for the VRA data is a bowl: a quadratic function of the intercept and the slope. Move the marker; take gradient steps downhill. The bottom is the least-squares line.",
-    likelihood: "k successes in n trials. L(p) says how probable the observed data are for each candidate p. The maximum is at k/n; with small n the log-likelihood is flat (little information).",
+    bowl: "SSE(a, b) for the VRA data is a bowl: a quadratic function of the intercept and the slope. Move the marker, take gradient steps downhill. The bottom is the least-squares line.",
+    likelihood: "k successes in n trials. L(p) says how probable the observed data are for each candidate p. The maximum is at k/n, with small n the log-likelihood is flat (little information).",
   },
   formula: {
     functions: ["g(x) = a · f(b·x + c) + d"],
@@ -89,16 +89,16 @@ const ms_t_en = {
   insight: {
     functions: "Standardisation z = (x − x̄)/s is exactly this kind of transformation: a shift, then a stretch.",
     log: "Taking logs turns products into sums and compresses large values: that is why skewed incomes are analysed on the log scale.",
-    sum: "The mean is the value c that makes Σ(xᵢ − c)² smallest; every term is non-negative, so the sum is zero only when all values are equal.",
+    sum: "The mean is the value c that makes Σ(xᵢ − c)² smallest, every term is non-negative, so the sum is zero only when all values are equal.",
     derivative: "At the minimum of a smooth function the derivative is zero (it is not undefined): that is how least squares is solved.",
-    integral: "Probabilities of continuous variables are areas under densities; a histogram is a Riemann sum.",
-    bowl: "Move off the minimum in any direction and SSE goes up: the bowl is convex. The normal equations jump to the bottom in one step; gradient descent needs many.",
+    integral: "Probabilities of continuous variables are areas under densities, a histogram is a Riemann sum.",
+    bowl: "Move off the minimum in any direction and SSE goes up: the bowl is convex. The normal equations jump to the bottom in one step, gradient descent needs many.",
     likelihood: "Maximum likelihood optimises a function of the parameter, not of the data. Logistic regression does exactly this, iteratively.",
   },
   methodNote:
-    "Derivatives are central differences with h = 1e-5 (src/lib/engine/calculus.ts), shown next to the analytic derivative; integrals by Simpson's rule with 400 panels next to the exact value from the antiderivative; the kink of |x| and the domain of ln are flagged instead of computed. The SSE bowl uses the VRA base data (ds.news-knowledge, n = 15); its contours are the exact ellipses SSE_min + ΔᵀXᵀXΔ, and the minimum is checked against the closed-form OLS line.",
+    "Derivatives are central differences with h = 1e-5 (src/lib/engine/calculus.ts), shown next to the analytic derivative, integrals by Simpson's rule with 400 panels next to the exact value from the antiderivative, the kink of |x| and the domain of ln are flagged instead of computed. The SSE bowl uses the VRA base data (ds.news-knowledge, n = 15), its contours are the exact ellipses SSE_min + ΔᵀXᵀXΔ, and the minimum is checked against the closed-form OLS line.",
   validation:
-    "Numeric derivatives agree with the analytic ones within 1e-6 for every preset on a grid of points and transformations, and with R's D(); antiderivatives and Simpson integrals agree with R's integrate(); the bowl minimum equals R lm() and a 61 × 61 grid search; the likelihood maximum equals R optimize() (tests/unit/math-studio.test.ts).",
+    "Numeric derivatives agree with the analytic ones within 1e-6 for every preset on a grid of points and transformations, and with R's D(), antiderivatives and Simpson integrals agree with R's integrate(), the bowl minimum equals R lm() and a 61 × 61 grid search, the likelihood maximum equals R optimize() (tests/unit/math-studio.test.ts).",
   live: "{v}",
 };
 type MsStrings = typeof ms_t_en;
@@ -128,7 +128,7 @@ const ms_t_hu: MsStrings = {
   squares: "Minden tag egy négyzet, amelynek oldala egy eltérés",
   ssCurve: "Σ(xᵢ − c)² c függvényében",
   total: "összesen",
-  bowlMap: "SSE(a, b) szintvonalai; a jelölő a te egyenesed",
+  bowlMap: "SSE(a, b) szintvonalai, a jelölő a te egyenesed",
   bowlFit: "A te egyenesed az adatokon, narancs reziduumokkal",
   slice: "Metszet rögzített a mellett: SSE b függvényében",
   aLabel: "tengelymetszet a",
@@ -173,26 +173,26 @@ const ms_t_hu: MsStrings = {
   lead: {
     functions: "A függvény minden x-hez egy y-t rendel. a függőlegesen nyújt, d felfelé tol, b vízszintesen összenyom, c balra tol (f(x + c) balra mozdítja a grafikont, nem jobbra). A szaggatott görbe a transzformálatlan f.",
     log: "Az ln az exp inverze: tükrözd az egyiket az y = x egyenesre, és megkapod a másikat. Húzd x₀-t a log-görbén: tükörképe az exponenciálison van.",
-    sum: "A négyzetösszeg konkrét tagok véges listája. Minden (xᵢ − x̄)² egy négyzet, amelynek oldala egy eltérés; maguk az eltérések mindig nullára összegződnek.",
-    derivative: "Húzd a pontot a görbén. Az érintő meredeksége a derivált. A szaggatott szelő a h lépést használja; csökkentsd h-t, és nézd, ahogy meredeksége az érintőéhez áll be.",
+    sum: "A négyzetösszeg konkrét tagok véges listája. Minden (xᵢ − x̄)² egy négyzet, amelynek oldala egy eltérés, maguk az eltérések mindig nullára összegződnek.",
+    derivative: "Húzd a pontot a görbén. Az érintő meredeksége a derivált. A szaggatott szelő a h lépést használja, csökkentsd h-t, és nézd, ahogy meredeksége az érintőéhez áll be.",
     integral: "A g alatti terület a és b között téglalapokkal közelíthető. Növeld a számukat, és a Riemann-összeg a pontos integrálhoz közelít. Húzd a határokat.",
-    bowl: "A VRA-adat SSE(a, b)-je egy tál: a tengelymetszet és a meredekség kvadratikus függvénye. Mozgasd a jelölőt; lépj gradiens szerint lefelé. Az alja a legkisebb négyzetes egyenes.",
-    likelihood: "k siker n kísérletből. L(p) megmondja, mennyire valószínű a megfigyelt adat az egyes p-jelöltekre. A maximum k/n-nél van; kis n mellett a log-likelihood lapos (kevés információ).",
+    bowl: "A VRA-adat SSE(a, b)-je egy tál: a tengelymetszet és a meredekség kvadratikus függvénye. Mozgasd a jelölőt, lépj gradiens szerint lefelé. Az alja a legkisebb négyzetes egyenes.",
+    likelihood: "k siker n kísérletből. L(p) megmondja, mennyire valószínű a megfigyelt adat az egyes p-jelöltekre. A maximum k/n-nél van, kis n mellett a log-likelihood lapos (kevés információ).",
   },
   formula: ms_t_en.formula,
   insight: {
     functions: "A standardizálás z = (x − x̄)/s pontosan ilyen transzformáció: eltolás, majd nyújtás.",
     log: "A logaritmus a szorzatot összeggé alakítja és összenyomja a nagy értékeket: ezért elemzik a ferde jövedelmeket log-skálán.",
-    sum: "Az átlag az a c, amely Σ(xᵢ − c)²-et a legkisebbé teszi; minden tag nemnegatív, így az összeg csak akkor nulla, ha minden érték egyenlő.",
+    sum: "Az átlag az a c, amely Σ(xᵢ − c)²-et a legkisebbé teszi, minden tag nemnegatív, így az összeg csak akkor nulla, ha minden érték egyenlő.",
     derivative: "Egy sima függvény minimumában a derivált nulla (nem értelmezetlen): így oldjuk meg a legkisebb négyzeteket.",
-    integral: "A folytonos változók valószínűségei sűrűségfüggvények alatti területek; a hisztogram egy Riemann-összeg.",
-    bowl: "Bármerre lépsz le a minimumról, az SSE nő: a tál konvex. A normálegyenletek egy lépésben az aljára ugranak; a gradiens-módszernek sok lépés kell.",
+    integral: "A folytonos változók valószínűségei sűrűségfüggvények alatti területek, a hisztogram egy Riemann-összeg.",
+    bowl: "Bármerre lépsz le a minimumról, az SSE nő: a tál konvex. A normálegyenletek egy lépésben az aljára ugranak, a gradiens-módszernek sok lépés kell.",
     likelihood: "A maximum likelihood a paraméter függvényét optimalizálja, nem az adatét. A logisztikus regresszió pontosan ezt teszi, iteratívan.",
   },
   methodNote:
-    "A deriváltak centrális differenciák h = 1e-5 lépéssel (src/lib/engine/calculus.ts), az analitikus derivált mellett; az integrálok Simpson-szabállyal 400 panelen, a primitív függvényből kapott pontos érték mellett; az |x| töréspontját és az ln értelmezési tartományát jelezzük, nem számoljuk. Az SSE-tál a VRA-alapadatot használja (ds.news-knowledge, n = 15); szintvonalai a pontos SSE_min + ΔᵀXᵀXΔ ellipszisek, a minimumot a zárt alakú OLS-egyenessel ellenőrizzük.",
+    "A deriváltak centrális differenciák h = 1e-5 lépéssel (src/lib/engine/calculus.ts), az analitikus derivált mellett, az integrálok Simpson-szabállyal 400 panelen, a primitív függvényből kapott pontos érték mellett, az |x| töréspontját és az ln értelmezési tartományát jelezzük, nem számoljuk. Az SSE-tál a VRA-alapadatot használja (ds.news-knowledge, n = 15), szintvonalai a pontos SSE_min + ΔᵀXᵀXΔ ellipszisek, a minimumot a zárt alakú OLS-egyenessel ellenőrizzük.",
   validation:
-    "A numerikus deriváltak 1e-6-on belül egyeznek az analitikusakkal minden előbeállításra pontok és transzformációk rácsán, és az R D() függvényével; a primitív függvényes és a Simpson-integrálok az R integrate() eredményével; a tál minimuma az R lm()-mel és egy 61 × 61-es rácskereséssel; a likelihood maximuma az R optimize()-zal (tests/unit/math-studio.test.ts).",
+    "A numerikus deriváltak 1e-6-on belül egyeznek az analitikusakkal minden előbeállításra pontok és transzformációk rácsán, és az R D() függvényével, a primitív függvényes és a Simpson-integrálok az R integrate() eredményével, a tál minimuma az R lm()-mel és egy 61 × 61-es rácskereséssel, a likelihood maximuma az R optimize()-zal (tests/unit/math-studio.test.ts).",
   live: "{v}",
 };
 

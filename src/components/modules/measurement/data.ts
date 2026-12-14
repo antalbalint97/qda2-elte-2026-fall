@@ -30,7 +30,7 @@ export const VARIABLES: VariableItem[] = [
     distance: false,
     why: "The categories only name different groups. No category is ‘more’ than another, so there is no order and no distance.",
     wrong: {
-      ordinal: "There is no natural ranking of the categories; the codes 1, 2, 3 are arbitrary labels.",
+      ordinal: "There is no natural ranking of the categories, the codes 1, 2, 3 are arbitrary labels.",
       scale: "Coding gender as 1/2 does not make it numeric: the average of the codes has no meaning.",
     },
   },
@@ -50,14 +50,14 @@ export const VARIABLES: VariableItem[] = [
   {
     id: "age-groups",
     name: "Age groups",
-    values: "18–29 · 30–44 · 45–59 · 60+",
+    values: "18-29 · 30-44 · 45-59 · 60+",
     level: "ordinal",
     ordered: true,
     distance: false,
     why: "The groups can be ranked from youngest to oldest, but they are categories of unequal width, so the ‘distance’ between groups is not a fixed number of years.",
     wrong: {
       nominal: "The groups have a clear order from younger to older.",
-      scale: "Grouping turned a scale variable into ordered categories. The codes 1–4 do not represent equal distances (the last group is open-ended).",
+      scale: "Grouping turned a scale variable into ordered categories. The codes 1-4 do not represent equal distances (the last group is open-ended).",
     },
   },
   {
@@ -67,7 +67,7 @@ export const VARIABLES: VariableItem[] = [
     level: "ordinal",
     ordered: true,
     distance: false,
-    why: "Four labelled, ordered answers. The numbers 1–4 only encode the order; we cannot assume equal distances between the labels.",
+    why: "Four labelled, ordered answers. The numbers 1-4 only encode the order, we cannot assume equal distances between the labels.",
     wrong: {
       nominal: "‘Very interested’ means more interest than ‘fairly interested’: there is an order.",
       scale: "With four verbal labels, the codes are not quantities. ‘Fairly’ minus ‘not very’ is not a measurable distance.",
@@ -80,10 +80,10 @@ export const VARIABLES: VariableItem[] = [
     level: "scale",
     ordered: true,
     distance: true,
-    why: "Strictly, an 11-point rating is ordinal. In social-science practice, 0–10 scales are usually treated as (quasi-)continuous, which is why we can compare mean happiness with a t-test.",
+    why: "Strictly, an 11-point rating is ordinal. In social-science practice, 0-10 scales are usually treated as (quasi-)continuous, which is why we can compare mean happiness with a t-test.",
     partial: {
       ordinal:
-        "Defensible: a rating scale is strictly ordinal. In this course, as in most survey research, 0–10 scales are conventionally treated as scale variables so means can be compared.",
+        "Defensible: a rating scale is strictly ordinal. In this course, as in most survey research, 0-10 scales are conventionally treated as scale variables so means can be compared.",
     },
     wrong: { nominal: "The scale runs from unhappy to happy: there is a clear order." },
   },
@@ -110,7 +110,7 @@ export const VARIABLES: VariableItem[] = [
     why: "Denominations are different categories with no inherent order.",
     wrong: {
       ordinal: "Denominations cannot be ranked from ‘less’ to ‘more’ on a single dimension.",
-      scale: "The codes are arbitrary labels; their mean is meaningless.",
+      scale: "The codes are arbitrary labels, their mean is meaningless.",
     },
   },
   {
@@ -133,10 +133,10 @@ export const VARIABLES: VariableItem[] = [
     level: "scale",
     ordered: true,
     distance: true,
-    why: "Like happiness: strictly ordinal, but 0–10 rating scales are conventionally treated as scale variables in survey research (means, Pearson's r).",
+    why: "Like happiness: strictly ordinal, but 0-10 rating scales are conventionally treated as scale variables in survey research (means, Pearson's r).",
     partial: {
       ordinal:
-        "Defensible: a rating scale is strictly ordinal. By course convention, 0–10 scales are treated as scale variables. If in doubt, Spearman's rank correlation is a safe alternative.",
+        "Defensible: a rating scale is strictly ordinal. By course convention, 0-10 scales are treated as scale variables. If in doubt, Spearman's rank correlation is a safe alternative.",
     },
     wrong: { nominal: "The scale runs from no trust to complete trust: there is an order." },
   },
@@ -165,7 +165,7 @@ export const VARIABLES: VariableItem[] = [
       ordinal:
         "Defensible if the categories are explicitly ordered by size or urbanisation (village < town < county seat < capital). Distances between categories are still not meaningful.",
     },
-    wrong: { scale: "The codes are category labels; there is no numerical distance between ‘town’ and ‘village’." },
+    wrong: { scale: "The codes are category labels, there is no numerical distance between ‘town’ and ‘village’." },
   },
 ];
 
@@ -189,7 +189,7 @@ export const ROLE_EXERCISE = {
       id: "e3",
       rq: "Does the association between age and political participation hold after controlling for education?",
       answer: "Z" as const,
-      why: "The X–Y relationship is age → participation. Education is held constant: it is the control variable.",
+      why: "The X-Y relationship is age → participation. Education is held constant: it is the control variable.",
     },
     {
       id: "e4",

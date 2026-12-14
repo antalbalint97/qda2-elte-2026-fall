@@ -51,7 +51,7 @@ export function PValueExplorer() {
               ...(tails === "two" && t > 0.3 ? [{ x: -t, label: `−${t.toFixed(2)}`, tone: "accent" as const, dashed: true }] : []),
             ]}
             xLabel="t statistic under H₀ (t distribution, df = 24)"
-            ariaLabel={`Null distribution with observed t of ${t.toFixed(2)}; shaded tail area p ${formatP(p)}`}
+            ariaLabel={`Null distribution with observed t of ${t.toFixed(2)}, shaded tail area p ${formatP(p)}`}
           />
           <div className="mt-4">
             <Slider

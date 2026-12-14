@@ -65,7 +65,7 @@ const RESULTS: Record<string, Result> = {
   "r-tind": {
     test: "Independent-samples t-test",
     answers: "Is the difference between the two group means larger than sampling error?",
-    read: "Read Levene's test first. Sig. ≥ .05 → the 'Equal variances assumed' row; Sig. < .05 → the 'Equal variances not assumed' (Welch) row. Then read the t-test's own Sig.",
+    read: "Read Levene's test first. Sig. ≥ .05 → the 'Equal variances assumed' row, Sig. < .05 → the 'Equal variances not assumed' (Welch) row. Then read the t-test's own Sig.",
     spss: "T-TEST GROUPS=x(1 2) /VARIABLES=y.",
   },
   "r-tpair": {
@@ -83,13 +83,13 @@ const RESULTS: Record<string, Result> = {
   "r-anova-eq": {
     test: "Classic one-way ANOVA (F test) + Tukey post hoc",
     answers: "F: is at least one group mean different? Tukey: which pairs of groups differ?",
-    read: "Report F, df and Sig. for the overall test, η² for effect size, then the significant pairs from Multiple Comparisons. A significant F does not say which groups differ; only the post hoc table does.",
+    read: "Report F, df and Sig. for the overall test, η² for effect size, then the significant pairs from Multiple Comparisons. A significant F does not say which groups differ, only the post hoc table does.",
     spss: "ONEWAY score BY group /STATISTICS DESCRIPTIVES HOMOGENEITY /POSTHOC=TUKEY ALPHA(0.05).",
   },
   "r-anova-uneq": {
-    test: "Welch's robust ANOVA + Games–Howell (or Tamhane's T2) post hoc",
-    answers: "Welch replaces the F test (is any mean different?). Games–Howell replaces Tukey (which pairs differ?). Two different jobs, so you need both.",
-    read: "Read 'Robust Tests of Equality of Means' (Welch Sig.) instead of the ANOVA table's F, then the Games–Howell rows of Multiple Comparisons. Tamhane's T2 is a more conservative alternative to Games–Howell.",
+    test: "Welch's robust ANOVA + Games-Howell (or Tamhane's T2) post hoc",
+    answers: "Welch replaces the F test (is any mean different?). Games-Howell replaces Tukey (which pairs differ?). Two different jobs, so you need both.",
+    read: "Read 'Robust Tests of Equality of Means' (Welch Sig.) instead of the ANOVA table's F, then the Games-Howell rows of Multiple Comparisons. Tamhane's T2 is a more conservative alternative to Games-Howell.",
     spss: "ONEWAY score BY group /STATISTICS DESCRIPTIVES HOMOGENEITY WELCH /POSTHOC=GH ALPHA(0.05).",
   },
   "r-pca": {
@@ -101,7 +101,7 @@ const RESULTS: Record<string, Result> = {
   "r-pearson": {
     test: "Pearson correlation (r)",
     answers: "Direction and strength of the linear association.",
-    read: "Look at the scatterplot first. r ranges from −1 to +1; Sig. tests r = 0. Correlation is not causation.",
+    read: "Look at the scatterplot first. r ranges from −1 to +1, Sig. tests r = 0. Correlation is not causation.",
     spss: "CORRELATIONS /VARIABLES=a b.",
   },
   "r-spearman": {

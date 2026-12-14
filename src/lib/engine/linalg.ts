@@ -10,7 +10,7 @@ export const transpose = (A: Matrix): Matrix => (A.length ? A[0].map((_, j) => A
 export const matmul = (A: Matrix, B: Matrix): Matrix => A.map((r) => B[0].map((_, j) => r.reduce((s, v, k) => s + v * B[k][j], 0)));
 export const identity = (n: number): Matrix => Array.from({ length: n }, (_, i) => Array.from({ length: n }, (__, j) => (i === j ? 1 : 0)));
 
-/** Gauss–Jordan inverse with partial pivoting; null when (numerically) singular. */
+/** Gauss-Jordan inverse with partial pivoting; null when (numerically) singular. */
 export function inverse(A: Matrix, tol = 1e-12): Matrix | null {
   const n = A.length;
   if (!n || A.some((r) => r.length !== n)) return null;

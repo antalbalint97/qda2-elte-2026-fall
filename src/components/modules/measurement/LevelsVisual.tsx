@@ -9,7 +9,7 @@ function Check({ on }: { on: boolean }) {
       )}
       aria-label={on ? "yes" : "no"}
     >
-      {on ? "✓" : "–"}
+      {on ? "✓" : "-"}
     </span>
   );
 }
@@ -32,7 +32,7 @@ const COLS = [
   },
   {
     level: "Ordinal",
-    ex: "political interest 1–4, age groups, education level",
+    ex: "political interest 1-4, age groups, education level",
     order: true,
     distance: false,
     stats: "+ median, percentiles, Spearman's rank correlation",

@@ -140,11 +140,11 @@ export default function WeightingCalibrationLab(props: LabProps) {
   const readouts: Readout[] = [
     { label: t.respondents, value: `${resp.length} / ${N_SAMPLE}` },
     { label: t.sumW, value: `${fmt(sum(adj.w), 0)} / ${N_POP}` },
-    { label: t.kish, value: kish === null ? "—" : fmt(kish, 1), tone: "explained" },
+    { label: t.kish, value: kish === null ? "-" : fmt(kish, 1), tone: "explained" },
     { label: t.gRange, value: `${fmt(Math.min(...g), 2)} … ${fmt(Math.max(...g), 2)}` },
     { label: t.negative, value: String(adj.negative), tone: adj.negative ? "attention" : "muted" },
   ];
-  const live = t.live.replace("{o}", t.outcomeShort[P.outcome]).replace("{e}", fr.calibrated === null ? "—" : fmt(fr.calibrated, 2)).replace("{t}", fmt(fr.truth, 2));
+  const live = t.live.replace("{o}", t.outcomeShort[P.outcome]).replace("{e}", fr.calibrated === null ? "-" : fmt(fr.calibrated, 2)).replace("{t}", fmt(fr.truth, 2));
   const auxLocked = locked("auxiliaries");
   const toggleAux = (a: Aux, on: boolean) => setMany({ auxiliaries: AUX.filter((x) => (x === a ? on : P.auxiliaries.includes(x))), step: 0 });
 
@@ -232,7 +232,7 @@ export default function WeightingCalibrationLab(props: LabProps) {
             {mRows.length > 0 ? (
               <AccessibleVisualization
                 viewBox={`0 0 520 ${mH}`}
-                summary={`${t.margins}: ${mRows.map((r) => `${r.label} Σw = ${fmt(r.now, 0)} / N = ${r.target}`).join("; ")}.`}
+                summary={`${t.margins}: ${mRows.map((r) => `${r.label} Σw = ${fmt(r.now, 0)} / N = ${r.target}`).join(", ")}.`}
                 table={{ caption: t.margins, columns: ["", "Σd", "Σw", "N_c"], rows: mRows.map((r) => [r.label, fmt(r.before, 0), fmt(r.now, 0), r.target]) }}
               >
                 {mRows.map((r, i) => {
@@ -301,8 +301,8 @@ export default function WeightingCalibrationLab(props: LabProps) {
             <p className="text-xs text-muted">{t.weightsNote}</p>
             <AccessibleVisualization
               viewBox="0 0 520 180"
-              summary={`${t.weights}: g from ${fmt(Math.min(...g), 2)} to ${fmt(Math.max(...g), 2)}; Kish n_eff ${kish === null ? "—" : fmt(kish, 1)} of ${resp.length}.`}
-              table={{ caption: t.weights, columns: ["g", "n"], rows: counts.map((c, i) => [`${fmt(lo + ((hi - lo) * i) / BINS, 2)}–${fmt(lo + ((hi - lo) * (i + 1)) / BINS, 2)}`, c]).filter((r) => r[1] !== 0) }}
+              summary={`${t.weights}: g from ${fmt(Math.min(...g), 2)} to ${fmt(Math.max(...g), 2)}, Kish n_eff ${kish === null ? "-" : fmt(kish, 1)} of ${resp.length}.`}
+              table={{ caption: t.weights, columns: ["g", "n"], rows: counts.map((c, i) => [`${fmt(lo + ((hi - lo) * i) / BINS, 2)}-${fmt(lo + ((hi - lo) * (i + 1)) / BINS, 2)}`, c]).filter((r) => r[1] !== 0) }}
             >
               {counts.map((c, i) => (
                 <rect key={i} x={GX(lo + ((hi - lo) * i) / BINS) + 0.5} y={GY(c)} width={r2(Math.max(1, 460 / BINS - 1))} height={150 - GY(c)} fill="var(--model)" fillOpacity={0.75} />
@@ -317,7 +317,7 @@ export default function WeightingCalibrationLab(props: LabProps) {
                 </text>
               ))}
               <text x={486} y={14} textAnchor="end" fontSize={10} fill="var(--model-ink)" className="font-mono">
-                n_eff = {kish === null ? "—" : fmt(kish, 1)} / {resp.length}
+                n_eff = {kish === null ? "-" : fmt(kish, 1)} / {resp.length}
               </text>
             </AccessibleVisualization>
           </section>
@@ -358,11 +358,11 @@ export default function WeightingCalibrationLab(props: LabProps) {
                     <td className="py-1 font-sans">{t.outcomeNames[r.outcome]}</td>
                     <td className="py-1 text-right">{fmt(r.truth, 2)}</td>
                     <td className="py-1 text-right">{fmt(r.unweighted, 2)}</td>
-                    <td className="py-1 text-right">{r.calibrated === null ? "—" : fmt(r.calibrated, 2)}</td>
-                    <td className="py-1 text-right">{r.model === null ? "—" : fmt(r.model, 2)}</td>
-                    <td className="py-1 text-right">{!showVar ? "?" : r.seNaive === null ? "—" : fmt(r.seNaive, 3)}</td>
-                    <td className="py-1 text-right">{!showVar ? "?" : r.seCal === null ? "—" : fmt(r.seCal, 3)}</td>
-                    <td className="py-1 text-right">{!showVar ? "?" : vr[i] === null ? "—" : `${vr[i]! >= 0 ? "−" : "+"}${fmt(Math.abs(vr[i]!) * 100, 0)} %`}</td>
+                    <td className="py-1 text-right">{r.calibrated === null ? "-" : fmt(r.calibrated, 2)}</td>
+                    <td className="py-1 text-right">{r.model === null ? "-" : fmt(r.model, 2)}</td>
+                    <td className="py-1 text-right">{!showVar ? "?" : r.seNaive === null ? "-" : fmt(r.seNaive, 3)}</td>
+                    <td className="py-1 text-right">{!showVar ? "?" : r.seCal === null ? "-" : fmt(r.seCal, 3)}</td>
+                    <td className="py-1 text-right">{!showVar ? "?" : vr[i] === null ? "-" : `${vr[i]! >= 0 ? "−" : "+"}${fmt(Math.abs(vr[i]!) * 100, 0)} %`}</td>
                   </tr>
                 ))}
               </tbody>
@@ -378,7 +378,7 @@ export default function WeightingCalibrationLab(props: LabProps) {
             </div>
             <AccessibleVisualization
               viewBox="0 0 520 150"
-              summary={`${t.strip.replace("{o}", t.outcomeShort[P.outcome])}: ${t.truth} ${fmt(fr.truth, 2)}; ${strip.map((s) => `${s.label} ${s.v === null ? "—" : fmt(s.v, 2)}`).join("; ")}.`}
+              summary={`${t.strip.replace("{o}", t.outcomeShort[P.outcome])}: ${t.truth} ${fmt(fr.truth, 2)}, ${strip.map((s) => `${s.label} ${s.v === null ? "-" : fmt(s.v, 2)}`).join(", ")}.`}
             >
               <line x1={SX(fr.truth)} x2={SX(fr.truth)} y1={10} y2={124} stroke="var(--ink)" strokeDasharray="4 3" />
               <text x={SX(fr.truth)} y={140} textAnchor="middle" fontSize={10} fill="var(--ink)" className="font-mono">
@@ -415,8 +415,8 @@ export default function WeightingCalibrationLab(props: LabProps) {
                   <tr key={r.outcome} className="border-t border-line">
                     <td className="py-1 font-sans">{t.outcomeShort[r.outcome]}</td>
                     <td className="py-1 text-right">{fmt(r.biasU, 2)}</td>
-                    <td className={cn("py-1 text-right", r.biasC !== null && Math.abs(r.biasC) > Math.max(0.5, 2 * ((r.sdC ?? 0) / Math.sqrt(sim.reps))) && "text-attention-ink")}>{r.biasC === null ? "—" : fmt(r.biasC, 2)}</td>
-                    <td className="py-1 text-right">{r.sdC === null ? "—" : fmt(r.sdC, 3)}</td>
+                    <td className={cn("py-1 text-right", r.biasC !== null && Math.abs(r.biasC) > Math.max(0.5, 2 * ((r.sdC ?? 0) / Math.sqrt(sim.reps))) && "text-attention-ink")}>{r.biasC === null ? "-" : fmt(r.biasC, 2)}</td>
+                    <td className="py-1 text-right">{r.sdC === null ? "-" : fmt(r.sdC, 3)}</td>
                   </tr>
                 ))}
               </tbody>

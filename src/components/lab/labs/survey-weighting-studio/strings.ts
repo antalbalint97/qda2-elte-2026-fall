@@ -3,7 +3,7 @@ import type { Lang } from "@/content/curriculum/types";
 
 const sws_t_en = {
   "title": "Survey Design & Weighting Studio",
-  "unvalidated": "Hájek mean, linearised SE, closed forms and deff match R survey 4.2.1 on samples drawn by this studio (scripts/validation/studio_reference.R). Not validated: the SE after post-stratification or raking treats adjusted weights as fixed (the calibration step is ignored); two-stage samples use the with-replacement ultimate-cluster approximation.",
+  "unvalidated": "Hájek mean, linearised SE, closed forms and deff match R survey 4.2.1 on samples drawn by this studio (scripts/validation/studio_reference.R). Not validated: the SE after post-stratification or raking treats adjusted weights as fixed (the calibration step is ignored), two-stage samples use the with-replacement ultimate-cluster approximation.",
   "sampling": "Sampling Universe",
   "atlas": "Atlas",
   "teach": "Teach",
@@ -14,15 +14,15 @@ const sws_t_en = {
   "readouts": "Readouts",
   "formula": [
     "Ȳ = (1/N) Σ_U yₖ",
-    "Ȳ_frame = (1/N_F) Σ_F yₖ ;  bias_cov = Ȳ_frame − Ȳ",
-    "πₖ = n/N  (SRS) ;  n_h/N_h  (strat) ;  a/A  (cluster) ;  (a/A)(m/M_i)  (two-stage)",
-    "dₖ = 1/πₖ ;  Σ_s dₖ ≈ N_F",
-    "ȳ_unw = Σy/n ;  ȳ_HT = Σdy / N_F ;  ȳ_H = Σdy / Σd",
-    "E[ȳ_H − Ȳ_F] ≈ Cov(ρₖ, yₖ)/ρ̄  — depends on the correlation of response with y, not on ρ̄ alone",
-    "wₖ = dₖ · N_g / N̂_g   (post-strat) ;  iterate over margins (raking)",
+    "Ȳ_frame = (1/N_F) Σ_F yₖ, bias_cov = Ȳ_frame − Ȳ",
+    "πₖ = n/N  (SRS), n_h/N_h  (strat), a/A  (cluster), (a/A)(m/M_i)  (two-stage)",
+    "dₖ = 1/πₖ, Σ_s dₖ ≈ N_F",
+    "ȳ_unw = Σy/n, ȳ_HT = Σdy / N_F, ȳ_H = Σdy / Σd",
+    "E[ȳ_H − Ȳ_F] ≈ Cov(ρₖ, yₖ)/ρ̄  - depends on the correlation of response with y, not on ρ̄ alone",
+    "wₖ = dₖ · N_g / N̂_g   (post-strat), iterate over margins (raking)",
     "V̂_lin = Σ_h a_h/(a_h−1) Σ_i (U_hi − Ū_h)² ,  U_hi = Σ_k∈i wₖ(yₖ − ȳ_H)/Σw",
-    "deff = V̂_design / V̂_SRS ;  n_eff = n/deff ;  n_eff,w = (Σw)²/Σw²",
-    "SD(ȳ_H over repeats) ≈ SE ;  mean(ȳ_H) − Ȳ_F ≈ bias"
+    "deff = V̂_design / V̂_SRS, n_eff = n/deff, n_eff,w = (Σw)²/Σw²",
+    "SD(ȳ_H over repeats) ≈ SE, mean(ȳ_H) − Ȳ_F ≈ bias"
   ],
   "task": "Task",
   "st": [
@@ -42,7 +42,7 @@ const sws_t_en = {
     "The sampling frame and coverage error",
     "Selecting a probability sample",
     "Inclusion probabilities and base weights",
-    "Unweighted, Horvitz–Thompson and Hájek estimates",
+    "Unweighted, Horvitz-Thompson and Hájek estimates",
     "Nonresponse: rate is not bias",
     "Post-stratification and raking",
     "Three standard errors for one mean",
@@ -50,16 +50,16 @@ const sws_t_en = {
     "Repeat the experiment: bias and variance emerge"
   ],
   "lead": [
-    "Every dot is one person. Three education groups differ in political-knowledge score (0–100). Ȳ is the quantity we want; it is fixed, we just cannot see it in practice.",
+    "Every dot is one person. Three education groups differ in political-knowledge score (0-100). Ȳ is the quantity we want, it is fixed, we just cannot see it in practice.",
     "Only units on the frame can be sampled. Hollow dots are not on the frame. A perfect sample of a bad frame estimates the frame mean, not Ȳ.",
-    "Choose a design and draw a sample. Dark rings mark sampled units; for cluster designs whole blocks are taken. One random sample is not automatically representative.",
+    "Choose a design and draw a sample. Dark rings mark sampled units, for cluster designs whole blocks are taken. One random sample is not automatically representative.",
     "Hover a unit: πₖ is set by the design, not estimated from data. The base weight dₖ = 1/πₖ says how many population units this one stands for. Dot size now shows dₖ.",
-    "The unweighted mean treats every respondent as one person. HT divides the weighted total by the known N; Hájek divides by the sum of weights. Compare both with Ȳ and Ȳ_frame.",
-    "Switch on a response mechanism. When responding depends on the outcome itself, the estimate drifts even though π and d are correct — the response rate alone tells you nothing about bias.",
-    "Post-stratification matches weighted group counts to the known N_g; raking matches two margins. Composition is repaired; outcome-related bias is only partly removed. Benchmarks must be known from outside the survey.",
+    "The unweighted mean treats every respondent as one person. HT divides the weighted total by the known N, Hájek divides by the sum of weights. Compare both with Ȳ and Ȳ_frame.",
+    "Switch on a response mechanism. When responding depends on the outcome itself, the estimate drifts even though π and d are correct - the response rate alone tells you nothing about bias.",
+    "Post-stratification matches weighted group counts to the known N_g, raking matches two margins. Composition is repaired, outcome-related bias is only partly removed. Benchmarks must be known from outside the survey.",
     "Naive s/√n ignores the design. The closed form applies to this design only. The linearised estimate honours strata, PSUs and weights (with-replacement approximation, as svydesign without fpc). Each bar is labelled with its method.",
-    "deff = V_design / V_SRS at the same n. Kish's n_eff,w counts only unequal weights; clustering and stratification change precision independently of the weights. A nominal n of 120 can be worth 40 — or 150.",
-    "Draw hundreds of samples from the same design. The histogram of Hájek means is the sampling distribution; its SD is the empirical standard error. Compare with the average linearised SE and with Ȳ."
+    "deff = V_design / V_SRS at the same n. Kish's n_eff,w counts only unequal weights, clustering and stratification change precision independently of the weights. A nominal n of 120 can be worth 40 - or 150.",
+    "Draw hundreds of samples from the same design. The histogram of Hájek means is the sampling distribution, its SD is the empirical standard error. Compare with the average linearised SE and with Ȳ."
   ],
   "legend": {
     "A": "Primary (A)",
@@ -74,7 +74,7 @@ const sws_t_en = {
     "Composition: population vs frame",
     "Composition: population vs sample",
     "Base weights dₖ = 1/πₖ",
-    "Estimates on the 0–100 scale",
+    "Estimates on the 0-100 scale",
     "Composition: population vs respondents",
     "Weights after adjustment",
     "Standard error of the mean",
@@ -126,10 +126,10 @@ const sws_t_en = {
   },
   "notes": {
     "frame": "Coverage error does not shrink with n.",
-    "nr": "Weights d = 1/π are still correct; the sample is not.",
+    "nr": "Weights d = 1/π are still correct, the sample is not.",
     "adj": "Known benchmarks: N_g (census), x margins. Unknown: the outcome.",
-    "deff": "Do not read deff as a property of the survey; it is a property of each estimate.",
-    "rep": "Finite-simulation estimate; not an analytical value."
+    "deff": "Do not read deff as a property of the survey, it is a property of each estimate.",
+    "rep": "Finite-simulation estimate, not an analytical value."
   },
   "est": {
     "truth": "Ȳ",
@@ -154,7 +154,7 @@ export type SwsTStrings = typeof sws_t_en;
 
 const sws_t_hu: SwsTStrings = {
   "title": "Survey tervezés és súlyozás stúdió",
-  "unvalidated": "A Hájek-átlag, a linearizált SE, a zárt képletek és a deff egyezik az R survey 4.2.1 eredményeivel az itt húzott mintákon (scripts/validation/studio_reference.R). Nem validált: utólagos rétegzés vagy raking után az SE a korrigált súlyokat rögzítettnek tekinti (a kalibrációs lépést figyelmen kívül hagyja); kétlépcsős mintánál visszatevéses ultimate-cluster közelítés.",
+  "unvalidated": "A Hájek-átlag, a linearizált SE, a zárt képletek és a deff egyezik az R survey 4.2.1 eredményeivel az itt húzott mintákon (scripts/validation/studio_reference.R). Nem validált: utólagos rétegzés vagy raking után az SE a korrigált súlyokat rögzítettnek tekinti (a kalibrációs lépést figyelmen kívül hagyja), kétlépcsős mintánál visszatevéses ultimate-cluster közelítés.",
   "sampling": "Mintavételi univerzum",
   "atlas": "Atlasz",
   "teach": "Vetítés",
@@ -165,15 +165,15 @@ const sws_t_hu: SwsTStrings = {
   "readouts": "Kiolvasások",
   "formula": [
     "Ȳ = (1/N) Σ_U yₖ",
-    "Ȳ_frame = (1/N_F) Σ_F yₖ ;  bias_cov = Ȳ_frame − Ȳ",
-    "πₖ = n/N  (SRS) ;  n_h/N_h  (strat) ;  a/A  (cluster) ;  (a/A)(m/M_i)  (two-stage)",
-    "dₖ = 1/πₖ ;  Σ_s dₖ ≈ N_F",
-    "ȳ_unw = Σy/n ;  ȳ_HT = Σdy / N_F ;  ȳ_H = Σdy / Σd",
-    "E[ȳ_H − Ȳ_F] ≈ Cov(ρₖ, yₖ)/ρ̄  — depends on the correlation of response with y, not on ρ̄ alone",
-    "wₖ = dₖ · N_g / N̂_g   (post-strat) ;  iterate over margins (raking)",
+    "Ȳ_frame = (1/N_F) Σ_F yₖ, bias_cov = Ȳ_frame − Ȳ",
+    "πₖ = n/N  (SRS), n_h/N_h  (strat), a/A  (cluster), (a/A)(m/M_i)  (two-stage)",
+    "dₖ = 1/πₖ, Σ_s dₖ ≈ N_F",
+    "ȳ_unw = Σy/n, ȳ_HT = Σdy / N_F, ȳ_H = Σdy / Σd",
+    "E[ȳ_H − Ȳ_F] ≈ Cov(ρₖ, yₖ)/ρ̄  - depends on the correlation of response with y, not on ρ̄ alone",
+    "wₖ = dₖ · N_g / N̂_g   (post-strat), iterate over margins (raking)",
     "V̂_lin = Σ_h a_h/(a_h−1) Σ_i (U_hi − Ū_h)² ,  U_hi = Σ_k∈i wₖ(yₖ − ȳ_H)/Σw",
-    "deff = V̂_design / V̂_SRS ;  n_eff = n/deff ;  n_eff,w = (Σw)²/Σw²",
-    "SD(ȳ_H over repeats) ≈ SE ;  mean(ȳ_H) − Ȳ_F ≈ bias"
+    "deff = V̂_design / V̂_SRS, n_eff = n/deff, n_eff,w = (Σw)²/Σw²",
+    "SD(ȳ_H over repeats) ≈ SE, mean(ȳ_H) − Ȳ_F ≈ bias"
   ],
   "task": "Feladat",
   "st": [
@@ -193,7 +193,7 @@ const sws_t_hu: SwsTStrings = {
     "A mintavételi keret és a lefedettségi hiba",
     "Valószínűségi minta kiválasztása",
     "Beválasztási valószínűségek és alapsúlyok",
-    "Súlyozatlan, Horvitz–Thompson- és Hájek-becslés",
+    "Súlyozatlan, Horvitz-Thompson- és Hájek-becslés",
     "Nemválaszolás: az arány nem torzítás",
     "Utólagos rétegzés és raking",
     "Három standard hiba egy átlagra",
@@ -201,16 +201,16 @@ const sws_t_hu: SwsTStrings = {
     "Ismételd a kísérletet: torzítás és variancia"
   ],
   "lead": [
-    "Minden pont egy személy. Három iskolázottsági csoport politikai tudása (0–100) különbözik. Ȳ a keresett mennyiség: rögzített, csak a gyakorlatban nem látjuk.",
+    "Minden pont egy személy. Három iskolázottsági csoport politikai tudása (0-100) különbözik. Ȳ a keresett mennyiség: rögzített, csak a gyakorlatban nem látjuk.",
     "Csak a keretben lévő egységek kerülhetnek mintába. Az üres pontok nincsenek a keretben. Egy rossz keret tökéletes mintája a keret átlagát becsli, nem Ȳ-t.",
-    "Válassz mintatervet és húzz mintát. A sötét karika a mintába került egységet jelöli; csoportos tervnél egész blokkok kerülnek be. Egy véletlen minta nem automatikusan reprezentatív.",
+    "Válassz mintatervet és húzz mintát. A sötét karika a mintába került egységet jelöli, csoportos tervnél egész blokkok kerülnek be. Egy véletlen minta nem automatikusan reprezentatív.",
     "Vidd az egeret egy egységre: πₖ-t a terv adja, nem az adatból becsüljük. Az alapsúly dₖ = 1/πₖ: hány populációs egységet képvisel. A pont mérete most dₖ.",
     "A súlyozatlan átlag minden válaszolót egy főnek vesz. A HT a súlyozott összeget az ismert N-nel, a Hájek a súlyok összegével osztja. Vesd össze Ȳ-vel és Ȳ_keret-tel.",
-    "Kapcsolj be válaszadási mechanizmust. Ha a válaszolás magától a kimenettől függ, a becslés elúszik, bár π és d helyes — a válaszadási arány önmagában semmit nem mond a torzításról.",
-    "Az utólagos rétegzés a súlyozott csoportlétszámokat az ismert N_g-hez igazítja; a raking két peremet. Az összetétel helyreáll; a kimenettel összefüggő torzítás csak részben tűnik el. A benchmarkot a surveyen kívülről kell ismerni.",
+    "Kapcsolj be válaszadási mechanizmust. Ha a válaszolás magától a kimenettől függ, a becslés elúszik, bár π és d helyes - a válaszadási arány önmagában semmit nem mond a torzításról.",
+    "Az utólagos rétegzés a súlyozott csoportlétszámokat az ismert N_g-hez igazítja, a raking két peremet. Az összetétel helyreáll, a kimenettel összefüggő torzítás csak részben tűnik el. A benchmarkot a surveyen kívülről kell ismerni.",
     "A naiv s/√n figyelmen kívül hagyja a tervet. A zárt képlet csak erre a tervre érvényes. A linearizált becslés figyelembe veszi a rétegeket, PSU-kat és súlyokat (visszatevéses közelítés, mint svydesign fpc nélkül). Minden oszlopon ott a módszer neve.",
-    "deff = V_terv / V_EVM azonos n mellett. Kish n_eff,w csak az egyenlőtlen súlyokat számolja; a csoportosítás és rétegzés a súlyoktól függetlenül változtatja a pontosságot. Egy névleges n = 120 érhet 40-et — vagy 150-et.",
-    "Húzz több száz mintát ugyanabból a tervből. A Hájek-átlagok hisztogramja a mintavételi eloszlás; szórása az empirikus standard hiba. Vesd össze az átlagos linearizált SE-vel és Ȳ-vel."
+    "deff = V_terv / V_EVM azonos n mellett. Kish n_eff,w csak az egyenlőtlen súlyokat számolja, a csoportosítás és rétegzés a súlyoktól függetlenül változtatja a pontosságot. Egy névleges n = 120 érhet 40-et - vagy 150-et.",
+    "Húzz több száz mintát ugyanabból a tervből. A Hájek-átlagok hisztogramja a mintavételi eloszlás, szórása az empirikus standard hiba. Vesd össze az átlagos linearizált SE-vel és Ȳ-vel."
   ],
   "legend": {
     "A": "Alapfok (A)",
@@ -225,7 +225,7 @@ const sws_t_hu: SwsTStrings = {
     "Összetétel: populáció és keret",
     "Összetétel: populáció és minta",
     "Alapsúlyok dₖ = 1/πₖ",
-    "Becslések a 0–100 skálán",
+    "Becslések a 0-100 skálán",
     "Összetétel: populáció és válaszolók",
     "Súlyok korrekció után",
     "Az átlag standard hibája",
@@ -277,7 +277,7 @@ const sws_t_hu: SwsTStrings = {
   },
   "notes": {
     "frame": "A lefedettségi hiba nem csökken n-nel.",
-    "nr": "A d = 1/π súlyok helyesek; a minta nem.",
+    "nr": "A d = 1/π súlyok helyesek, a minta nem.",
     "adj": "Ismert benchmark: N_g (népszámlálás), x peremek. Ismeretlen: a kimenet.",
     "deff": "A deff nem a survey tulajdonsága, hanem az egyes becsléseké.",
     "rep": "Véges szimulációs becslés, nem analitikus érték."

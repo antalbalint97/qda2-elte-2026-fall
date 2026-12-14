@@ -94,7 +94,7 @@ function Heatmap({ reversed, included }: { reversed: boolean[]; included: boolea
     <div className="overflow-x-auto" tabIndex={0} role="region" aria-label="Correlations between the items as currently scored">
       <table className="border-separate border-spacing-0.5 text-[11px] tabular-nums">
         <caption className="pb-2 text-left text-xs text-muted">
-          Correlations between items, as currently scored. <span className="text-accent">Blue</span>: they rise together;{" "}
+          Correlations between items, as currently scored. <span className="text-accent">Blue</span>: they rise together,{" "}
           <span className="text-neg">red</span>: one rises as the other falls.
         </caption>
         <thead>

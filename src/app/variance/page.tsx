@@ -86,7 +86,7 @@ export default function VariancePage() {
           </div>
           <p className="text-sm text-muted">
             Why n − 1 and not n? The deviations are measured from the sample&rsquo;s own mean, which sits exactly in the
-            middle of these observations, so they come out slightly too small. Dividing by n − 1 corrects for that; it is
+            middle of these observations, so they come out slightly too small. Dividing by n − 1 corrects for that, it is
             what SPSS reports.
           </p>
         </div>
@@ -125,7 +125,7 @@ export default function VariancePage() {
         kind="try"
         id="try"
         title="Error terms: why their spread matters"
-        intro="Behind every sample stands a population in which people also differ from the line. That error is invisible; the residuals are our estimate of it. Its spread decides how much one sample can be trusted."
+        intro="Behind every sample stands a population in which people also differ from the line. That error is invisible, the residuals are our estimate of it. Its spread decides how much one sample can be trusted."
       >
         <div className="space-y-6">
           <ErrorDance />
@@ -175,9 +175,9 @@ export default function VariancePage() {
         <div className="space-y-6">
           <BeforeSpss
             items={[
-              { q: "Which variable?", a: <Role r="Y">trust in parliament 0–10</Role> },
+              { q: "Which variable?", a: <Role r="Y">trust in parliament 0-10</Role> },
               { q: "Separately by group?", a: <>Yes: <Role r="X">group</Role> as factor</> },
-              { q: "Which statistics?", a: "Mean and median for the centre; SD (or variance), minimum, maximum for the spread; skewness for the shape." },
+              { q: "Which statistics?", a: "Mean and median for the centre, SD (or variance), minimum, maximum for the spread, skewness for the shape." },
               { q: "Which picture?", a: "Histogram or boxplot per group: the shape is the point." },
             ]}
           />
@@ -200,7 +200,7 @@ export default function VariancePage() {
               1: "Identical means (and medians) in all four groups: the centre does not tell them apart.",
               2: "The SD does: from under 1 point (consensus) to about 4 points (polarised). Skewness flags group D's long right tail.",
             }}
-            footnote="Explore also gives a 95% CI for the mean, the interquartile range, kurtosis, histograms and boxplots. In SPSS: Plots → Histogram; Factor List: the group variable."
+            footnote="Explore also gives a 95% CI for the mean, the interquartile range, kurtosis, histograms and boxplots. In SPSS: Plots → Histogram, Factor List: the group variable."
           />
           <p className="text-sm text-muted">
             Even this table cannot show that group C is split into two camps: the SD is large, but a wide spread and

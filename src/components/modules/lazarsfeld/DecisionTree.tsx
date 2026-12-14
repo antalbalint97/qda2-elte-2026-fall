@@ -70,7 +70,7 @@ export function DecisionTree() {
       <div className="rounded-xl border border-line bg-surface p-4 text-center">
         <p className="text-xs font-semibold uppercase tracking-[0.12em] text-faint">Question 1</p>
         <p className="mt-1 font-medium text-ink">
-          What happens to the X–Y relationship after controlling for Z?
+          What happens to the X-Y relationship after controlling for Z?
         </p>
       </div>
       <Connector on={!!q1} />

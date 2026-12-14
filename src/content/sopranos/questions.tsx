@@ -82,23 +82,23 @@ export const LEVEL_QUESTIONS: ChoiceQuestion[] = [
       scale:
         "Defensible if you treat it as ‘number of seasons elapsed’. But seasons are not equally spaced in time or content, so the course treats season as an ordered category.",
     },
-    explanation: "Seasons are ordered categories. The order is meaningful; equal distances between them are not guaranteed (breaks between seasons differ).",
+    explanation: "Seasons are ordered categories. The order is meaningful, equal distances between them are not guaranteed (breaks between seasons differ).",
   },
   {
     kind: "choice",
     id: "sop-lvl-rating",
     concept: "measurement",
     format: "Classify variable",
-    prompt: "episode_rating: the average audience rating of the episode on a 0–10 scale, e.g. 8.4. What is its measurement level?",
+    prompt: "episode_rating: the average audience rating of the episode on a 0-10 scale, e.g. 8.4. What is its measurement level?",
     options: LEVELS({
       nominal: "8.9 is clearly higher than 8.1, so the values are ordered. Nominal ignores that.",
     }),
     correct: "scale",
     partial: {
       ordinal:
-        "A single 0–10 answer from one viewer is arguably ordinal. This variable is an average of many ratings, and by course convention 0–10 rating scales are treated as scale.",
+        "A single 0-10 answer from one viewer is arguably ordinal. This variable is an average of many ratings, and by course convention 0-10 rating scales are treated as scale.",
     },
-    explanation: "An average of many 0–10 ratings is a number where differences are meaningful (8.9 − 8.4 = 0.5 points). Treat it as scale.",
+    explanation: "An average of many 0-10 ratings is a number where differences are meaningful (8.9 − 8.4 = 0.5 points). Treat it as scale.",
   },
   {
     kind: "choice",
@@ -199,7 +199,7 @@ export const ROLE_QUESTIONS: ChoiceQuestion[] = [
       ],
     ),
     correct: "a",
-    explanation: "The groups we compare (early vs late seasons) define X; the variable we compare between them (number of violent events) is Y.",
+    explanation: "The groups we compare (early vs late seasons) define X, the variable we compare between them (number of violent events) is Y.",
   },
   {
     kind: "choice",
@@ -237,7 +237,7 @@ export const ROLE_QUESTIONS: ChoiceQuestion[] = [
     ],
     correct: "Z",
     explanation:
-      "therapy_scene is now held constant: we look at the tone–violence relationship separately within its two categories. The same variable was X in the previous question. Its measurement level (nominal) did not change; only the research question did.",
+      "therapy_scene is now held constant: we look at the tone-violence relationship separately within its two categories. The same variable was X in the previous question. Its measurement level (nominal) did not change, only the research question did.",
   },
   {
     kind: "choice",
@@ -250,7 +250,7 @@ export const ROLE_QUESTIONS: ChoiceQuestion[] = [
       { id: "false", label: "False" },
     ],
     correct: "false",
-    explanation: "Measurement level ≠ variable role. The level is a property of the variable; the role comes from the research question.",
+    explanation: "Measurement level ≠ variable role. The level is a property of the variable, the role comes from the research question.",
   },
 ];
 
@@ -410,7 +410,7 @@ export const qTempting: ChoiceQuestion = {
     { id: "no", label: "No: it uses the wrong denominator." },
   ],
   correct: "no",
-  explanation: `To ask whether later seasons are more likely to be violent, the denominator must be the episodes in each period: ${pct(EARLY_PCT)} of the ${EARLY_N} early-season episodes vs ${pct(LATE_PCT)} of the ${LATE_N} late-season episodes contain major violence. That comparison answers the question; ‘${LATE_SHARE_OF_MAJOR.toFixed(0)}% of violent episodes’ does not.`,
+  explanation: `To ask whether later seasons are more likely to be violent, the denominator must be the episodes in each period: ${pct(EARLY_PCT)} of the ${EARLY_N} early-season episodes vs ${pct(LATE_PCT)} of the ${LATE_N} late-season episodes contain major violence. That comparison answers the question, ‘${LATE_SHARE_OF_MAJOR.toFixed(0)}% of violent episodes’ does not.`,
 };
 
 export const qCrosstabMethod: ChoiceQuestion = {
@@ -490,7 +490,7 @@ const scenarioTable = (k: keyof typeof SCENARIOS) => {
   return (
     <MiniTable
       caption={`Hypothetical partial tables: % of episodes with major violence, by ${s.z.toLowerCase()}`}
-      head={["", "Seasons 1–3", "Seasons 4–6", "Difference"]}
+      head={["", "Seasons 1-3", "Seasons 4-6", "Difference"]}
       rows={[
         ["Zero-order (all episodes)", pct(EARLY_PCT), pct(LATE_PCT), `+${(LATE_PCT - EARLY_PCT).toFixed(1)}`],
         ...s.partials.map((p, i) => [s.zCats[i], `${p[0]}%`, `${p[1]}%`, `+${p[1] - p[0]}`]),
@@ -551,7 +551,7 @@ export const qLzC: ChoiceQuestion = {
   id: "sop-lz-c",
   concept: "lazarsfeld-pattern",
   format: "Scenario C",
-  prompt: "Controlling for production budget, the season–violence relationship disappears. Which Lazarsfeld pattern?",
+  prompt: "Controlling for production budget, the season-violence relationship disappears. Which Lazarsfeld pattern?",
   context: scenarioTable("C"),
   options: PATTERNS({
     rep: "The relationship did not stay the same: it went from +28 to about +2 in both budget groups.",
@@ -560,7 +560,7 @@ export const qLzC: ChoiceQuestion = {
   }),
   correct: "interp",
   explanation:
-    "The relationship disappears and Z is intervening (X → Z → Y): interpretation. The season–violence relationship runs through production resources.",
+    "The relationship disappears and Z is intervening (X → Z → Y): interpretation. The season-violence relationship runs through production resources.",
 };
 
 export const qLzDWhere: ChoiceQuestion = {
@@ -591,7 +591,7 @@ export const qLzD: ChoiceQuestion = {
   }),
   correct: "expl",
   explanation:
-    "The relationship disappears and Z is antecedent: explanation. The original season–violence association is accounted for by the earlier policy change that affected both.",
+    "The relationship disappears and Z is antecedent: explanation. The original season-violence association is accounted for by the earlier policy change that affected both.",
 };
 
 /* ================= PART 6: Put the analysis in order ================= */
@@ -752,11 +752,11 @@ export const qTBRoles: ChoiceQuestion = {
   format: "Question B · variables",
   prompt: "Which is the grouping variable and which is the test (dependent) variable?",
   options: [
-    { id: "a", label: "Grouping: therapy_scene; test variable: violence_event_count" },
-    { id: "b", label: "Grouping: violence_event_count; test variable: therapy_scene", why: "Reversed: we compare mean violence (scale) between the two therapy groups." },
+    { id: "a", label: "Grouping: therapy_scene, test variable: violence_event_count" },
+    { id: "b", label: "Grouping: violence_event_count, test variable: therapy_scene", why: "Reversed: we compare mean violence (scale) between the two therapy groups." },
   ],
   correct: "a",
-  explanation: "therapy_scene (0/1) defines the two groups; violence_event_count is the scale variable whose means are compared.",
+  explanation: "therapy_scene (0/1) defines the two groups, violence_event_count is the scale variable whose means are compared.",
 };
 
 export const qTC: ChoiceQuestion = {
@@ -767,7 +767,7 @@ export const qTC: ChoiceQuestion = {
   prompt:
     "Every episode has two coded counts: family_conflict_count and crime_conflict_count. “Within the same episodes, are crime-related conflicts more frequent than family-related conflicts?” Which test?",
   options: TTESTS({
-    one: "There is no fixed benchmark value; there are two measured variables.",
+    one: "There is no fixed benchmark value, there are two measured variables.",
     ind: "The two counts are not from two separate groups of episodes: both come from every episode.",
   }),
   correct: "paired",
@@ -819,7 +819,7 @@ export const T_OUTPUT_QUESTIONS: ChoiceQuestion[] = [
       { id: "noth", label: "Episodes without a therapy scene" },
     ],
     correct: "noth",
-    explanation: `Without therapy: M = ${gN.m.toFixed(2)}; with therapy: M = ${gT.m.toFixed(2)}. The mean difference (therapy − no therapy) is ${(gT.m - gN.m).toFixed(2)}, hence the negative t.`,
+    explanation: `Without therapy: M = ${gN.m.toFixed(2)}, with therapy: M = ${gT.m.toFixed(2)}. The mean difference (therapy − no therapy) is ${(gT.m - gN.m).toFixed(2)}, hence the negative t.`,
   },
   {
     kind: "choice",
@@ -924,7 +924,7 @@ export const BOSS_QUESTIONS: ChoiceQuestion[] = [
     prompt: "What are the measurement levels of early_late, major_violence and finale_episode?",
     options: [
       { id: "a", label: "All three are nominal (dichotomous)" },
-      { id: "b", label: "early_late is scale because it is based on season numbers", why: "early_late itself has only two categories (0 = seasons 1–3, 1 = seasons 4–6). The variable in the analysis is dichotomous." },
+      { id: "b", label: "early_late is scale because it is based on season numbers", why: "early_late itself has only two categories (0 = seasons 1-3, 1 = seasons 4-6). The variable in the analysis is dichotomous." },
       { id: "c", label: "major_violence is scale because it is coded 0/1", why: "0/1 codes are labels for two categories." },
     ],
     correct: "a",
@@ -955,7 +955,7 @@ export const BOSS_QUESTIONS: ChoiceQuestion[] = [
       { id: "c", label: "Strong association, because p < .05.", why: "Strength is V, not p. V ≈ .28 is weak-to-moderate." },
     ],
     correct: "a",
-    explanation: "p < .05 → reject independence; V describes the strength as weak-to-moderate.",
+    explanation: "p < .05 → reject independence, V describes the strength as weak-to-moderate.",
   },
   {
     kind: "choice",
@@ -966,7 +966,7 @@ export const BOSS_QUESTIONS: ChoiceQuestion[] = [
     context: (
       <MiniTable
         caption="Partial tables from the dataset: % of episodes with major violence"
-        head={["", "Seasons 1–3", "Seasons 4–6", "Difference"]}
+        head={["", "Seasons 1-3", "Seasons 4-6", "Difference"]}
         rows={[
           [`Zero-order (n = ${N})`, pct(EARLY_PCT), pct(LATE_PCT), `+${(LATE_PCT - EARLY_PCT).toFixed(1)}`],
           [
@@ -990,7 +990,7 @@ export const BOSS_QUESTIONS: ChoiceQuestion[] = [
       { id: "only", label: "It only exists among finales", why: "The difference among ordinary episodes is almost as large as the zero-order one, so finales are not where the relationship comes from." },
     ],
     correct: "same",
-    explanation: `Ordinary episodes: +${(nf[1][1] - nf[0][1]).toFixed(1)} points; finales: +${(fi[1][1] - fi[0][1]).toFixed(1)} points (but only ${PARTIAL_FINALE.flat().reduce((a, b) => a + b, 0)} finales, so that percentage moves 33 points per episode). The relationship survives control.`,
+    explanation: `Ordinary episodes: +${(nf[1][1] - nf[0][1]).toFixed(1)} points, finales: +${(fi[1][1] - fi[0][1]).toFixed(1)} points (but only ${PARTIAL_FINALE.flat().reduce((a, b) => a + b, 0)} finales, so that percentage moves 33 points per episode). The relationship survives control.`,
   },
   {
     kind: "choice",
@@ -1021,7 +1021,7 @@ export const BOSS_QUESTIONS: ChoiceQuestion[] = [
     ),
     correct: "neither",
     explanation:
-      "Finale status is a structural feature of an episode's position within a season. It is not caused by the season period and does not cause it, and it is (almost) unrelated to X. A Z that is unrelated to X cannot explain the X–Y relationship, which is why the result is replication.",
+      "Finale status is a structural feature of an episode's position within a season. It is not caused by the season period and does not cause it, and it is (almost) unrelated to X. A Z that is unrelated to X cannot explain the X-Y relationship, which is why the result is replication.",
   },
   {
     kind: "choice",

@@ -1,4 +1,4 @@
-// Survey engine (src/lib/engine/survey-*.ts) against hand-derived closed forms (fixtures F1–F10 of the
+// Survey engine (src/lib/engine/survey-*.ts) against hand-derived closed forms (fixtures F1-F10 of the
 // V3 package) and against R `survey` 4.x (tests/unit/fixtures/survey-reference.json, written by
 // scripts/validation/survey_reference.R). Each R comparison uses the same design declaration on both sides.
 import assert from "node:assert/strict";
@@ -24,7 +24,7 @@ const stratObs = () => [
 ];
 const clusObs = () => [[1, 2, 3], [5, 6, 7]].flatMap((ys, c) => ys.map((y) => ({ y, w: 2, stratum: "all", psu: c, fpc: 4 })));
 
-describe("closed-form fixtures F1–F10 (hand-derived) and R survey", () => {
+describe("closed-form fixtures F1-F10 (hand-derived) and R survey", () => {
   test("F1 SRS: Hájek mean, Var with and without FPC", () => {
     close(E.svyMean(srsObs()).est, 5, 1e-12, "F1a");
     close(E.svyMean(srsObs(), { fpc: true }).variance, 1.0, 1e-12, "F1b");
@@ -93,7 +93,7 @@ describe("stratified cluster survey vs R survey 4.x", () => {
     const noStrata = obs.map((o) => ({ ...o, stratum: "all" }));
     close(E.replicateVar(noStrata, est, E.replicateWeights(noStrata, "jk1")).se, R.jk1.se, 1e-10, "JK1");
   });
-  test("Rao–Scott first- and second-order (svychisq)", () => {
+  test("Rao-Scott first- and second-order (svychisq)", () => {
     const rs = E.raoScott(obs, (o) => o.a, (o) => o.b);
     close(rs.pearson, R.raoScott.pearson, 1e-10, "Pearson X²");
     close(rs.chisqP, R.raoScott.chisqP, 1e-8, "first-order p");

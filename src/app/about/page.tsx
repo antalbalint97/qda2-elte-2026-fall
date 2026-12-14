@@ -99,7 +99,7 @@ export default function Page() {
         <Section title="Simulations versus findings">
           <p>
             The interactive charts compute their statistics live, in your browser, from the numbers shown. Moving a
-            slider changes a hypothetical dataset to show how a statistic behaves; it does not reveal anything new
+            slider changes a hypothetical dataset to show how a statistic behaves, it does not reveal anything new
             about the world. Formal inference in coursework should be based on real data analysed in SPSS.
           </p>
         </Section>
@@ -107,7 +107,7 @@ export default function Page() {
         <Section title="Known limitations">
           <ul className="list-disc space-y-1.5 pl-5">
             <li>
-              Simplified for teaching: the site follows the course&apos;s conventions (for example, treating 0–10 rating
+              Simplified for teaching: the site follows the course&apos;s conventions (for example, treating 0-10 rating
               scales as scale variables) and does not cover every assumption or alternative test.
             </li>
             <li>
@@ -116,7 +116,7 @@ export default function Page() {
             </li>
             <li>
               The &ldquo;explain my mistake&rdquo; feature is a preview that assembles explanations from course
-              definitions; no AI service is connected.
+              definitions, no AI service is connected.
             </li>
             <li>
               Progress is stored only in the current browser, so it does not follow you between devices and is lost if

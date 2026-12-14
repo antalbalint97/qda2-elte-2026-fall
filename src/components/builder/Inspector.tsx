@@ -233,7 +233,7 @@ export function Inspector({ course, bi, lang, t, onVariant, onRemove }: { course
 
       <div className="text-xs text-muted">
         <p>
-          {t.concepts}: {base.concepts.join(", ") || "—"}
+          {t.concepts}: {base.concepts.join(", ") || "-"}
         </p>
         <p>
           {t.review}: {Object.entries(base.review).map(([k, x]) => `${k} ${x}`).join(" · ")}

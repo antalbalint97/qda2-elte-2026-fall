@@ -57,7 +57,7 @@ function buildQuestions(s: Scenario, idx: number): ChoiceQuestion[] {
         {
           id: "ante",
           label: "Antecedent (Z → X → Y)",
-          why: `${s.z} does not come before ${s.x.toLowerCase()} in this design; it lies between X and Y.`,
+          why: `${s.z} does not come before ${s.x.toLowerCase()} in this design, it lies between X and Y.`,
         },
         {
           id: "inter",

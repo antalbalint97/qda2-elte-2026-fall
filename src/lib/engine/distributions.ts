@@ -1,6 +1,6 @@
 // Probability distributions. The normal, t, F and χ² core (log-gamma, incomplete beta and gamma)
 // is the SciPy-validated code in src/lib/stats.ts; this module adds quantiles, discrete families,
-// the noncentral t (power) and the studentised range (Tukey / Games–Howell).
+// the noncentral t (power) and the studentised range (Tukey / Games-Howell).
 import {
   chiSquareP,
   fP,
@@ -227,7 +227,7 @@ export function nctCdf(t: number, df: number, ncp: number): number | null {
     del = -ncp;
   }
   if (df > 4e5 || del * del > 2 * Math.LN2 * 1021) {
-    // Abramowitz–Stegun 26.7.10 normal approximation for extreme arguments
+    // Abramowitz-Stegun 26.7.10 normal approximation for extreme arguments
     const s = 1 / (4 * df);
     const v = normalCdf(tt * (1 - s), del, Math.sqrt(1 + tt * tt * 2 * s));
     return negdel ? 1 - v : v;
@@ -306,8 +306,8 @@ export function tPower(d: number, n: number, alpha = 0.05, sided: 1 | 2 = 2, typ
 /** Family-wise error rate of m independent tests at level α. */
 export const fwer = (alpha: number, m: number): number => 1 - (1 - alpha) ** m;
 
-// ── studentised range (Tukey HSD, Games–Howell) ──────────────────────────────
-// Port of R's ptukey.c (Copenhaver & Holland 1988, AS 190 lineage): Gauss–Legendre quadrature
+// ── studentised range (Tukey HSD, Games-Howell) ──────────────────────────────
+// Port of R's ptukey.c (Copenhaver & Holland 1988, AS 190 lineage): Gauss-Legendre quadrature
 // over the range distribution (wprob) and over the χ-distributed denominator.
 const XLEG = [0.98156063424671925069, 0.904117256370474856678, 0.769902674194304687037, 0.587317954286617447297, 0.367831498998180193753, 0.125233408511468915472];
 const ALEG = [0.047175336386511827195, 0.106939325995318430960, 0.160078328543346226335, 0.203167426723065921749, 0.233492536538354808761, 0.249147045813402785001];

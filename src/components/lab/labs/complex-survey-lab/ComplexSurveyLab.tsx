@@ -83,7 +83,7 @@ export default function ComplexSurveyLab(props: LabProps) {
       const uu = us.filter((o) => o.psu === p);
       return { p, n: uu.length, m: sum(uu.map((o) => o.w * o.y)) / sum(uu.map((o) => o.w)) };
     });
-    return { h, psus, w: us.length ? fmt(mean(us.map((o) => o.w)) as number, 1) : "—" };
+    return { h, psus, w: us.length ? fmt(mean(us.map((o) => o.w)) as number, 1) : "-" };
   });
 
   // SE bars
@@ -119,10 +119,10 @@ export default function ComplexSurveyLab(props: LabProps) {
   const readouts: Readout[] = [
     { label: t.n, value: `${obs.length} · ${H * a} · ${H}` },
     { label: t.est, value: fmt(taylor.est, 2), tone: "model" },
-    { label: t.deff, value: taylor.deff === null ? "—" : fmt(taylor.deff, 2), tone: (taylor.deff ?? 1) > 1 ? "attention" : "muted" },
-    { label: t.neff, value: taylor.deff ? fmt(obs.length / taylor.deff, 0) : "—" },
+    { label: t.deff, value: taylor.deff === null ? "-" : fmt(taylor.deff, 2), tone: (taylor.deff ?? 1) > 1 ? "attention" : "muted" },
+    { label: t.neff, value: taylor.deff ? fmt(obs.length / taylor.deff, 0) : "-" },
     { label: t.df, value: String(df) },
-    { label: t.ci, value: taylor.taylor === null ? "—" : `[${fmt(taylor.est - tc * taylor.taylor, 2)}, ${fmt(taylor.est + tc * taylor.taylor, 2)}]`, tone: "model" },
+    { label: t.ci, value: taylor.taylor === null ? "-" : `[${fmt(taylor.est - tc * taylor.taylor, 2)}, ${fmt(taylor.est + tc * taylor.taylor, 2)}]`, tone: "model" },
   ];
   const live = t.live.replace("{d}", fmt(taylor.taylor ?? NaN, 3)).replace("{n}", fmt(ses.naive ?? NaN, 3));
 
@@ -235,8 +235,8 @@ export default function ComplexSurveyLab(props: LabProps) {
                 <p className="text-xs text-muted">{t.seNote.replace("{r}", String(sim.reps))}</p>
                 <AccessibleVisualization
                   viewBox="0 0 560 200"
-                  summary={`${t.seCmp}: ${bars.map((b) => `${b.k} ${b.v === null ? "—" : fmt(b.v, 3)}`).join("; ")}.`}
-                  table={{ caption: t.seCmp, columns: ["", "SE", "× naive"], rows: bars.map((b) => [b.k, b.v === null ? "—" : fmt(b.v, 4), b.v !== null && ses.naive ? fmt(b.v / ses.naive, 2) : "—"]) }}
+                  summary={`${t.seCmp}: ${bars.map((b) => `${b.k} ${b.v === null ? "-" : fmt(b.v, 3)}`).join(", ")}.`}
+                  table={{ caption: t.seCmp, columns: ["", "SE", "× naive"], rows: bars.map((b) => [b.k, b.v === null ? "-" : fmt(b.v, 4), b.v !== null && ses.naive ? fmt(b.v / ses.naive, 2) : "-"]) }}
                 >
                   {bars.map((b, i) => {
                     const y = 14 + i * 46;
@@ -247,7 +247,7 @@ export default function ComplexSurveyLab(props: LabProps) {
                         </text>
                         {b.v !== null && <rect x={200} y={y} width={BX(b.v) - 200} height={26} rx={3} fill={b.fill} />}
                         <text x={(b.v === null ? 200 : BX(b.v)) + 6} y={y + 17} fontSize={11} fill="var(--ink)" className="font-mono">
-                          {b.v === null ? "—" : fmt(b.v, 3)}
+                          {b.v === null ? "-" : fmt(b.v, 3)}
                           {b.v !== null && ses.naive && i > 0 ? ` (×${fmt(b.v / ses.naive, 2)})` : ""}
                         </text>
                       </g>
@@ -272,8 +272,8 @@ export default function ComplexSurveyLab(props: LabProps) {
                 <p className="text-xs text-muted">{t.domainNote}</p>
                 <AccessibleVisualization
                   viewBox="0 0 560 170"
-                  summary={`${t.domainTitle.replace("{d}", `${dom.key} = ${dom.value}`)} (n = ${de.n}): ${drows.map((r) => `${r.k} ${r.est === null ? "—" : fmt(r.est, 2)} ± ${r.se === null ? "—" : fmt(tc * r.se, 2)}`).join("; ")}; population ${fmt(domTruth, 2)}.`}
-                  table={{ caption: t.domainTitle.replace("{d}", `${dom.key} = ${dom.value}`), columns: ["", "est", "SE", "95 % CI"], rows: drows.map((r) => [r.k, r.est === null ? "—" : fmt(r.est, 2), r.se === null ? "—" : fmt(r.se, 3), r.est === null || r.se === null ? "—" : `${fmt(r.est - tc * r.se, 2)} … ${fmt(r.est + tc * r.se, 2)}`]) }}
+                  summary={`${t.domainTitle.replace("{d}", `${dom.key} = ${dom.value}`)} (n = ${de.n}): ${drows.map((r) => `${r.k} ${r.est === null ? "-" : fmt(r.est, 2)} ± ${r.se === null ? "-" : fmt(tc * r.se, 2)}`).join(", ")}, population ${fmt(domTruth, 2)}.`}
+                  table={{ caption: t.domainTitle.replace("{d}", `${dom.key} = ${dom.value}`), columns: ["", "est", "SE", "95 % CI"], rows: drows.map((r) => [r.k, r.est === null ? "-" : fmt(r.est, 2), r.se === null ? "-" : fmt(r.se, 3), r.est === null || r.se === null ? "-" : `${fmt(r.est - tc * r.se, 2)} … ${fmt(r.est + tc * r.se, 2)}`]) }}
                 >
                   <line x1={DX(domTruth)} x2={DX(domTruth)} y1={8} y2={140} stroke="var(--ink)" strokeDasharray="4 3" />
                   <text x={DX(domTruth)} y={158} textAnchor="middle" fontSize={10} fill="var(--ink)" className="font-mono">
@@ -321,16 +321,16 @@ export default function ComplexSurveyLab(props: LabProps) {
                 <dl className="mt-3 grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 text-sm" data-testid="rao-scott">
                   <dt className="text-muted">{t.pearson}</dt>
                   <dd className="font-mono">
-                    {rs.pearson === null ? "—" : fmt(rs.pearson, 3)} · df {rs.df}
+                    {rs.pearson === null ? "-" : fmt(rs.pearson, 3)} · df {rs.df}
                   </dd>
                   <dt className="text-muted">{t.naiveP}</dt>
-                  <dd className="font-mono text-residual-ink">{rs.pearson === null ? "—" : fmtP(chi2Sf(rs.pearson, rs.df))}</dd>
+                  <dd className="font-mono text-residual-ink">{rs.pearson === null ? "-" : fmtP(chi2Sf(rs.pearson, rs.df))}</dd>
                   <dt className="text-muted">{t.meanDeff}</dt>
-                  <dd className="font-mono">{rs.meanDelta === null ? "—" : fmt(rs.meanDelta, 3)}</dd>
+                  <dd className="font-mono">{rs.meanDelta === null ? "-" : fmt(rs.meanDelta, 3)}</dd>
                   <dt className="text-muted">{t.first}</dt>
-                  <dd className="font-mono text-model-ink">{rs.pearson === null || rs.meanDelta === null ? "—" : `${fmt(rs.pearson / rs.meanDelta, 3)}, p ${fmtP(rs.chisqP)}`}</dd>
+                  <dd className="font-mono text-model-ink">{rs.pearson === null || rs.meanDelta === null ? "-" : `${fmt(rs.pearson / rs.meanDelta, 3)}, p ${fmtP(rs.chisqP)}`}</dd>
                   <dt className="text-muted">{t.second}</dt>
-                  <dd className="font-mono text-model-ink">{rs.F === null ? "—" : `F = ${fmt(rs.F, 3)} on (${fmt(rs.ndf ?? NaN, 2)}, ${fmt(rs.ddf ?? NaN, 2)}), p ${fmtP(rs.Fp)}`}</dd>
+                  <dd className="font-mono text-model-ink">{rs.F === null ? "-" : `F = ${fmt(rs.F, 3)} on (${fmt(rs.ndf ?? NaN, 2)}, ${fmt(rs.ddf ?? NaN, 2)}), p ${fmtP(rs.Fp)}`}</dd>
                 </dl>
               </>
             )}

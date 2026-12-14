@@ -44,7 +44,7 @@ export function SameScore() {
       <h3 className="tracking-tight text-xl font-semibold text-ink">Two respondents, one number</h3>
       <p className="mt-1 max-w-2xl text-sm text-muted">
         Four items of a trust index, already pointing the same way (1 = low trust, 5 = high trust). Respondent A answers
-        consistently; change respondent B&rsquo;s answers and watch what the index keeps and what it throws away.
+        consistently, change respondent B&rsquo;s answers and watch what the index keeps and what it throws away.
       </p>
       <div className="mt-5 grid gap-6 md:grid-cols-[minmax(0,1fr)_16rem]">
         <svg

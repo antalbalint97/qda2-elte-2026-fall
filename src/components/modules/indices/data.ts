@@ -24,7 +24,7 @@ export const ITEMS: Item[] = [
   { id: "T6", text: "I enjoy watching documentaries about science.", negative: false, note: "Interest in science, a different concept from trust." },
 ];
 
-/** Reverse-scoring on a 1–5 scale: 1↔5, 2↔4, 3 stays. */
+/** Reverse-scoring on a 1-5 scale: 1↔5, 2↔4, 3 stays. */
 export const reverse = (v: number) => 6 - v;
 
 /** The responses with the chosen items reverse-scored, restricted to the chosen items. */
@@ -32,7 +32,7 @@ export function scoredMatrix(included: boolean[], reversed: boolean[], data: num
   return data.map((row) => row.flatMap((v, j) => (included[j] ? [reversed[j] ? reverse(v) : v] : [])));
 }
 
-/** The final index of the worked example: T1–T5 with T3 and T5 reversed, averaged (T6 dropped). */
+/** The final index of the worked example: T1-T5 with T3 and T5 reversed, averaged (T6 dropped). */
 export const FINAL_INCLUDED = [true, true, true, true, true, false];
 export const CORRECT_REVERSED = ITEMS.map((it) => it.negative);
 export const INDEX: number[] = scoredMatrix(FINAL_INCLUDED, CORRECT_REVERSED).map((r) => round2(mean(r)));
@@ -41,9 +41,9 @@ export function round2(v: number) {
   return Math.round(v * 100) / 100;
 }
 
-export const fmt = (v: number, d = 2) => (Number.isFinite(v) ? v.toFixed(d) : "–");
+export const fmt = (v: number, d = 2) => (Number.isFinite(v) ? v.toFixed(d) : "-");
 /** SPSS-style three decimals. */
-export const fmt3 = (v: number) => (Number.isFinite(v) ? v.toFixed(3) : "–");
+export const fmt3 = (v: number) => (Number.isFinite(v) ? v.toFixed(3) : "-");
 
 /* ---------------- Categorising the index ---------------- */
 
@@ -55,7 +55,7 @@ export interface Cuts {
   labels: [string, string, string];
 }
 
-/** Fixed limits from the meaning of the 1–5 scale: the middle third around the neutral answer 3. */
+/** Fixed limits from the meaning of the 1-5 scale: the middle third around the neutral answer 3. */
 export const ABSOLUTE: Cuts = {
   upper: [2.49, 3.5],
   labels: ["Low trust (mostly disagrees)", "Mixed (around the neutral 3)", "High trust (mostly agrees)"],

@@ -51,7 +51,7 @@ export default function Page() {
         kind="understand"
         id="tree"
         title="The decision tree"
-        intro="Two questions are enough to classify any pattern. Explanation and interpretation produce identical tables; only the position of Z in the causal or temporal sequence tells them apart."
+        intro="Two questions are enough to classify any pattern. Explanation and interpretation produce identical tables, only the position of Z in the causal or temporal sequence tells them apart."
       >
         <DecisionTree />
         <div className="mt-10">
@@ -60,7 +60,7 @@ export default function Page() {
         </div>
         <Callout tone="warn" className="mt-6" title="Careful with causal language">
           Arrows show the <em>proposed</em> sequence, which comes from theory and timing, not from the tables. Survey
-          crosstabs show associations; ‘explained by’ and ‘operates through’ describe how the pattern fits the model.
+          crosstabs show associations, ‘explained by’ and ‘operates through’ describe how the pattern fits the model.
         </Callout>
       </Step>
 

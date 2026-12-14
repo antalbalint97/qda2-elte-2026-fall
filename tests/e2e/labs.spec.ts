@@ -115,7 +115,7 @@ test("keyboard: CI Explorer draws and reports coverage without a mouse", async (
   await page.keyboard.press("ArrowLeft");
   await expect(level).toHaveValue("0.94");
   // a new level starts a new experiment
-  await expect(page.getByTestId("ci-coverage")).toContainText("—");
+  await expect(page.getByTestId("ci-coverage")).toContainText("-");
 });
 
 test("keyboard: Survey Studio stages and unit inspector", async ({ page }) => {

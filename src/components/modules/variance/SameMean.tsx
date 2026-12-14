@@ -20,7 +20,7 @@ function DotStack({ g, reveal, band }: { g: TrustGroup; reveal: boolean; band: b
       role="img"
       aria-label={
         reveal
-          ? `${g.label}: 20 answers on a 0 to 10 scale; ${g.shape}. Mean ${fmt(m)}, median ${fmt(median(g.values))}, standard deviation ${fmt(s)}.`
+          ? `${g.label}: 20 answers on a 0 to 10 scale, ${g.shape}. Mean ${fmt(m)}, median ${fmt(median(g.values))}, standard deviation ${fmt(s)}.`
           : `${g.label}: data hidden. Mean ${fmt(m)}, median ${fmt(median(g.values))}.`
       }
     >
@@ -88,7 +88,7 @@ export function SameMean() {
         ))}
       </div>
       <p className="text-xs text-muted">
-        Each dot is one respondent. ▲ marks the mean, the point where the dots would balance; the dashed line marks the
+        Each dot is one respondent. ▲ marks the mean, the point where the dots would balance, the dashed line marks the
         median. {band && "The shaded band runs from one standard deviation below the mean to one above it."}
       </p>
       <div className="mt-5 overflow-x-auto" tabIndex={0} role="region" aria-label="Summary statistics of the four groups">

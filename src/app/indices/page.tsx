@@ -37,9 +37,9 @@ const f2 = (v: number) => v.toFixed(2);
 const spss = (v: number) => fmt3(v).replace(/^(-?)0\./, "$1.");
 
 const PIPELINE = [
-  ["Clean", "Frequencies on every item; set ‘don't know’ and refusals as missing."],
+  ["Clean", "Frequencies on every item, set ‘don't know’ and refusals as missing."],
   ["Align", "Reverse-score the items worded the other way, into new variables."],
-  ["Select", "Reliability Analysis; delete the weakest item, one at a time, while alpha rises. Keep ≥ 3."],
+  ["Select", "Reliability Analysis, delete the weakest item, one at a time, while alpha rises. Keep ≥ 3."],
   ["Compute", "Index = mean of the kept items. Label what a high value means."],
   ["Categorise", "Optional: recode into absolute, relative or percentile categories."],
 ] as const;
@@ -76,7 +76,7 @@ export default function IndicesPage() {
               <h3 className="tracking-tight text-xl font-semibold text-ink">More reliable</h3>
               <p className="mt-2 text-sm text-muted">
                 Reliability: getting the same result when you measure again under the same conditions. One answer on a
-                0–10 scale wobbles from day to day; the average of several answers wobbles much less, because the
+                0-10 scale wobbles from day to day, the average of several answers wobbles much less, because the
                 random ups and downs of single items partly cancel out.
               </p>
             </div>
@@ -124,8 +124,8 @@ export default function IndicesPage() {
               </p>
             </div>
             <Callout tone="key" title="Rules of thumb used in the course">
-              .90 or more: excellent, but suspect redundant items · .80–.89 good · .70–.79 acceptable · .60–.69
-              questionable · .50–.59 weak · below .50 unacceptable. An item whose corrected item-total correlation is
+              .90 or more: excellent, but suspect redundant items · .80-.89 good · .70-.79 acceptable · .60-.69
+              questionable · .50-.59 weak · below .50 unacceptable. An item whose corrected item-total correlation is
               below about .25 does not fit the others. Delete one item at a time, and never go below three.
             </Callout>
           </div>
@@ -136,7 +136,7 @@ export default function IndicesPage() {
         kind="try"
         id="categories"
         title="From index to categories"
-        intro="Step 5 is optional: a crosstab needs a categorical variable, so the 1–5 index is sometimes cut into three groups. Where you cut decides what the groups mean."
+        intro="Step 5 is optional: a crosstab needs a categorical variable, so the 1-5 index is sometimes cut into three groups. Where you cut decides what the groups mean."
       >
         <div className="space-y-6">
           <IndexCutter />
@@ -158,7 +158,7 @@ export default function IndicesPage() {
           <BeforeSpss
             items={[
               { q: "Which concept?", a: "Trust in science, high value = more trust." },
-              { q: "Which items?", a: "t1–t6, answered on the same 1–5 agreement scale." },
+              { q: "Which items?", a: "t1-t6, answered on the same 1-5 agreement scale." },
               { q: "Which run the other way?", a: "t3 and t5 (agreeing means less trust): reverse them into t3_r and t5_r." },
               { q: "What do I need from the output?", a: "Cronbach's alpha, and per item the corrected item-total correlation and alpha if item deleted." },
             ]}
@@ -223,7 +223,7 @@ export default function IndicesPage() {
           </p>
           <p className="text-sm text-muted">
             Next, the categorical version can go into a <Link href="/crosstabs" className="text-accent underline">crosstab</Link>,
-            and the 1–5 index into a <Link href="/t-tests" className="text-accent underline">t-test</Link> or{" "}
+            and the 1-5 index into a <Link href="/t-tests" className="text-accent underline">t-test</Link> or{" "}
             <Link href="/correlation" className="text-accent underline">correlation</Link>.
           </p>
         </div>

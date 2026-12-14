@@ -33,7 +33,7 @@ export function SpreadPatterns() {
     <Panel>
       <h3 className="tracking-tight text-xl font-semibold text-ink">Is the error the same size everywhere?</h3>
       <p className="mt-1 max-w-2xl text-sm text-muted">
-        Simulated data, {SPREAD_N} respondents. All three versions have the same line and the same average error; only
+        Simulated data, {SPREAD_N} respondents. All three versions have the same line and the same average error, only
         <em> where</em> the error is large changes. The lower chart plots each residual (observed minus predicted)
         against X.
       </p>
@@ -131,7 +131,7 @@ export function SpreadPatterns() {
       </div>
       <p className="mt-4 text-sm text-muted">
         {pattern === "constant"
-          ? `The residuals form an even horizontal band: the typical error at high X (${fmt(thirds[2])}) is about the same as at low X (${fmt(thirds[0])}); the small difference is sampling noise. This is homoscedasticity (equal spread), the situation the usual standard error assumes.`
+          ? `The residuals form an even horizontal band: the typical error at high X (${fmt(thirds[2])}) is about the same as at low X (${fmt(thirds[0])}), the small difference is sampling noise. This is homoscedasticity (equal spread), the situation the usual standard error assumes.`
           : `The residuals form a funnel: the typical error at high X is ${ratioText} the one at low X. This is heteroscedasticity (unequal spread). One overall residual SD (${fmt(fit.residualSd)}) describes neither end well, so a standard error built on it can over- or understate how sure we can be.`}
       </p>
     </Panel>

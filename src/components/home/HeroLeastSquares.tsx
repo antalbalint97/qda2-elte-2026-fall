@@ -66,8 +66,8 @@ export function HeroLeastSquares({ t }: { t: HeroStrings }) {
       <div className="flex flex-wrap items-baseline justify-between gap-3">
         <figcaption className="text-[12.5px] text-night-faint">{t.title}</figcaption>
         <p className="font-mono text-[13px] text-night-ink" aria-live="polite">
-          r = <span className="text-model">{ok && f.r !== null ? fmt(f.r, 3) : "—"}</span> · R² = {ok && f.r2 !== null ? fmt(f.r2, 3) : "—"} · SSE ={" "}
-          <span className="text-residual">{ok ? fmt(f.sse, 0) : "—"}</span>
+          r = <span className="text-model">{ok && f.r !== null ? fmt(f.r, 3) : "-"}</span> · R² = {ok && f.r2 !== null ? fmt(f.r2, 3) : "-"} · SSE ={" "}
+          <span className="text-residual">{ok ? fmt(f.sse, 0) : "-"}</span>
         </p>
       </div>
       <svg
@@ -78,7 +78,7 @@ export function HeroLeastSquares({ t }: { t: HeroStrings }) {
         onPointerUp={() => setDrag(null)}
         onPointerCancel={() => setDrag(null)}
         role="group"
-        aria-label={t.chart(ok && f.r !== null ? fmt(f.r, 3) : "—")}
+        aria-label={t.chart(ok && f.r !== null ? fmt(f.r, 3) : "-")}
       >
         <defs>
           <clipPath id={clip}>

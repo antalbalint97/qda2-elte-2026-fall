@@ -43,7 +43,7 @@ export function EffectSize() {
             <p className="text-xs text-muted">d = {d.toFixed(2)}</p>
             <p className="font-serif text-2xl font-semibold capitalize text-ink">{label(d)}</p>
             <p className="mt-1 text-xs text-muted">The distributions overlap by about {Math.round(overlap * 100)}%.</p>
-            <Announce>{`Cohen's d ${d.toFixed(2)}: ${label(d)}; the distributions overlap by about ${Math.round(overlap * 100)}%.`}</Announce>
+            <Announce>{`Cohen's d ${d.toFixed(2)}: ${label(d)}, the distributions overlap by about ${Math.round(overlap * 100)}%.`}</Announce>
           </div>
           <div className="flex gap-1.5">
             {[0.2, 0.5, 0.8].map((v) => (
@@ -62,8 +62,7 @@ export function EffectSize() {
         <div className="rounded-xl border border-line bg-surface-2 p-4 text-sm leading-relaxed text-muted">
           <p className="font-medium text-ink">Hedges&apos; g</p>
           <p className="mt-1">
-            The same idea with a small-sample correction. d slightly overestimates the population effect in small samples;
-            g shrinks it a little. With a few hundred respondents the two are practically identical.
+            The same idea with a small-sample correction. d slightly overestimates the population effect in small samples, g shrinks it a little. With a few hundred respondents the two are practically identical.
           </p>
         </div>
       </div>

@@ -20,7 +20,7 @@ function newsKnowledge(): Dataset {
     columns: [
       { name: "id", type: "string", label: "Respondent" },
       { name: "news_hours", type: "number", label: "Weekly news hours" },
-      { name: "knowledge", type: "number", label: "Political knowledge (0–100)" },
+      { name: "knowledge", type: "number", label: "Political knowledge (0-100)" },
       { name: "education", type: "factor", label: "Education group", levels: g },
     ],
     rows: x.map((v, i) => ["ABCDEFGHIJKLMNO"[i], v, y[i], g[Math.floor(i / 5)]]),
@@ -53,7 +53,7 @@ function trustSurvey(): Dataset {
   return {
     id: "ds.trust-survey",
     title: { en: "Trust in institutions survey (stratified, clustered)", hu: "Intézményi bizalom felmérés (rétegzett, csoportos)" },
-    provenance: { kind: "synthetic", n: rows.length, generator: `src/content/curriculum/datasets.ts (mulberry32 seed ${seed}); 3 strata × 4 PSUs × 15`, seed, license: "CC-BY", limits: "synthetic; PSU effect SD 0.4; weights = N_h/n_h" },
+    provenance: { kind: "synthetic", n: rows.length, generator: `src/content/curriculum/datasets.ts (mulberry32 seed ${seed}), 3 strata × 4 PSUs × 15`, seed, license: "CC-BY", limits: "synthetic, PSU effect SD 0.4, weights = N_h/n_h" },
     design: { strata: "stratum", psu: "psu", weight: "weight", fpc: { Budapest: 1800, Towns: 3200, Villages: 3000 } },
     columns: [
       { name: "id", type: "number", label: "Respondent" },
@@ -63,7 +63,7 @@ function trustSurvey(): Dataset {
       { name: "age", type: "number", label: "Age" },
       { name: "female", type: "number", label: "Female (1/0)" },
       { name: "education", type: "factor", label: "Education", levels: ["Primary", "Secondary", "Tertiary"] },
-      { name: "trust", type: "number", label: "Trust in parliament (0–10)" },
+      { name: "trust", type: "number", label: "Trust in parliament (0-10)" },
       { name: "voted", type: "number", label: "Voted last election (1/0)" },
     ],
     rows,
@@ -83,7 +83,7 @@ function householdIncome(): Dataset {
   return {
     id: "ds.household-income",
     title: { en: "Household income (synthetic, HUF/month)", hu: "Háztartási jövedelem (szintetikus, Ft/hó)" },
-    provenance: { kind: "synthetic", n: 300, generator: `log-normal, src/content/curriculum/datasets.ts seed ${seed}`, seed, license: "CC-BY", limits: "not real HCSO data; shape only" },
+    provenance: { kind: "synthetic", n: 300, generator: `log-normal, src/content/curriculum/datasets.ts seed ${seed}`, seed, license: "CC-BY", limits: "not real HCSO data, shape only" },
     columns: [
       { name: "id", type: "number", label: "Household" },
       { name: "size", type: "number", label: "Household size" },
@@ -98,15 +98,15 @@ function index120(): Dataset {
   return {
     id: "ds.index-120",
     title: { en: "Trust in science items (120 respondents)", hu: "Tudományba vetett bizalom itemek (120 válaszadó)" },
-    provenance: { kind: "synthetic", n: RESPONSES.length, generator: "scripts/indices/generate.py (seeded); module 02 Building an Index", license: "CC-BY", limits: "T3 and T5 are negatively worded; T6 measures interest, not trust" },
+    provenance: { kind: "synthetic", n: RESPONSES.length, generator: "scripts/indices/generate.py (seeded), module 02 Building an Index", license: "CC-BY", limits: "T3 and T5 are negatively worded, T6 measures interest, not trust" },
     columns: [
       { name: "id", type: "number", label: "Respondent" },
-      { name: "T1", type: "number", label: "Scientists mostly act in the public interest (1–5)" },
-      { name: "T2", type: "number", label: "Published findings can usually be relied on (1–5)" },
-      { name: "T3", type: "number", label: "Science creates more problems than it solves (1–5, negative)" },
-      { name: "T4", type: "number", label: "In a health crisis I would follow scientists (1–5)" },
-      { name: "T5", type: "number", label: "Scientists hide inconvenient results (1–5, negative)" },
-      { name: "T6", type: "number", label: "I enjoy science documentaries (1–5)" },
+      { name: "T1", type: "number", label: "Scientists mostly act in the public interest (1-5)" },
+      { name: "T2", type: "number", label: "Published findings can usually be relied on (1-5)" },
+      { name: "T3", type: "number", label: "Science creates more problems than it solves (1-5, negative)" },
+      { name: "T4", type: "number", label: "In a health crisis I would follow scientists (1-5)" },
+      { name: "T5", type: "number", label: "Scientists hide inconvenient results (1-5, negative)" },
+      { name: "T6", type: "number", label: "I enjoy science documentaries (1-5)" },
     ],
     rows: RESPONSES.map((r, i) => [i + 1, ...r]),
   };
@@ -129,14 +129,14 @@ function efficacy120(): Dataset {
   return {
     id: "ds.efficacy-120",
     title: { en: "Political efficacy items (120 respondents)", hu: "Politikai hatékonyság itemek (120 válaszadó)" },
-    provenance: { kind: "synthetic", n: 120, generator: `one-factor model, loadings .8/.75/.7/.65(rev)/.3, src/content/curriculum/datasets.ts seed ${seed}`, seed, license: "CC-BY", limits: "item 4 is reverse-keyed; item 5 is a weak item by construction" },
+    provenance: { kind: "synthetic", n: 120, generator: `one-factor model, loadings .8/.75/.7/.65(rev)/.3, src/content/curriculum/datasets.ts seed ${seed}`, seed, license: "CC-BY", limits: "item 4 is reverse-keyed, item 5 is a weak item by construction" },
     columns: [
       { name: "id", type: "number", label: "Respondent" },
-      { name: "eff1", type: "number", label: "I understand politics (1–5)" },
-      { name: "eff2", type: "number", label: "I can influence decisions (1–5)" },
-      { name: "eff3", type: "number", label: "Politicians care (1–5)" },
-      { name: "eff4_rev", type: "number", label: "Politics is too complicated (1–5, reverse)" },
-      { name: "eff5", type: "number", label: "I follow the news (1–5)" },
+      { name: "eff1", type: "number", label: "I understand politics (1-5)" },
+      { name: "eff2", type: "number", label: "I can influence decisions (1-5)" },
+      { name: "eff3", type: "number", label: "Politicians care (1-5)" },
+      { name: "eff4_rev", type: "number", label: "Politics is too complicated (1-5, reverse)" },
+      { name: "eff5", type: "number", label: "I follow the news (1-5)" },
     ],
     rows,
   };
@@ -175,5 +175,5 @@ export function datasetR(ds: Pick<Dataset, "id" | "title" | "provenance" | "colu
     return `  ${c.name} = c(${vals.map(str).join(", ")})`;
   });
   const title = ds.title.en.replace(/[\r\n]/g, " ");
-  return `# ${title} — ${ds.provenance.kind}, n = ${ds.provenance.n}\n${name} <- data.frame(\n${cols.join(",\n")},\n  stringsAsFactors = FALSE\n)`;
+  return `# ${title} - ${ds.provenance.kind}, n = ${ds.provenance.n}\n${name} <- data.frame(\n${cols.join(",\n")},\n  stringsAsFactors = FALSE\n)`;
 }

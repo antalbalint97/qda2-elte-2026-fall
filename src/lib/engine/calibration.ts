@@ -21,7 +21,7 @@ export interface CalibrationResult {
   method: string;
 }
 
-/** Moore–Penrose inverse of a symmetric matrix (eigenvalues below 256·ε·max|λ| dropped), as MASS::ginv. */
+/** Moore-Penrose inverse of a symmetric matrix (eigenvalues below 256·ε·max|λ| dropped), as MASS::ginv. */
 export function ginvSym(A: Matrix): Matrix {
   const e = eigenSym(A);
   const max = Math.max(...e.values.map(Math.abs), 0);
@@ -123,5 +123,5 @@ export function calibratedMean(obs: readonly (SurveyObs & { d: number })[], X: r
   const beta = ginvSym(M).map((r) => sum(r.map((v, c) => v * b[c])));
   const z = obs.map((o, i) => ({ ...o, y: (o.y - est - sum(X[i].map((v, a) => v * beta[a]))) / W }));
   const v = svyTotalVar(z, opt);
-  return { est, se: v.se, variance: v.variance, beta, method: "Hájek mean; calibration variance from d-weighted regression residuals (survey::calibrate design); " + v.method };
+  return { est, se: v.se, variance: v.variance, beta, method: "Hájek mean, calibration variance from d-weighted regression residuals (survey::calibrate design), " + v.method };
 }

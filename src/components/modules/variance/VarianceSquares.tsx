@@ -83,7 +83,7 @@ export function VarianceSquares() {
         className="mt-4 w-full touch-none select-none"
         role="img"
         aria-label={`Six respondents' book counts: ${values.map((x, i) => `${BOOK_LABELS[i]} ${x}`).join(", ")}. Mean ${fmt(m)}. ${
-          showSquares ? `Each deviation from the mean is drawn as a square; total area (sum of squares) ${fmt(ss)}.` : "Deviations from the mean are drawn as vertical lines."
+          showSquares ? `Each deviation from the mean is drawn as a square, total area (sum of squares) ${fmt(ss)}.` : "Deviations from the mean are drawn as vertical lines."
         } ${view === "average" ? `The average square has area ${fmt(v)} (the variance) and side ${fmt(s, 2)} (the standard deviation).` : ""}`}
         onPointerMove={onPointerMove}
         onPointerUp={() => (dragging.current = null)}
@@ -160,7 +160,7 @@ export function VarianceSquares() {
         )}
       </svg>
       <p className="text-xs text-muted">
-        Dots = respondents; dashed line = mean; vertical lines = deviations from the mean. In the squared view each
+        Dots = respondents, dashed line = mean, vertical lines = deviations from the mean. In the squared view each
         deviation becomes a square whose side is the deviation, so its area is the squared deviation.
       </p>
       <div className="mt-5 grid gap-5 sm:grid-cols-[auto_1fr] sm:items-end">

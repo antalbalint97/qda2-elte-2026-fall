@@ -78,7 +78,7 @@ export default function CiExplorer(props: LabProps) {
   const iv = intervals;
   const cover = iv.filter((x) => x.covers).length;
   const naiveCover = iv.filter((x) => x.naiveCovers).length;
-  const pct = (k: number, of: number, d = 0) => (of ? fmt((100 * k) / of, d) + " %" : "—");
+  const pct = (k: number, of: number, d = 0) => (of ? fmt((100 * k) / of, d) + " %" : "-");
   const covTxt = pct(cover, iv.length);
   const levelTxt = fmt(P.level * 100, 0) + " %";
   const last = iv[iv.length - 1];
@@ -150,13 +150,13 @@ export default function CiExplorer(props: LabProps) {
     lang === "hu"
       ? {
           mean: "A minta becslése: minden mintában más, ezért mozog az intervallum közepe.",
-          crit: `A kritikus érték a megbízhatósági szinttől függ (${levelTxt}); magasabb szint → szélesebb intervallum.`,
-          se: cluster && !proportionMethod ? "Csoportos mintánál a standard hiba az a klaszterátlag szórásából jön: a klaszteren belüli hasonlóság miatt nagyobb, mint s/√n." : "A standard hiba: a becslés mintáról mintára való ingadozása; 1/√n-nel csökken.",
+          crit: `A kritikus érték a megbízhatósági szinttől függ (${levelTxt}), magasabb szint → szélesebb intervallum.`,
+          se: cluster && !proportionMethod ? "Csoportos mintánál a standard hiba az a klaszterátlag szórásából jön: a klaszteren belüli hasonlóság miatt nagyobb, mint s/√n." : "A standard hiba: a becslés mintáról mintára való ingadozása, 1/√n-nel csökken.",
         }
       : {
           mean: "The sample estimate: it differs from sample to sample, so the centre of the interval moves.",
-          crit: `The critical value depends on the confidence level (${levelTxt}); a higher level gives a wider interval.`,
-          se: cluster && !proportionMethod ? "In the cluster design the SE comes from the spread of the a cluster means: similar units within a cluster make it larger than s/√n." : "The standard error: how much the estimate varies from sample to sample; it shrinks with 1/√n.",
+          crit: `The critical value depends on the confidence level (${levelTxt}), a higher level gives a wider interval.`,
+          se: cluster && !proportionMethod ? "In the cluster design the SE comes from the spread of the a cluster means: similar units within a cluster make it larger than s/√n." : "The standard error: how much the estimate varies from sample to sample, it shrinks with 1/√n.",
         };
 
   const longRunTxt = longRun
@@ -237,7 +237,7 @@ export default function CiExplorer(props: LabProps) {
         subtitle={lang === "hu" ? "ismételt minták → ismételt intervallumok → lefedés" : "repeated samples → repeated intervals → coverage"}
         aside={aside}
         demos={demos}
-        method={last ? methodLabel(last) : lang === "hu" ? "t-, z-, Wald- és Wilson-intervallum; csoportos mintánál ultimate-cluster SE" : "t, z, Wald and Wilson intervals; ultimate-cluster SE for the cluster design"}
+        method={last ? methodLabel(last) : lang === "hu" ? "t-, z-, Wald- és Wilson-intervallum, csoportos mintánál ultimate-cluster SE" : "t, z, Wald and Wilson intervals, ultimate-cluster SE for the cluster design"}
         below={<FormulaInspector rows={formulaRows} explain={explain} fallback={t.caution} />}
       >
         <div className="space-y-4">

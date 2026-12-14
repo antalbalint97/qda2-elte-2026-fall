@@ -241,7 +241,7 @@ export default function SamplingUniverse(props: LabProps) {
       title={t.title}
       subtitle={t.subtitle}
       aside={aside}
-      method={lang === "hu" ? "Egyszerű véletlen mintavétel visszatevés nélkül véges populációból; bootstrap visszatevéssel" : "Simple random sampling without replacement from a finite population; bootstrap with replacement"}
+      method={lang === "hu" ? "Egyszerű véletlen mintavétel visszatevés nélkül véges populációból, bootstrap visszatevéssel" : "Simple random sampling without replacement from a finite population, bootstrap with replacement"}
     >
       <div className="space-y-5">
         <section aria-label={t.population}>
@@ -256,12 +256,12 @@ export default function SamplingUniverse(props: LabProps) {
             <span className="text-xs text-faint">{t.popHint}</span>
           </div>
           <AccessibleVisualization
-            summary={`${t.population} N=${P.N}, μ=${fmt(PP.mu, 2)}, σ=${fmt(PP.sigma, 2)}; ${t.sample} n=${sample.length}`}
+            summary={`${t.population} N=${P.N}, μ=${fmt(PP.mu, 2)}, σ=${fmt(PP.sigma, 2)}, ${t.sample} n=${sample.length}`}
             viewBox="0 0 760 120"
             table={{
               caption: t.population,
               columns: [lang === "hu" ? "Sáv" : "Bin", lang === "hu" ? "Populáció" : "Population", lang === "hu" ? "Mintában" : "In sample"],
-              rows: popBars.map((b, i) => [`${fmt(lo + i * ph.w, binary ? 1 : 1)}–${fmt(lo + (i + 1) * ph.w, 1)}`, b.c, b.s]),
+              rows: popBars.map((b, i) => [`${fmt(lo + i * ph.w, binary ? 1 : 1)}-${fmt(lo + (i + 1) * ph.w, 1)}`, b.c, b.s]),
             }}
           >
             {popBars.map((b, i) => (
@@ -326,7 +326,7 @@ export default function SamplingUniverse(props: LabProps) {
             table={{
               caption: t.sampDist,
               columns: [lang === "hu" ? "Sáv" : "Bin", lang === "hu" ? "Darab" : "Count"],
-              rows: dh.counts.map((c, i) => [`${fmt(dlo + i * dh.w, 2)}–${fmt(dlo + (i + 1) * dh.w, 2)}`, c]),
+              rows: dh.counts.map((c, i) => [`${fmt(dlo + i * dh.w, 2)}-${fmt(dlo + (i + 1) * dh.w, 2)}`, c]),
             }}
           >
             {distBars.map((b, i) => (

@@ -130,7 +130,7 @@ export function chiSquare(table: readonly (readonly number[])[]): ChiSquareFull 
   const rows = table.map((r) => sum(r));
   const cols = Array.from({ length: C }, (_, j) => sum(table.map((r) => r[j])));
   const N = sum(rows);
-  const method = "Pearson χ² without continuity correction (SPSS 'Pearson Chi-Square'); Yates reported separately for 2×2";
+  const method = "Pearson χ² without continuity correction (SPSS 'Pearson Chi-Square'), Yates reported separately for 2×2";
   const empty = { N, rows, cols, E: [], contrib: [], stdRes: [], rowPct: [], colPct: [], chi2: null, df: Math.max(0, (R - 1) * (C - 1)), p: null, V: null, phi: null, yates: null, expLt5: 0, expLt1: 0, sparse: false, method };
   if (table.some((r) => r.some((v) => !(v >= 0) || !Number.isFinite(v)))) return { ...empty, reason: "counts must be non-negative numbers" };
   if (N === 0 || R < 2 || C < 2) return { ...empty, reason: "need at least a 2×2 table with a positive total" };
@@ -179,7 +179,7 @@ export interface OddsRatio {
   rd: number | null;
   method: string;
 }
-/** Odds ratio of a 2×2 table with a Woolf CI; zero cells use the Haldane–Anscombe +0.5 correction (labelled). */
+/** Odds ratio of a 2×2 table with a Woolf CI; zero cells use the Haldane-Anscombe +0.5 correction (labelled). */
 export function oddsRatio(t: readonly (readonly number[])[], alpha = 0.05): OddsRatio | null {
   if (t.length !== 2 || t[0].length !== 2 || t[1].length !== 2) return null;
   const [[a, b], [c, d]] = t;
@@ -190,7 +190,7 @@ export function oddsRatio(t: readonly (readonly number[])[], alpha = 0.05): Odds
   const se = Math.sqrt(1 / A + 1 / B + 1 / Cc + 1 / D);
   const rr = a + b > 0 && c + d > 0 && c > 0 ? a / (a + b) / (c / (c + d)) : null;
   const rd = a + b > 0 && c + d > 0 ? a / (a + b) - c / (c + d) : null;
-  return { or, ci: [or * Math.exp(-z * se), or * Math.exp(z * se)], rr, rd, method: zero ? "Haldane–Anscombe 0.5 correction (zero cell); Woolf CI" : "Woolf log-OR CI" };
+  return { or, ci: [or * Math.exp(-z * se), or * Math.exp(z * se)], rr, rd, method: zero ? "Haldane-Anscombe 0.5 correction (zero cell), Woolf CI" : "Woolf log-OR CI" };
 }
 
 /** Two-sided Fisher exact test for a 2×2 table (R fisher.test convention: sum of tables no more probable than the observed). */
@@ -257,7 +257,7 @@ export function pearson(xIn: readonly number[], yIn: readonly number[], alpha = 
     y.push(yIn[i]);
   }
   const n = x.length;
-  const method = "Pearson product-moment r; t = r√(n−2)/√(1−r²); Fisher-z CI";
+  const method = "Pearson product-moment r, t = r√(n−2)/√(1−r²), Fisher-z CI";
   const df = n - 2;
   if (n < 3) return { r: null, t: null, df: Math.max(0, df), p: null, ci: null, n, method, reason: "need at least 3 pairs" };
   const mx = mean(x) as number;
@@ -290,5 +290,5 @@ export function spearman(xIn: readonly number[], yIn: readonly number[]): Correl
   const x = xIn.filter((_, i) => keep[i]);
   const y = yIn.filter((_, i) => keep[i]);
   const r = pearson(ranks(x), ranks(y));
-  return { ...r, ci: null, method: "Pearson r on average ranks (ties averaged); p via t approximation (SPSS)" };
+  return { ...r, ci: null, method: "Pearson r on average ranks (ties averaged), p via t approximation (SPSS)" };
 }

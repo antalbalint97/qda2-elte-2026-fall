@@ -28,7 +28,7 @@ export const CONCEPTS: Record<ConceptId, ConceptMeta> = {
     label: "Measurement levels",
     href: "/measurement#understand",
     definition:
-      "Measurement level describes what the values of a variable mean: nominal = categories without order; ordinal = ordered categories without equal distances; scale (continuous) = numbers where distances are meaningful.",
+      "Measurement level describes what the values of a variable mean: nominal = categories without order, ordinal = ordered categories without equal distances, scale (continuous) = numbers where distances are meaningful.",
   },
   descriptives: {
     label: "Descriptive statistics",
@@ -40,7 +40,7 @@ export const CONCEPTS: Record<ConceptId, ConceptMeta> = {
     label: "Variable roles (X / Y / Z)",
     href: "/measurement#roles",
     definition:
-      "A variable's role is set by the research question: the independent variable X is the one we compare across, the dependent variable Y is the outcome we compare, and the control variable Z is held constant to see how the X–Y relationship changes.",
+      "A variable's role is set by the research question: the independent variable X is the one we compare across, the dependent variable Y is the outcome we compare, and the control variable Z is held constant to see how the X-Y relationship changes.",
   },
   "crosstab-percent": {
     label: "Row vs column percentages",
@@ -64,7 +64,7 @@ export const CONCEPTS: Record<ConceptId, ConceptMeta> = {
     label: "Lazarsfeld patterns",
     href: "/lazarsfeld#understand",
     definition:
-      "Replication: the X–Y relationship stays the same in the partial tables. Specification: it differs between categories of Z. Explanation: it weakens or disappears and Z is antecedent (Z → X → Y). Interpretation: it weakens or disappears and Z is intervening (X → Z → Y).",
+      "Replication: the X-Y relationship stays the same in the partial tables. Specification: it differs between categories of Z. Explanation: it weakens or disappears and Z is antecedent (Z → X → Y). Interpretation: it weakens or disappears and Z is intervening (X → Z → Y).",
   },
   "lazarsfeld-control": {
     label: "Antecedent vs intervening",
@@ -100,30 +100,30 @@ export const CONCEPTS: Record<ConceptId, ConceptMeta> = {
     label: "Reading t-test output",
     href: "/t-tests#spss",
     definition:
-      "Read the mean difference, the t statistic, df and Sig. (2-tailed). For independent samples, Levene's test decides which row to read: p ≥ .05 → equal variances assumed; p < .05 → not assumed.",
+      "Read the mean difference, the t statistic, df and Sig. (2-tailed). For independent samples, Levene's test decides which row to read: p ≥ .05 → equal variances assumed, p < .05 → not assumed.",
   },
   "effect-size": {
     label: "Significance vs effect size",
     href: "/p-values#n",
     definition:
-      "Statistical significance depends on both effect size and sample size. A tiny effect can be significant in a huge sample; effect size measures (Cramer's V, r, Cohen's d) describe magnitude.",
+      "Statistical significance depends on both effect size and sample size. A tiny effect can be significant in a huge sample, effect size measures (Cramer's V, r, Cohen's d) describe magnitude.",
   },
   anova: {
     label: "One-way ANOVA logic",
     href: "/anova#try",
     definition:
-      "One-way ANOVA splits the total sum of squares into a between-group part (group means around the grand mean) and a within-group part (observations around their own group mean). F = MS between / MS within; η² = SS between / SS total describes the share of variation associated with group membership, not a causal effect.",
+      "One-way ANOVA splits the total sum of squares into a between-group part (group means around the grand mean) and a within-group part (observations around their own group mean). F = MS between / MS within, η² = SS between / SS total describes the share of variation associated with group membership, not a causal effect.",
   },
   variance: {
     label: "Spread, variance and error",
     href: "/variance#understand",
     definition:
-      "Means and medians describe the centre, not how much cases differ. Variance is the average squared deviation from the mean (sum of squares ÷ (n − 1)); its square root, the SD, is in the original unit. Residuals are deviations from a prediction (a group mean or a line); their spread is the error, it drives the standard error, and when it changes with X the data are heteroscedastic.",
+      "Means and medians describe the centre, not how much cases differ. Variance is the average squared deviation from the mean (sum of squares ÷ (n − 1)), its square root, the SD, is in the original unit. Residuals are deviations from a prediction (a group mean or a line), their spread is the error, it drives the standard error, and when it changes with X the data are heteroscedastic.",
   },
   index: {
     label: "Building an index",
     href: "/indices#try",
     definition:
-      "An index averages several items that measure the same latent concept. Items worded the other way are reverse-scored first; Cronbach's alpha (internal consistency, not validity) guides which items to keep, one deletion at a time, with at least three items; the mean of the kept items is the index, and it can be cut into categories with absolute, relative (mean ± h) or percentile limits.",
+      "An index averages several items that measure the same latent concept. Items worded the other way are reverse-scored first, Cronbach's alpha (internal consistency, not validity) guides which items to keep, one deletion at a time, with at least three items, the mean of the kept items is the index, and it can be cut into categories with absolute, relative (mean ± h) or percentile limits.",
   },
 };

@@ -44,7 +44,7 @@ export function DataFile() {
         <p className="mt-1 font-medium text-ink">{SYNTHETIC_NOTICE}</p>
         <p className="mt-1 text-sm text-muted">
           {EPISODES.length} synthetic episode observations across 6 seasons. Episode labels are generic (S1E01 …) and do not
-          refer to real episodes; the number of episodes per season is also synthetic.
+          refer to real episodes, the number of episodes per season is also synthetic.
         </p>
       </div>
 

@@ -38,13 +38,13 @@ const tt_t_en = {
     "paired": "Each line links two measurements of the same person. The test is a one-sample t-test on the differences, so between-person variability drops out of the error.",
     "one": "Compare one sample mean with a fixed value μ₀. Drag μ₀: the difference changes, the standard error does not."
   },
-  "synthetic": "Synthetic scores (0–100, seeded). All statistics match the SPSS t-test rows (Student = equal variances assumed, Welch = not assumed) and SciPy; nothing here is an empirical finding.",
+  "synthetic": "Synthetic scores (0-100, seeded). All statistics match the SPSS t-test rows (Student = equal variances assumed, Welch = not assumed) and SciPy, nothing here is an empirical finding.",
   "insight": {
     "independent": "The same mean difference can be significant or not: halve the spread or quadruple n and the denominator shrinks while the numerator stays put.",
     "paired": "Pairing removes the shared between-person component from the error. With strongly correlated pairs SE is much smaller than in the independent design on the same numbers.",
     "one": "t grows with |x̄ − μ₀| and with √n, and shrinks with s. The p-value is a tail area of t(n − 1), not the probability that H₀ is true."
   },
-  "levene": "Levene F = {F}, p {p}. Diagnostic only: it does not decide the row. Welch is a sound default; at small n Levene misses real differences, at large n it flags trivial ones.",
+  "levene": "Levene F = {F}, p {p}. Diagnostic only: it does not decide the row. Welch is a sound default, at small n Levene misses real differences, at large n it flags trivial ones.",
   "seNotePaired": "SE = s_d/√n, from the differences",
   "seNoteOne": "SE = s/√n",
   "live": "t = {t}, df = {df}, p {p}, difference {d}"
@@ -89,13 +89,13 @@ const tt_t_hu: TtTStrings = {
     "paired": "Minden vonal ugyanannak a személynek két mérését köti össze. A próba a különbségek egymintás t-próbája, így a személyek közötti variabilitás kiesik a hibából.",
     "one": "Egy minta átlagát hasonlítjuk egy rögzített μ₀-hoz. Húzd μ₀-t: a különbség változik, a standard hiba nem."
   },
-  "synthetic": "Szintetikus pontszámok (0–100, seedelt). Minden statisztika az SPSS t-próba sorainak felel meg (Student = egyenlő varianciák, Welch = nem egyenlő) és a SciPy-nak; semmi sem empirikus eredmény.",
+  "synthetic": "Szintetikus pontszámok (0-100, seedelt). Minden statisztika az SPSS t-próba sorainak felel meg (Student = egyenlő varianciák, Welch = nem egyenlő) és a SciPy-nak, semmi sem empirikus eredmény.",
   "insight": {
     "independent": "Ugyanaz az átlagkülönbség lehet szignifikáns vagy nem: felezd a szórást vagy négyszerezd n-t, és a nevező zsugorodik, míg a számláló marad.",
     "paired": "A párosítás kiveszi a hibából a közös, személyek közötti komponenst. Erősen korreláló pároknál az SE sokkal kisebb, mint a független elrendezésben ugyanezekkel a számokkal.",
     "one": "t nő |x̄ − μ₀|-lal és √n-nel, csökken s-sel. A p-érték a t(n − 1) farokterülete, nem H₀ valószínűsége."
   },
-  "levene": "Levene F = {F}, p {p}. Csak diagnosztika: nem dönti el a sort. A Welch biztonságos alapértelmezés; kis n-nél a Levene nem veszi észre a valódi eltérést, nagy n-nél jelentéktelent is jelez.",
+  "levene": "Levene F = {F}, p {p}. Csak diagnosztika: nem dönti el a sort. A Welch biztonságos alapértelmezés, kis n-nél a Levene nem veszi észre a valódi eltérést, nagy n-nél jelentéktelent is jelez.",
   "seNotePaired": "SE = s_d/√n, a különbségekből",
   "seNoteOne": "SE = s/√n",
   "live": "t = {t}, df = {df}, p {p}, különbség {d}"

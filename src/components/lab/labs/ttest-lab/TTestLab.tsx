@@ -37,7 +37,7 @@ const normalize = (p: TTestParams): TTestParams => ({
   seed: Number.isInteger(p.seed) && p.seed >= 1 && p.seed < 2147483647 ? p.seed : DEFAULTS.seed,
 });
 
-/** Seeded synthetic scores (0–100): base (means 48 vs 58), no difference, or unequal spread. */
+/** Seeded synthetic scores (0-100): base (means 48 vs 58), no difference, or unequal spread. */
 export function generateGroups(seed: number, n1: number, n2: number, sc: Scenario): { a: number[]; b: number[] } {
   const z = gaussian(mulberry32(seed));
   const mk = (n: number, mu: number, sd: number) => Array.from({ length: n }, () => Math.round(Math.max(2, Math.min(98, mu + sd * z()))));
@@ -159,7 +159,7 @@ export default function TTestLab(props: LabProps) {
   const diffName = D === "one" ? "x̄ − μ₀" : "x̄₁ − x̄₂";
   const tTxt = fmt(tv, 2);
   const pTxt = fmtP(p);
-  const dfTxt = df === null ? "—" : Number.isInteger(df) ? String(df) : fmt(df, 1);
+  const dfTxt = df === null ? "-" : Number.isInteger(df) ? String(df) : fmt(df, 1);
 
   // fraction and null curve
   const scale = 6;
@@ -204,10 +204,10 @@ export default function TTestLab(props: LabProps) {
   const formula = {
     independent:
       proc === "welch"
-        ? "t = (x̄₁ − x̄₂) / √(s₁²/n₁ + s₂²/n₂) ;  df_W = (s₁²/n₁ + s₂²/n₂)² / [ (s₁²/n₁)²/(n₁−1) + (s₂²/n₂)²/(n₂−1) ]"
-        : "t = (x̄₁ − x̄₂) / √(s_p²(1/n₁ + 1/n₂)) ;  s_p² = [(n₁−1)s₁² + (n₂−1)s₂²]/(n₁+n₂−2) ;  df = n₁+n₂−2",
-    paired: "d_i = x_i − y_i ;  t = d̄ / (s_d/√n) ;  df = n − 1",
-    one: "t = (x̄ − μ₀) / (s/√n) ;  df = n − 1",
+        ? "t = (x̄₁ − x̄₂) / √(s₁²/n₁ + s₂²/n₂), df_W = (s₁²/n₁ + s₂²/n₂)² / [ (s₁²/n₁)²/(n₁−1) + (s₂²/n₂)²/(n₂−1) ]"
+        : "t = (x̄₁ − x̄₂) / √(s_p²(1/n₁ + 1/n₂)), s_p² = [(n₁−1)s₁² + (n₂−1)s₂²]/(n₁+n₂−2), df = n₁+n₂−2",
+    paired: "d_i = x_i − y_i, t = d̄ / (s_d/√n), df = n − 1",
+    one: "t = (x̄ − μ₀) / (s/√n), df = n − 1",
   }[D];
   const live = t.live.replace("{t}", tTxt).replace("{df}", dfTxt).replace("{p}", pTxt).replace("{d}", fmt(diff, 2));
 
@@ -297,7 +297,7 @@ export default function TTestLab(props: LabProps) {
                   ["t", fmt(ind.equal.t, 3), fmt(ind.welch.t, 3)],
                   ["df", String(ind.equal.df), fmt(ind.welch.df, 1)],
                   ["p", fmtP(ind.equal.p), fmtP(ind.welch.p)],
-                  ["95% CI", ind.equal.ci ? `[${fmt(ind.equal.ci[0], 1)}, ${fmt(ind.equal.ci[1], 1)}]` : "—", ind.welch.ci ? `[${fmt(ind.welch.ci[0], 1)}, ${fmt(ind.welch.ci[1], 1)}]` : "—"],
+                  ["95% CI", ind.equal.ci ? `[${fmt(ind.equal.ci[0], 1)}, ${fmt(ind.equal.ci[1], 1)}]` : "-", ind.welch.ci ? `[${fmt(ind.welch.ci[0], 1)}, ${fmt(ind.welch.ci[1], 1)}]` : "-"],
                 ].map(([k, a, b]) => (
                   <tr key={k} className="border-t border-line">
                     <th scope="row" className="py-0.5 text-left font-sans font-normal text-muted">
@@ -351,8 +351,8 @@ export default function TTestLab(props: LabProps) {
       aside={aside}
       method={
         lang === "hu"
-          ? "Egymintás, páros és független t-próba (Student és Welch sor, mint az SPSS-ben); Hedges-féle g; Levene-próba átlagtól mért eltérésekkel"
-          : "One-sample, paired and independent t-tests (Student and Welch rows as in SPSS); Hedges' g; mean-centred Levene test"
+          ? "Egymintás, páros és független t-próba (Student és Welch sor, mint az SPSS-ben), Hedges-féle g, Levene-próba átlagtól mért eltérésekkel"
+          : "One-sample, paired and independent t-tests (Student and Welch rows as in SPSS), Hedges' g, mean-centred Levene test"
       }
       validation={lang === "hu" ? "t, df, p, CI és g a SciPy-referenciával egyezik (tests/unit)" : "t, df, p, CI and g match the SciPy reference (tests/unit)"}
     >
@@ -368,7 +368,7 @@ export default function TTestLab(props: LabProps) {
             {t.groupB}
           </span>
         )}
-        <span>— {t.meanLbl}</span>
+        <span>- {t.meanLbl}</span>
         <span className="text-explained-ink">┆ {t.ciLbl}</span>
         <span className="text-faint">{t.dragHint}</span>
       </div>
@@ -582,7 +582,7 @@ export default function TTestLab(props: LabProps) {
           <h3 className="text-xs font-semibold text-muted">
             {t.nullDist} · t({dfTxt})
           </h3>
-          <AccessibleVisualization summary={`${t.nullDist} t(${dfTxt}); t = ${tTxt}; p ${pTxt}`} viewBox="0 0 420 150">
+          <AccessibleVisualization summary={`${t.nullDist} t(${dfTxt}), t = ${tTxt}, p ${pTxt}`} viewBox="0 0 420 150">
             <path d={tailPath} fill="var(--residual)" fillOpacity={0.45} />
             <path d={curve} fill="none" stroke="var(--ink)" strokeWidth={1.5} />
             <line x1={20} x2={400} y1={120} y2={120} stroke="var(--border)" />
