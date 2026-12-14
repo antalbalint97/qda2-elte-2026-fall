@@ -169,7 +169,7 @@ test("student: work through the published lesson without an account", async ({ p
   await expect(q.getByRole("status")).toContainText("Correct.");
 
   // 9. reset the experiment to the instructor's preset
-  await section(page, "Weighting Studio · Step 6-8: inspect π, weight, compare").getByRole("button", { name: "Reset to the lesson's preset" }).click();
+  await section(page, "Weighting Studio · Step 6–8: inspect π, weight, compare").getByRole("button", { name: "Reset to the lesson's preset" }).click();
   await expect(page.getByTestId("lab-survey-weighting-studio").getByText("Inclusion probabilities and base weights")).toBeVisible();
 
   // the prediction is still there after a reload; the answers can be exported or deleted
