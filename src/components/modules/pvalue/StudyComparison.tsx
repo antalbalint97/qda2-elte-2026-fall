@@ -25,7 +25,7 @@ export function StudyComparison() {
               </div>
               <span className="w-24 text-right font-mono text-sm text-ink">{s.diff} points</span>
             </div>
-            <p className="mt-1 text-[11px] text-faint">Mean difference on a 0–100 scale (bar spans 0–10 points)</p>
+            <p className="mt-1 text-[11px] text-faint">Mean difference on a 0-100 scale (bar spans 0-10 points)</p>
           </div>
         ))}
       </div>

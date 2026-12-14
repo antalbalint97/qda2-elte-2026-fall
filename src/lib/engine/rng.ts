@@ -1,5 +1,5 @@
 // The one seeded random-number source for every lab, dataset generator and simulation.
-// mulberry32 and the Box–Muller gaussian live in src/lib/stats.ts (used by the original modules);
+// mulberry32 and the Box-Muller gaussian live in src/lib/stats.ts (used by the original modules);
 // they are re-exported here so nothing else defines its own copy.
 import { gaussian, mulberry32 } from "../stats";
 
@@ -17,7 +17,7 @@ export function randInt(rand: Rand, n: number): number {
   return Math.min(n - 1, Math.floor(rand() * n));
 }
 
-/** Simple random sample of `n` distinct indices from 0..N−1 (partial Fisher–Yates, O(N)). */
+/** Simple random sample of `n` distinct indices from 0..N−1 (partial Fisher-Yates, O(N)). */
 export function sampleIndices(N: number, n: number, rand: Rand): number[] {
   const m = Math.max(0, Math.min(n, N));
   const idx = new Int32Array(N);

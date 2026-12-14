@@ -1,8 +1,8 @@
 "use client";
 
 // Model Diagnostics Studio. Port of "QDA2 Model Diagnostics Studio.dc.html": scatter with the OLS fit and
-// Cook's-D bubbles, residuals vs fitted with a running mean, the leverage–residual bubble plot, a coefficient
-// table with classical vs HC3 SEs and VIF, and the Breusch–Pagan test. Points are edited one at a time (select,
+// Cook's-D bubbles, residuals vs fitted with a running mean, the leverage-residual bubble plot, a coefficient
+// table with classical vs HC3 SEs and VIF, and the Breusch-Pagan test. Points are edited one at a time (select,
 // then drag or use the arrow keys / number inputs); edits are part of the share link.
 import { fmt } from "@/lib/engine/format";
 import { useMemo, useRef } from "react";
@@ -91,14 +91,14 @@ export default function ModelDiagnosticsStudio(props: LabProps) {
   const names = P.addX2 ? ["(Intercept)", "x", "x₂"] : ["(Intercept)", "x"];
   const readouts: Readout[] = fit
     ? [
-        { label: t.r2, value: fit.r2 === null ? "—" : fmt(fit.r2, 3) },
+        { label: t.r2, value: fit.r2 === null ? "-" : fmt(fit.r2, 3) },
         { label: t.maxD, value: `${fmt(maxD, 3)} (${maxDi + 1})`, tone: maxD > (d?.dCut ?? 1) ? "attention" : undefined },
         { label: t.maxH, value: `${fmt(maxH, 3)} (2k/n = ${fmt(d?.hCut ?? 0, 3)})` },
-        { label: t.bpP, value: d?.bp ? fmt(d.bp.p, 4) : "—", tone: d?.bp && d.bp.p < 0.05 ? "attention" : undefined },
+        { label: t.bpP, value: d?.bp ? fmt(d.bp.p, 4) : "-", tone: d?.bp && d.bp.p < 0.05 ? "attention" : undefined },
         { label: t.nk, value: `${fit.n} · ${fit.k}` },
       ]
     : [];
-  const live = t.live.replace("{r2}", fit?.r2 === null || !fit ? "—" : fmt(fit.r2, 3)).replace("{d}", fmt(maxD, 3));
+  const live = t.live.replace("{r2}", fit?.r2 === null || !fit ? "-" : fmt(fit.r2, 3)).replace("{d}", fmt(maxD, 3));
 
   const demos: TeachDemo[] = SCENARIOS.map((s) => ({ title: t.scenarios[s], note: t.insight[s], apply: () => setMany({ scenario: s, moves: [], robust: s === "fan", addX2: s === "collinear", rho: s === "collinear" ? 0.95 : 0.9 }) }));
 
@@ -164,8 +164,8 @@ export default function ModelDiagnosticsStudio(props: LabProps) {
                   interactive
                   onPointerMove={drag.move}
                   onPointerUp={drag.end}
-                  summary={`${t.scatter}: ŷ = ${fmt(fit.coef[0], 2)} + ${fmt(fit.coef[1], 2)}x${P.addX2 ? ` + ${fmt(fit.coef[2], 2)}x₂` : ""}, R² ${fit.r2 === null ? "—" : fmt(fit.r2, 3)}; largest Cook's D ${fmt(maxD, 3)} at point ${maxDi + 1}.`}
-                  table={{ caption: t.scatter, columns: ["#", "x", "y", t.leverage, t.stud, t.cook], rows: pts.map((p, i) => [String(i + 1), fmt(p.x, 1), String(p.y), fmt(fit.leverage[i], 3), fit.stdRes[i] === null ? "—" : fmt(fit.stdRes[i] as number, 2), fit.cooks[i] === null ? "—" : fmt(fit.cooks[i] as number, 3)]) }}
+                  summary={`${t.scatter}: ŷ = ${fmt(fit.coef[0], 2)} + ${fmt(fit.coef[1], 2)}x${P.addX2 ? ` + ${fmt(fit.coef[2], 2)}x₂` : ""}, R² ${fit.r2 === null ? "-" : fmt(fit.r2, 3)}, largest Cook's D ${fmt(maxD, 3)} at point ${maxDi + 1}.`}
+                  table={{ caption: t.scatter, columns: ["#", "x", "y", t.leverage, t.stud, t.cook], rows: pts.map((p, i) => [String(i + 1), fmt(p.x, 1), String(p.y), fmt(fit.leverage[i], 3), fit.stdRes[i] === null ? "-" : fmt(fit.stdRes[i] as number, 2), fit.cooks[i] === null ? "-" : fmt(fit.cooks[i] as number, 3)]) }}
                 >
                   {[0, 25, 50, 75, 100].map((y) => (
                     <g key={y}>
@@ -269,7 +269,7 @@ export default function ModelDiagnosticsStudio(props: LabProps) {
                         <td className="py-1 pr-2 font-mono">{nm}</td>
                         <td className="py-1 pr-2 text-right font-mono">{fmt(fit.coef[j], 3)}</td>
                         <td className="py-1 pr-2 text-right font-mono">{fmt(fit.se[j], 3)}</td>
-                        {showHc3 && <td className="py-1 pr-2 text-right font-mono">{fit.seHC3 ? fmt(fit.seHC3[j], 3) : "—"}</td>}
+                        {showHc3 && <td className="py-1 pr-2 text-right font-mono">{fit.seHC3 ? fmt(fit.seHC3[j], 3) : "-"}</td>}
                         <td className="py-1 pr-2 text-right font-mono">{fmt(fit.coef[j] / (showHc3 && fit.seHC3 ? fit.seHC3[j] : fit.se[j]), 2)}</td>
                         {P.addX2 && (
                           <td className="py-1 text-right font-mono">

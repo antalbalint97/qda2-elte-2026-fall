@@ -1,5 +1,5 @@
 // Model Diagnostics Studio: coefficients, classical and HC3 SEs, hat values, studentised residuals, Cook's D,
-// VIF and the Breusch–Pagan test vs statsmodels on every scenario; the scenario properties the lab teaches.
+// VIF and the Breusch-Pagan test vs statsmodels on every scenario; the scenario properties the lab teaches.
 // Fixtures: scripts/validation/diagnostics_samples.ts + diagnostics_reference.py.
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";

@@ -36,7 +36,7 @@ export function PCAExplorer() {
             <p className="mt-1 text-xs text-muted">{pct.toFixed(1)}% of this item&apos;s variance captured {pct < 25 ? "· below course threshold" : ""}</p>
           </div>;
         })}</div>}
-      <p className="mt-4 text-xs text-muted">Dashed line: .25 course rule of thumb, not a universal cutoff. Source: course PDF pp. 10–11.</p>
+      <p className="mt-4 text-xs text-muted">Dashed line: .25 course rule of thumb, not a universal cutoff. Source: course PDF pp. 10-11.</p>
       <div className="mt-5 flex gap-3">
         <button type="button" disabled={stage === 0} onClick={() => setStage(s => s - 1)} className="rounded-lg border border-line px-4 py-2 text-sm text-ink disabled:opacity-40">Previous</button>
         <button type="button" disabled={stage === 2} onClick={() => setStage(s => s + 1)} className="rounded-lg border border-line bg-surface-2 px-4 py-2 text-sm font-semibold text-ink disabled:opacity-40">Next iteration →</button>
@@ -51,7 +51,7 @@ export function PCAExplorer() {
           <div className="h-7 overflow-hidden rounded bg-surface-2"><div className="flex h-full items-center bg-accent/75 px-2 font-mono text-xs text-ink" style={{width:`${VARIANCE[i]}%`}}>{VARIANCE[i].toFixed(1)}%</div></div>
           <span className="font-mono text-ink">{e.toFixed(3)}</span>
         </div>)}</div>
-        <p className="mt-4 text-sm text-muted">Course guideline: below 33% reject; 33–50% consider carefully; 50% or more is preferable. At 47.7%, the handout retains PC1 after consideration.</p>
+        <p className="mt-4 text-sm text-muted">Course guideline: below 33% reject, 33-50% consider carefully, 50% or more is preferable. At 47.7%, the handout retains PC1 after consideration.</p>
       </div>
       <div className="rounded-xl border border-line bg-surface p-5">
         <h3 className="text-lg font-semibold text-ink">Component Matrix · PC1</h3>

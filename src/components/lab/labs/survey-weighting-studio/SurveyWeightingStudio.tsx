@@ -35,7 +35,7 @@ type DesignKey = "srs" | "stratified" | "cluster" | "twostage";
 type Adj = "none" | "poststrat" | "raking";
 
 export interface StudioParams extends Record<string, unknown> {
-  /** 1–10; 0 = choose from the other settings (block configs that name only a design or mechanism). */
+  /** 1-10; 0 = choose from the other settings (block configs that name only a design or mechanism). */
   stage: number;
   shareC: number;
   muC: number;
@@ -262,7 +262,7 @@ export default function SurveyWeightingStudio(props: LabProps) {
   const seRows = [
     { label: t.se.naive, method: nv.method, val: nv.se, fill: "var(--residual)" },
     { label: t.se.closed, method: cf.method, val: cf.se, fill: "var(--data)" },
-    { label: t.se.lin, method: lin.method + (P.design === "twostage" ? (lang === "hu" ? " — kétlépcsős: ultimate-cluster közelítés" : " — two-stage: ultimate-cluster approximation") : ""), val: lin.se, fill: "var(--model)" },
+    { label: t.se.lin, method: lin.method + (P.design === "twostage" ? (lang === "hu" ? " - kétlépcsős: ultimate-cluster közelítés" : " - two-stage: ultimate-cluster approximation") : ""), val: lin.se, fill: "var(--model)" },
   ];
   if (rep && rep.hajek.sd !== null) seRows.push({ label: t.se.sim, method: rep.method, val: rep.hajek.sd, fill: "var(--explained)" });
   const seMax = Math.max(1e-9, ...seRows.map((r) => r.val ?? 0));
@@ -286,7 +286,7 @@ export default function SurveyWeightingStudio(props: LabProps) {
             .join(" · ")
         : sel.info.a !== undefined
           ? `${sel.info.a}/${sel.info.A}${P.design === "twostage" ? " × m/M_i" : ""}`
-          : "—";
+          : "-";
 
   const readouts: Readout[] = [
     { label: "Ȳ", value: pop.truth },
@@ -502,7 +502,7 @@ export default function SurveyWeightingStudio(props: LabProps) {
             </span>
           </div>
           <AccessibleVisualization
-            summary={`${t.populationField} N = ${pop.N}; ${st >= 3 ? `n = ${sel.sample.length}` : ""} ${live}`}
+            summary={`${t.populationField} N = ${pop.N}, ${st >= 3 ? `n = ${sel.sample.length}` : ""} ${live}`}
             viewBox={`0 0 760 ${fieldH}`}
             onPointerUp={() => {}}
             table={
@@ -512,7 +512,7 @@ export default function SurveyWeightingStudio(props: LabProps) {
                     columns: ["id", lang === "hu" ? "csoport" : "group", "PSU", "y", "π", "d", ...(st >= 6 ? [lang === "hu" ? "válaszolt" : "responded"] : []), ...(st >= 7 ? ["w"] : [])],
                     rows: pipe.resp0.map((x) => {
                       const r = respMap.get(x.id) as WeightedResp;
-                      return [x.id + 1, x.g, x.psu + 1, fmt(x.y, 1), fmt(x.pi, 3), fmt(x.d, 2), ...(st >= 6 ? [x.r ? "✓" : "—"] : []), ...(st >= 7 ? [x.r ? fmt(r.w, 2) : "—"] : [])];
+                      return [x.id + 1, x.g, x.psu + 1, fmt(x.y, 1), fmt(x.pi, 3), fmt(x.d, 2), ...(st >= 6 ? [x.r ? "✓" : "-"] : []), ...(st >= 7 ? [x.r ? fmt(r.w, 2) : "-"] : [])];
                     }),
                   }
                 : {
@@ -598,7 +598,7 @@ export default function SurveyWeightingStudio(props: LabProps) {
           )}
           {v.strip && (
             <AccessibleVisualization
-              summary={strip.map((e) => `${e.label} = ${fmt(e.val, 2)}`).join("; ")}
+              summary={strip.map((e) => `${e.label} = ${fmt(e.val, 2)}`).join(", ")}
               viewBox="0 0 760 110"
               table={{ caption: t.sec[4], columns: [lang === "hu" ? "becslés" : "estimate", lang === "hu" ? "érték" : "value"], rows: strip.map((e) => [e.label, fmt(e.val, 2)]) }}
             >
@@ -622,7 +622,7 @@ export default function SurveyWeightingStudio(props: LabProps) {
             <AccessibleVisualization
               summary={`Σw = ${fmt(est.sumW, 1)}, n = ${est.n}, n_eff,w = ${fmt(kish, 1)}`}
               viewBox="0 0 760 112"
-              table={{ caption: t.sec[st - 1], columns: [lang === "hu" ? "súly" : "weight", lang === "hu" ? "darab" : "count"], rows: hCounts.map((c, i) => [`${fmt((i * hHi) / hBins, 2)}–${fmt(((i + 1) * hHi) / hBins, 2)}`, c]) }}
+              table={{ caption: t.sec[st - 1], columns: [lang === "hu" ? "súly" : "weight", lang === "hu" ? "darab" : "count"], rows: hCounts.map((c, i) => [`${fmt((i * hHi) / hBins, 2)}-${fmt(((i + 1) * hHi) / hBins, 2)}`, c]) }}
             >
               <text x={40} y={12} fontSize={10} fill="var(--muted)">
                 Σw = {fmt(est.sumW, 1)} · n = {est.n} · n_eff,w = {fmt(kish, 1)}
@@ -663,10 +663,10 @@ export default function SurveyWeightingStudio(props: LabProps) {
           {v.deff && (
             <dl className="mt-2 grid gap-2 sm:grid-cols-2">
               {[
-                { k: "deff", v: fmt(deff, 2), note: deff === null ? "—" : deff > 1 ? (lang === "hu" ? "a terv kevésbé pontos, mint egy azonos n-ű EVM" : "this design is less precise than SRS of the same n") : lang === "hu" ? "a terv pontosabb, mint egy azonos n-ű EVM" : "this design is more precise than SRS of the same n" },
+                { k: "deff", v: fmt(deff, 2), note: deff === null ? "-" : deff > 1 ? (lang === "hu" ? "a terv kevésbé pontos, mint egy azonos n-ű EVM" : "this design is less precise than SRS of the same n") : lang === "hu" ? "a terv pontosabb, mint egy azonos n-ű EVM" : "this design is more precise than SRS of the same n" },
                 { k: "n", v: String(est.n), note: lang === "hu" ? "névleges válaszolói létszám" : "nominal respondent count" },
                 { k: "n_eff = n/deff", v: fmt(deff ? est.n / deff : null, 1), note: lang === "hu" ? "ennyi EVM-egység adna azonos pontosságot" : "SRS size with the same precision" },
-                { k: "n_eff,w (Kish)", v: fmt(kish, 1), note: lang === "hu" ? "csak a súlyok egyenlőtlensége; nem a klaszterezés" : "unequal weights only; ignores clustering and stratification" },
+                { k: "n_eff,w (Kish)", v: fmt(kish, 1), note: lang === "hu" ? "csak a súlyok egyenlőtlensége, nem a klaszterezés" : "unequal weights only, ignores clustering and stratification" },
               ].map((c) => (
                 <div key={c.k} className="rounded-lg bg-surface-2 px-3 py-2">
                   <dt className="text-xs text-muted">{c.k}</dt>
@@ -678,9 +678,9 @@ export default function SurveyWeightingStudio(props: LabProps) {
           )}
           {v.dist && (
             <AccessibleVisualization
-              summary={rep ? `${rep.reps} reps; mean ${fmt(rep.hajek.mean, 2)}, SD ${fmt(rep.hajek.sd, 3)}; Ȳ ${fmt(pop.truth, 2)}, Ȳ_frame ${fmt(pop.frameMean, 2)}` : t.sec[9]}
+              summary={rep ? `${rep.reps} reps, mean ${fmt(rep.hajek.mean, 2)}, SD ${fmt(rep.hajek.sd, 3)}, Ȳ ${fmt(pop.truth, 2)}, Ȳ_frame ${fmt(pop.frameMean, 2)}` : t.sec[9]}
               viewBox="0 0 760 140"
-              table={rep ? { caption: t.sec[9], columns: [lang === "hu" ? "sáv" : "bin", lang === "hu" ? "darab" : "count"], rows: dCounts.map((c, i) => [`${fmt(dlo + ((dhi - dlo) * i) / dBins, 2)}–${fmt(dlo + ((dhi - dlo) * (i + 1)) / dBins, 2)}`, c]) } : undefined}
+              table={rep ? { caption: t.sec[9], columns: [lang === "hu" ? "sáv" : "bin", lang === "hu" ? "darab" : "count"], rows: dCounts.map((c, i) => [`${fmt(dlo + ((dhi - dlo) * i) / dBins, 2)}-${fmt(dlo + ((dhi - dlo) * (i + 1)) / dBins, 2)}`, c]) } : undefined}
             >
               {dCounts.map((c, i) => (
                 <rect key={i} x={40 + i * (680 / dBins) + 0.5} y={122 - (c / dMax) * 108} width={680 / dBins - 1} height={(c / dMax) * 108} fill="var(--explained)" fillOpacity={0.8} />

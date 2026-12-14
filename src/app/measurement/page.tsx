@@ -34,7 +34,7 @@ export default function Page() {
         <LevelsVisual />
         <Callout tone="warn" className="mt-6" title="Numbers in the data file are not automatically numeric">
           SPSS stores almost everything as numbers. Gender might be coded 1 and 2, political interest 1 to 4. The codes
-          tell you nothing about the measurement level; the meaning of the categories does.
+          tell you nothing about the measurement level, the meaning of the categories does.
         </Callout>
       </Step>
 
@@ -55,7 +55,7 @@ export default function Page() {
           <>
             The role of a variable comes from the research question: <Role r="X">independent</Role>,{" "}
             <Role r="Y">dependent</Role> or <Role r="Z">control</Role>. The measurement level comes from how the
-            variable was measured. Change the question and the role changes; the level does not.
+            variable was measured. Change the question and the role changes, the level does not.
           </>
         }
       >

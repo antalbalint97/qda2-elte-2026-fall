@@ -105,7 +105,7 @@ export function VarianceExplorer() {
         })}
       </svg>
       <p className="text-xs text-muted">
-        Dots = observations; thick lines = group means; dashed line = grand mean ({fmt(r.overall)}).
+        Dots = observations, thick lines = group means, dashed line = grand mean ({fmt(r.overall)}).
       </p>
       <Announce>{`Between SS ${fmt(r.between)}, within SS ${fmt(r.within)}, total SS ${fmt(r.total)}, F ${fmt(r.f)} with df ${r.dfBetween} and ${r.dfWithin}, eta squared ${fmt(r.eta, 3)}.`}</Announce>
       <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
@@ -148,15 +148,15 @@ export function VarianceExplorer() {
               <th scope="row" className="py-2 pr-3 text-left font-normal">Total</th>
               <td className="pr-3">{fmt(r.total)}</td>
               <td className="pr-3">{r.dfBetween + r.dfWithin}</td>
-              <td>—</td>
+              <td>-</td>
             </tr>
           </tbody>
         </table>
       </div>
       <p className="mt-4 text-sm text-muted">
         Check the identity: {fmt(r.between)} + {fmt(r.within)} = {fmt(r.total)}. Separating the group means increases
-        the between-group SS; spreading individuals around their own group mean increases the within-group SS, and F
-        falls. This simulation does not compute p-values; the classical F test also relies on its assumptions.
+        the between-group SS, spreading individuals around their own group mean increases the within-group SS, and F
+        falls. This simulation does not compute p-values, the classical F test also relies on its assumptions.
       </p>
     </Panel>
   );

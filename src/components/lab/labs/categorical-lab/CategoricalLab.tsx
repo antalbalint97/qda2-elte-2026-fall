@@ -127,26 +127,26 @@ export default function CategoricalLab(props: LabProps) {
   });
 
   const cellText = (i: number, j: number): string => {
-    if (P.show === "rowpct") return cs.rowPct[i]?.[j] == null ? "—" : `${fmt(cs.rowPct[i][j] as number, 1)} %`;
-    if (P.show === "exp") return cs.E[i] ? fmt(cs.E[i][j], 1) : "—";
-    if (P.show === "resid") return cs.stdRes[i]?.[j] == null ? "—" : fmt(cs.stdRes[i][j] as number, 2);
+    if (P.show === "rowpct") return cs.rowPct[i]?.[j] == null ? "-" : `${fmt(cs.rowPct[i][j] as number, 1)} %`;
+    if (P.show === "exp") return cs.E[i] ? fmt(cs.E[i][j], 1) : "-";
+    if (P.show === "resid") return cs.stdRes[i]?.[j] == null ? "-" : fmt(cs.stdRes[i][j] as number, 2);
     return String(table[i][j]);
   };
   const minE = cs.E.length ? Math.min(...cs.E.flat()) : null;
   const readouts: Readout[] = [
-    { label: "χ² (Pearson)", value: cs.chi2 ?? "—", digits: 3 },
+    { label: "χ² (Pearson)", value: cs.chi2 ?? "-", digits: 3 },
     { label: "df", value: String(cs.df) },
     { label: "p", value: fmtP(cs.p), tone: cs.p !== null && cs.p < 0.05 ? "residual" : undefined },
-    { label: "Cramér V", value: cs.V ?? "—", digits: 3, tone: "explained" },
+    { label: "Cramér V", value: cs.V ?? "-", digits: 3, tone: "explained" },
   ];
   if (is22) {
-    readouts.push({ label: "φ", value: cs.phi ?? "—", digits: 3, tone: "explained" });
-    readouts.push({ label: "χ² Yates / p", value: cs.yates ? `${fmt(cs.yates.chi2, 3)} / ${fmtP(cs.yates.p)}` : "—" });
-    readouts.push({ label: lang === "hu" ? "Fisher egzakt p" : "Fisher exact p", value: fe ? fmtP(fe.p) : "—" });
+    readouts.push({ label: "φ", value: cs.phi ?? "-", digits: 3, tone: "explained" });
+    readouts.push({ label: "χ² Yates / p", value: cs.yates ? `${fmt(cs.yates.chi2, 3)} / ${fmtP(cs.yates.p)}` : "-" });
+    readouts.push({ label: lang === "hu" ? "Fisher egzakt p" : "Fisher exact p", value: fe ? fmtP(fe.p) : "-" });
     if (or) readouts.push({ label: "OR [95 % CI]", value: `${fmt(or.or, 2)} [${fmt(or.ci[0], 2)}, ${fmt(or.ci[1], 2)}]`, tone: "model", note: or.method });
     if (or?.rr != null && or.rd != null) readouts.push({ label: "RR · RD", value: `${fmt(or.rr, 2)} · ${fmt(100 * or.rd, 1)} pp`, tone: "model" });
   }
-  readouts.push({ label: "min E", value: minE ?? "—", digits: 2, tone: cs.sparse ? "attention" : undefined });
+  readouts.push({ label: "min E", value: minE ?? "-", digits: 2, tone: cs.sparse ? "attention" : undefined });
   readouts.push({ label: "N", value: String(N) });
   const live = t.live.replace("{x}", fmt(cs.chi2, 2)).replace("{p}", fmtP(cs.p)).replace("{v}", fmt(cs.V, 3));
   const contribMax = cs.contrib.length ? Math.max(...cs.contrib.flat(), 1e-12) : 1;
@@ -256,11 +256,11 @@ export default function CategoricalLab(props: LabProps) {
               onPointerMove={drag.move}
               onPointerUp={drag.end}
               viewBox="0 0 520 338"
-              summary={`${t.mosaic}: ${table.map((r, i) => `${rowName(i)} (${bRows[i]}): ${r.map((v, j) => `${colName(j)} ${v}`).join(", ")}`).join("; ")}. ${live}`}
+              summary={`${t.mosaic}: ${table.map((r, i) => `${rowName(i)} (${bRows[i]}): ${r.map((v, j) => `${colName(j)} ${v}`).join(", ")}`).join(", ")}. ${live}`}
               table={{
                 caption: `${t.mosaic}: ${t.rowpct}`,
                 columns: ["", ...P.colLabels.map((_, j) => colName(j)), t.total],
-                rows: table.map((r, i) => [rowName(i), ...r.map((_, j) => (cs.rowPct[i]?.[j] == null ? "—" : `${fmt(cs.rowPct[i][j] as number, 1)} %`)), String(cs.rows[i])]),
+                rows: table.map((r, i) => [rowName(i), ...r.map((_, j) => (cs.rowPct[i]?.[j] == null ? "-" : `${fmt(cs.rowPct[i][j] as number, 1)} %`)), String(cs.rows[i])]),
               }}
             >
               {base.map((r, i) =>

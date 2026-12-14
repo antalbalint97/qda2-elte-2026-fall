@@ -40,7 +40,7 @@ export function MeanPull() {
         viewBox="0 0 640 130"
         className="mt-4 w-full"
         role="img"
-        aria-label={`Nine incomes on a line from 0 to 5,000 thousand HUF. Eight lie between 280 and 480; the ninth is at ${thousands(ninth)}. Mean ${thousands(m)}, median ${thousands(md)}.`}
+        aria-label={`Nine incomes on a line from 0 to 5,000 thousand HUF. Eight lie between 280 and 480, the ninth is at ${thousands(ninth)}. Mean ${thousands(m)}, median ${thousands(md)}.`}
       >
         <line x1={X(0)} x2={X(5000)} y1={70} y2={70} stroke="var(--border-strong)" strokeWidth={2} />
         {[0, 1000, 2000, 3000, 4000, 5000].map((v) => (

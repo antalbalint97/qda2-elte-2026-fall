@@ -18,7 +18,7 @@ type Filter = "all" | "validated" | "integrated";
 const T = {
   en: {
     title: "Laboratory portfolio",
-    lead: "Twenty instruments, one visual grammar: a squared deviation, an interval, a sampling distribution or a weight look the same wherever they appear. The status labels are development states, not quality claims; no lab has been piloted in class yet.",
+    lead: "Twenty instruments, one visual grammar: a squared deviation, an interval, a sampling distribution or a weight look the same wherever they appear. The status labels are development states, not quality claims, no lab has been piloted in class yet.",
     open: "Open",
     notYet: "Not yet available in this version",
     status: { prototype: "not yet integrated", integrated: "integrated", validated: "integrated · numerically validated", reviewed: "reviewed", "pilot-ready": "pilot-ready" } as Record<Status, string>,
@@ -30,7 +30,7 @@ const T = {
   },
   hu: {
     title: "Laboratórium-portfólió",
-    lead: "Húsz eszköz, egy vizuális nyelvtan: egy négyzetes eltérés, egy intervallum, egy mintavételi eloszlás vagy egy súly ugyanúgy néz ki, bárhol jelenik meg. Az állapotcímkék fejlesztési állapotok, nem minőségi állítások; egyik labort sem próbáltuk még ki órán.",
+    lead: "Húsz eszköz, egy vizuális nyelvtan: egy négyzetes eltérés, egy intervallum, egy mintavételi eloszlás vagy egy súly ugyanúgy néz ki, bárhol jelenik meg. Az állapotcímkék fejlesztési állapotok, nem minőségi állítások, egyik labort sem próbáltuk még ki órán.",
     open: "Megnyitás",
     notYet: "Ebben a verzióban még nem érhető el",
     status: { prototype: "még nincs integrálva", integrated: "integrálva", validated: "integrálva · numerikusan validált", reviewed: "átnézve", "pilot-ready": "pilotra kész" } as Record<Status, string>,

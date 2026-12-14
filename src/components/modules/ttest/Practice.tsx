@@ -38,7 +38,7 @@ const EXAMPLES: Ex[] = [
   {
     id: "happiness",
     rq: "Do politically interested and uninterested respondents differ in happiness?",
-    dv: "Happiness (0–10)",
+    dv: "Happiness (0-10)",
     dvWrong: ["Political interest", "Respondent ID"],
     group: "Political interest (interested / uninterested)",
     groupWrong: ["Happiness", "None"],
@@ -47,11 +47,11 @@ const EXAMPLES: Ex[] = [
     h0Wrong: ["x̄(interested) = x̄(uninterested)", "μ(interested) ≠ μ(uninterested)"],
     h1: "μ(interested) ≠ μ(uninterested)",
     h1Wrong: ["μ(interested) = μ(uninterested)", "μ_d = 0"],
-    why: "Two separate groups of respondents; each person is either interested or uninterested.",
+    why: "Two separate groups of respondents, each person is either interested or uninterested.",
   },
   {
     id: "ratings",
-    rq: "Do respondents rate the education system and the healthcare system differently (both 0–10)?",
+    rq: "Do respondents rate the education system and the healthcare system differently (both 0-10)?",
     dv: "The within-person difference: education rating − healthcare rating",
     dvWrong: ["Education rating only", "Type of system as a grouping variable"],
     group: "None: both ratings come from the same respondents",
@@ -66,7 +66,7 @@ const EXAMPLES: Ex[] = [
   {
     id: "panel",
     rq: "In a two-wave panel, did the same respondents' trust in parliament change between 2022 and 2024?",
-    dv: "Trust in parliament (0–10), measured twice",
+    dv: "Trust in parliament (0-10), measured twice",
     dvWrong: ["Survey year", "Panel ID"],
     group: "None: the same people are measured twice",
     groupWrong: ["Survey year (2022 / 2024) as independent groups", "Trust in parliament"],
@@ -105,10 +105,10 @@ function testWhy(picked: Ex["test"], correct: Ex["test"]): string {
   if (correct === "paired")
     return picked === "ind"
       ? "You chose an independent-samples t-test, but the two values come from the same respondents."
-      : "There is no fixed reference value; two measurements from the same people are compared.";
+      : "There is no fixed reference value, two measurements from the same people are compared.";
   return picked === "paired"
     ? "Each respondent belongs to only one group, so there are no pairs."
-    : "There is no fixed reference value; the means of two groups are compared.";
+    : "There is no fixed reference value, the means of two groups are compared.";
 }
 
 function build(e: Ex, k: number): ChoiceQuestion[] {
@@ -136,7 +136,7 @@ function build(e: Ex, k: number): ChoiceQuestion[] {
   });
   return [
     mk("dv", 1, "What is the dependent variable (the one whose mean we compare)?", e.dv, e.dvWrong, `The mean of ${e.dv.toLowerCase()} is what the test compares.`, "This is not the variable whose mean is compared.", "roles"),
-    mk("group", 2, "What is the grouping variable, if any?", e.group, e.groupWrong, e.why, e.test === "ind" ? "The grouping variable defines the two independent groups; it is not the outcome." : "There are no separate groups here: " + e.why.charAt(0).toLowerCase() + e.why.slice(1), "roles"),
+    mk("group", 2, "What is the grouping variable, if any?", e.group, e.groupWrong, e.why, e.test === "ind" ? "The grouping variable defines the two independent groups, it is not the outcome." : "There are no separate groups here: " + e.why.charAt(0).toLowerCase() + e.why.slice(1), "roles"),
     {
       kind: "choice",
       id: `tp-${e.id}-test`,

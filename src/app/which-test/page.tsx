@@ -14,7 +14,7 @@ const MAP: Array<{ job: string; tests: Array<{ name: string; asks: string; statu
     job: "Associations between categories",
     tests: [
       { name: "Pearson χ²", asks: "Is the association in the crosstab larger than sampling error?", status: "core" },
-      { name: "Cramér's V / φ", asks: "How strong is the association (0–1)?", status: "core" },
+      { name: "Cramér's V / φ", asks: "How strong is the association (0-1)?", status: "core" },
       { name: "Expected counts", asks: "Is χ² trustworthy? (≤ 20% of cells below 5, none below 1)", status: "check" },
     ],
   },
@@ -33,9 +33,9 @@ const MAP: Array<{ job: string; tests: Array<{ name: string; asks: string; statu
     tests: [
       { name: "Levene's test", asks: "Can the group variances be treated as equal? It chooses the tests below.", status: "check" },
       { name: "F test", asks: "Is at least one group mean different? (equal variances)", status: "core" },
-      { name: "Welch / Brown–Forsythe", asks: "The same question when variances differ: replaces F.", status: "core" },
+      { name: "Welch / Brown-Forsythe", asks: "The same question when variances differ: replaces F.", status: "core" },
       { name: "Tukey HSD", asks: "Which pairs of groups differ? (equal variances)", status: "core" },
-      { name: "Games–Howell / Tamhane's T2", asks: "Which pairs differ when variances differ: replaces Tukey.", status: "core" },
+      { name: "Games-Howell / Tamhane's T2", asks: "Which pairs differ when variances differ: replaces Tukey.", status: "core" },
       { name: "η² (eta squared)", asks: "What share of the score's variance lies between the groups?", status: "core" },
     ],
   },
@@ -50,9 +50,9 @@ const STATUS: Record<"core" | "check" | "extra", { label: string; cls: string }>
 const QUIZ = [
   {
     question: "Levene's test gives Sig. = .002 in your ANOVA. Which pair of tests do you report?",
-    choices: ["F test + Tukey", "Welch + Games–Howell", "Welch + Tukey"],
+    choices: ["F test + Tukey", "Welch + Games-Howell", "Welch + Tukey"],
     correct: 1,
-    why: "Unequal variances (p < .05) affect both the overall test and the pairwise comparisons. Welch replaces F; Games–Howell (or Tamhane's T2) replaces Tukey.",
+    why: "Unequal variances (p < .05) affect both the overall test and the pairwise comparisons. Welch replaces F, Games-Howell (or Tamhane's T2) replaces Tukey.",
   },
   {
     question: "Bartlett's test of sphericity is significant (p < .001). What follows?",
@@ -64,17 +64,17 @@ const QUIZ = [
     question: "KMO = .56. How do you describe it?",
     choices: ["Excellent", "Acceptable but weak: the items share relatively little", "The PCA is invalid and must be dropped"],
     correct: 1,
-    why: "On Kaiser's scale .5–.6 is 'miserable' but above the .5 minimum. Explain why the items still belong together, and check communalities and loadings.",
+    why: "On Kaiser's scale .5-.6 is 'miserable' but above the .5 minimum. Explain why the items still belong together, and check communalities and loadings.",
   },
   {
     question: "Welch's ANOVA is significant. Can you now say that the 'left' and 'right' groups differ?",
     choices: ["Yes, the overall test covers every pair", "No, only the post hoc table tests specific pairs"],
     correct: 1,
-    why: "The overall test says that at least one mean differs. Which pairs differ is answered by Games–Howell (or Tukey with equal variances).",
+    why: "The overall test says that at least one mean differs. Which pairs differ is answered by Games-Howell (or Tukey with equal variances).",
   },
   {
     question: "Levene's Sig. = .052. Which post hoc test do you use?",
-    choices: ["Tukey", "Games–Howell", "Neither: the result is invalid"],
+    choices: ["Tukey", "Games-Howell", "Neither: the result is invalid"],
     correct: 0,
     why: "Equal variances are not rejected at the .05 level, so the classic F test and Tukey apply. Reporting Welch as a robustness check is fine.",
   },
@@ -92,7 +92,7 @@ export default function WhichTestPage() {
       meta={meta}
       lede={
         <p className="font-serif text-2xl text-ink">
-          Levene, Welch, Tukey, Games–Howell, KMO, Bartlett: what each one answers, and which to use when.
+          Levene, Welch, Tukey, Games-Howell, KMO, Bartlett: what each one answers, and which to use when.
         </p>
       }
     >
@@ -119,7 +119,7 @@ export default function WhichTestPage() {
           ))}
           <Callout tone="key" title="The rule that settles most questions">
             <strong>Levene’s test is not your result.</strong> It only decides which tests you read next. Equal variances
-            (Sig. ≥ .05): F test + Tukey. Unequal variances (Sig. &lt; .05): Welch + Games–Howell (or Tamhane’s T2). The
+            (Sig. ≥ .05): F test + Tukey. Unequal variances (Sig. &lt; .05): Welch + Games-Howell (or Tamhane’s T2). The
             overall test and the post hoc test have <strong>two different jobs</strong>, so you always need one of each.
           </Callout>
           <Callout tone="warn" title="Two different Bartlett tests">
@@ -154,7 +154,7 @@ ONEWAY imm_score BY lrscale3
             <ol className="mt-3 list-decimal space-y-1.5 pl-5 text-sm leading-relaxed text-muted">
               <li><strong className="text-ink">Test of Homogeneity of Variances:</strong> read Levene’s Sig. (based on mean).</li>
               <li><strong className="text-ink">Overall test:</strong> Sig. ≥ .05 → the ANOVA table’s F. Sig. &lt; .05 → Robust Tests of Equality of Means (Welch).</li>
-              <li><strong className="text-ink">Multiple Comparisons:</strong> the Tukey HSD rows or the Games–Howell rows, matching step 2.</li>
+              <li><strong className="text-ink">Multiple Comparisons:</strong> the Tukey HSD rows or the Games-Howell rows, matching step 2.</li>
               <li><strong className="text-ink">Effect size:</strong> η² = SS between ÷ SS total, from the ANOVA table.</li>
             </ol>
           </div>
@@ -171,7 +171,7 @@ RENAME VARIABLES (FAC1_1 = imm_score).`}</pre>
             <p className="mt-3 text-sm leading-relaxed text-muted">
               The course workflow rests on communalities, % of variance and loadings (see{" "}
               <Link href="/pca" className="underline underline-offset-2 hover:text-ink">Module 10</Link>). KMO and Bartlett
-              are allowed, but only if you can explain them: KMO ≥ .5 is the minimum and ≥ .7 is good; a significant Bartlett
+              are allowed, but only if you can explain them: KMO ≥ .5 is the minimum and ≥ .7 is good, a significant Bartlett
               test says the items are correlated, not that they form one component.
             </p>
           </div>

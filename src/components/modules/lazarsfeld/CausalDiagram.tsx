@@ -110,12 +110,12 @@ function describe(p: Pattern | "zero" | "control", x: string, y: string, z: stri
     case "control":
       return `${z} is held constant`;
     case "rep":
-      return `${z} is held constant and the ${x}–${y} relationship stays the same`;
+      return `${z} is held constant and the ${x}-${y} relationship stays the same`;
     case "spec":
-      return `the strength of the ${x}–${y} relationship depends on ${z}`;
+      return `the strength of the ${x}-${y} relationship depends on ${z}`;
     case "expl":
-      return `${z} comes before ${x} and is related to both ${x} and ${y}; the ${x}–${y} relationship weakens`;
+      return `${z} comes before ${x} and is related to both ${x} and ${y}, the ${x}-${y} relationship weakens`;
     case "interp":
-      return `${x} relates to ${z}, which relates to ${y}; the direct ${x}–${y} relationship weakens`;
+      return `${x} relates to ${z}, which relates to ${y}, the direct ${x}-${y} relationship weakens`;
   }
 }

@@ -42,8 +42,8 @@ test("instructor: build the lesson in the Course Builder, preview it and export 
   // 3. prediction
   await addFromLibrary("p.representative", /Add “Predict: is one random sample representative\?”/);
   await page.getByRole("textbox", { name: "Prompt / question shown to students" }).fill("Will the unweighted mean of an equal-allocation stratified sample be above or below the true mean?");
-  // 4–5. Survey Weighting Studio, configured and locked
-  await addFromLibrary("l.sws-weights", /Add “Weighting Studio · Step 6–8/);
+  // 4-5. Survey Weighting Studio, configured and locked
+  await addFromLibrary("l.sws-weights", /Add “Weighting Studio · Step 6-8/);
   const insp = page.getByTestId("inspector");
   await insp.getByRole("spinbutton", { name: "stage (int)" }).fill("4");
   await insp.getByRole("combobox", { name: "design (enum)" }).selectOption("stratified");
@@ -116,7 +116,7 @@ test("instructor: build the lesson in the Course Builder, preview it and export 
 test("student: work through the published lesson without an account", async ({ page }) => {
   const errors = watchErrors(page);
   await page.goto(lessonUrl, { waitUntil: "networkidle" });
-  // 1–2. open the published lesson and read the concept
+  // 1-2. open the published lesson and read the concept
   await expect(page.getByRole("heading", { level: 1, name: "Sampling, Weights and Statistical Inference" })).toBeVisible();
   await expect(page.getByTestId("review-notice")).toContainText("not yet reviewed for teaching");
   await expect(section(page, "πₖ and dₖ = 1/πₖ")).toContainText("its inclusion probability πₖ");
@@ -131,14 +131,14 @@ test("student: work through the published lesson without an account", async ({ p
   await expect(lab.getByText("Inclusion probabilities and base weights")).toBeVisible();
   await expect(lab.getByRole("radio", { name: "Stratified" })).toBeDisabled();
   await lab.getByRole("button", { name: /05\s*Estimates/ }).click();
-  await expect(lab.getByText("Unweighted, Horvitz–Thompson and Hájek estimates")).toBeVisible();
+  await expect(lab.getByText("Unweighted, Horvitz-Thompson and Hájek estimates")).toBeVisible();
 
   // 5. inspect the estimator
   const math = section(page, "Ŷ_HT = Σy/π and ȳ_H = Σwy/Σw");
   await expect(math.locator(".katex").first()).toBeVisible();
   await expect(math).toContainText("The Hájek estimator divides by the estimated population size");
 
-  // 6–7. run real R code and see its output
+  // 6-7. run real R code and see its output
   const rSection = section(page, "R: a weighted estimate with svydesign");
   const out = rSection.getByTestId("r-output");
   if (process.env.E2E_NO_WEBR_REPO) {
@@ -169,7 +169,7 @@ test("student: work through the published lesson without an account", async ({ p
   await expect(q.getByRole("status")).toContainText("Correct.");
 
   // 9. reset the experiment to the instructor's preset
-  await section(page, "Weighting Studio · Step 6–8: inspect π, weight, compare").getByRole("button", { name: "Reset to the lesson's preset" }).click();
+  await section(page, "Weighting Studio · Step 6-8: inspect π, weight, compare").getByRole("button", { name: "Reset to the lesson's preset" }).click();
   await expect(page.getByTestId("lab-survey-weighting-studio").getByText("Inclusion probabilities and base weights")).toBeVisible();
 
   // the prediction is still there after a reload; the answers can be exported or deleted

@@ -119,8 +119,8 @@ export default function ProbabilityPlayground(props: LabProps) {
   const nodeFill: Record<string, string> = { plain: "var(--surface-2)", b: "color-mix(in srgb, var(--model) 18%, var(--surface))", ab: "var(--data-ink)", anb: "var(--residual-ink)", white: "var(--surface)" };
   const treeSentence =
     lang === "hu"
-      ? `1 000 emberből ${nAB + nAnB} mutat A-t (${An}); közülük csak ${nAB} rendelkezik B-vel (${Bn}).`
-      : `Of 1 000 people, ${nAB + nAnB} show A (${An}); of those only ${nAB} actually have B (${Bn}).`;
+      ? `1 000 emberből ${nAB + nAnB} mutat A-t (${An}), közülük csak ${nAB} rendelkezik B-vel (${Bn}).`
+      : `Of 1 000 people, ${nAB + nAnB} show A (${An}), of those only ${nAB} actually have B (${Bn}).`;
 
   // ── dice grid ──
   const pE = eventSet.size / 36;
@@ -211,7 +211,7 @@ export default function ProbabilityPlayground(props: LabProps) {
           <div className="h-full bg-explained" style={{ width: `${100 * (hat ?? 0)}%` }} />
         </div>
         <p className="mt-1 font-mono text-sm text-ink" role="status">
-          {hat === null ? "—" : `p̂ = ${fmt(hat, 4)} (${sim.hits}/${sim.n})`}
+          {hat === null ? "-" : `p̂ = ${fmt(hat, 4)} (${sim.hits}/${sim.n})`}
         </p>
         <p className="font-mono text-xs text-muted">
           {lang === "hu" ? "pontos" : "exact"} {fmt(exact, 4)}
@@ -233,7 +233,7 @@ export default function ProbabilityPlayground(props: LabProps) {
       title={t.title}
       aside={aside}
       demos={demos}
-      method={lang === "hu" ? "Pontos valószínűségek (zárt alak, felsorolás); seedelt szimuláció illusztrációként" : "Exact probabilities (closed form, enumeration); seeded simulation as illustration"}
+      method={lang === "hu" ? "Pontos valószínűségek (zárt alak, felsorolás), seedelt szimuláció illusztrációként" : "Exact probabilities (closed form, enumeration), seeded simulation as illustration"}
       toolbar={<ChoiceControl<Mode> label={t.mode} hideLabel size="md" param="mode" value={P.mode} onChange={(v) => set("mode", v)} options={(["area", "tree", "grid"] as const).map((v) => ({ value: v, label: t[v] }))} />}
       below={
         <div>
@@ -258,7 +258,7 @@ export default function ProbabilityPlayground(props: LabProps) {
               onPointerMove={drag.move}
               onPointerUp={drag.end}
               viewBox="0 0 760 385"
-              summary={`${t.area}: P(B) = ${fmt(P.pB, 3)}, P(A|B) = ${fmt(P.pAgivenB, 3)}, P(A|¬B) = ${fmt(P.pAgivenNotB, 3)}; P(A) = ${fmt(by.pA, 4)}; P(B|A) = ${fmt(by.pBgA, 4)}`}
+              summary={`${t.area}: P(B) = ${fmt(P.pB, 3)}, P(A|B) = ${fmt(P.pAgivenB, 3)}, P(A|¬B) = ${fmt(P.pAgivenNotB, 3)}, P(A) = ${fmt(by.pA, 4)}, P(B|A) = ${fmt(by.pBgA, 4)}`}
               table={{
                 caption: t.area,
                 columns: ["", "B", "¬B", lang === "hu" ? "összesen" : "total"],

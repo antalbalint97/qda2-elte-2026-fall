@@ -26,7 +26,7 @@ export const PUBLISHED: PublishedEntry[] = [
     version: "1.0.0",
     file: "course.survey/1.0.0.json",
     review: "not-reviewed",
-    note: "Generated from the Survey Statistics course template (scripts/course/publish-template.ts) to exercise the publication path and the acceptance lesson “Sampling, Weights and Statistical Inference”. Most blocks show library definitions only; not reviewed for teaching.",
+    note: "Generated from the Survey Statistics course template (scripts/course/publish-template.ts) to exercise the publication path and the acceptance lesson “Sampling, Weights and Statistical Inference”. Most blocks show library definitions only, not reviewed for teaching.",
     data: surveyV100 as unknown as CourseExport,
   },
 ];

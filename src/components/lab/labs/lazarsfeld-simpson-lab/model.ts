@@ -55,7 +55,7 @@ export const LZ_SCENARIOS: Record<ScenarioId, LzScenario> = {
     ],
     source: HAND,
   },
-  // Kidney-stone treatment data: Charig et al. (1986), BMJ 292:879–882, as used by Julious & Mullee (1994),
+  // Kidney-stone treatment data: Charig et al. (1986), BMJ 292:879-882, as used by Julious & Mullee (1994),
   // BMJ 309:1480 to illustrate Simpson's paradox. X = 1: open surgery (A); X = 0: percutaneous nephrolithotomy (B).
   simpson: {
     names: { en: { x: "Treatment A (open surgery)", y: "Success", z: "Stone size", z0: "small (< 2 cm)", z1: "large (≥ 2 cm)" }, hu: { x: "A kezelés (nyílt műtét)", y: "Siker", z: "Kőméret", z0: "kicsi (< 2 cm)", z1: "nagy (≥ 2 cm)" } },
@@ -64,8 +64,8 @@ export const LZ_SCENARIOS: Record<ScenarioId, LzScenario> = {
       [[192, 71], [55, 25]],
     ],
     source: {
-      en: "Published counts: Charig et al. (1986), BMJ 292:879–882; the Simpson's-paradox reading follows Julious & Mullee (1994), BMJ 309:1480.",
-      hu: "Publikált gyakoriságok: Charig és mtsai (1986), BMJ 292:879–882; a Simpson-paradoxon értelmezése Julious és Mullee (1994), BMJ 309:1480 nyomán.",
+      en: "Published counts: Charig et al. (1986), BMJ 292:879-882, the Simpson's-paradox reading follows Julious & Mullee (1994), BMJ 309:1480.",
+      hu: "Publikált gyakoriságok: Charig és mtsai (1986), BMJ 292:879-882, a Simpson-paradoxon értelmezése Julious és Mullee (1994), BMJ 309:1480 nyomán.",
     },
   },
 };

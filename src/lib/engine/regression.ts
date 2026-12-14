@@ -104,7 +104,7 @@ export interface WelchResult {
 }
 /** Welch's heteroscedastic one-way ANOVA (R oneway.test(var.equal = FALSE)). */
 export function welchAnova(groups: readonly (readonly number[])[]): WelchResult {
-  const method = "Welch (1951) F; df₂ = (k²−1)/(3Λ)";
+  const method = "Welch (1951) F, df₂ = (k²−1)/(3Λ)";
   const gs = groups.filter((g) => g.length > 1);
   const k = gs.length;
   if (k < 2) return { F: null, df1: null, df2: null, p: null, method, reason: "need ≥ 2 groups with n > 1" };
@@ -137,7 +137,7 @@ export interface PairRow {
   method: string;
 }
 /**
- * Pairwise mean comparisons. Tukey–Kramer and Games–Howell use the studentised range (R ptukey port,
+ * Pairwise mean comparisons. Tukey-Kramer and Games-Howell use the studentised range (R ptukey port,
  * agreement with scipy.stats.studentized_range ≈ 1e-8); LSD and Bonferroni use t with the pooled MSW.
  */
 export function pairwise(groups: readonly (readonly number[])[], correction: Correction = "tukey", alpha = 0.05): { rows: PairRow[]; m: number; anova: OneWay } {
@@ -160,7 +160,7 @@ export function pairwise(groups: readonly (readonly number[])[], correction: Cor
         const q = Math.abs(diff) / se;
         const pt = ptukey(q, k, df);
         const qc = qtukey(1 - alpha, k, df);
-        rows.push({ i, j, diff, se: Math.sqrt(vi + vj), stat: q, p: pt === null ? null : 1 - pt, ci: qc === null ? null : [diff - qc * se, diff + qc * se], df, method: "Games–Howell (studentised range, Welch df)" });
+        rows.push({ i, j, diff, se: Math.sqrt(vi + vj), stat: q, p: pt === null ? null : 1 - pt, ci: qc === null ? null : [diff - qc * se, diff + qc * se], df, method: "Games-Howell (studentised range, Welch df)" });
         continue;
       }
       if (a.msw === null || !(a.msw > 0)) continue;
@@ -169,7 +169,7 @@ export function pairwise(groups: readonly (readonly number[])[], correction: Cor
         const q = Math.abs(diff) / (se / Math.SQRT2);
         const pt = ptukey(q, k, a.dfW);
         const qc = qtukey(1 - alpha, k, a.dfW);
-        rows.push({ i, j, diff, se, stat: q, p: pt === null ? null : 1 - pt, ci: qc === null ? null : [diff - (qc / Math.SQRT2) * se, diff + (qc / Math.SQRT2) * se], df: a.dfW, method: "Tukey HSD / Tukey–Kramer (studentised range)" });
+        rows.push({ i, j, diff, se, stat: q, p: pt === null ? null : 1 - pt, ci: qc === null ? null : [diff - (qc / Math.SQRT2) * se, diff + (qc / Math.SQRT2) * se], df: a.dfW, method: "Tukey HSD / Tukey-Kramer (studentised range)" });
       } else {
         const t = diff / se;
         let p = tTwoTailedP(t, a.dfW);
@@ -289,7 +289,7 @@ export function ols(X: readonly (readonly number[])[], y: readonly number[], wei
     sst,
     vif,
     weighted: !!weights,
-    method: "OLS normal equations; HC3 (MacKinnon–White) for unweighted fits; Cook's D = r²h/(k(1−h))",
+    method: "OLS normal equations, HC3 (MacKinnon-White) for unweighted fits, Cook's D = r²h/(k(1−h))",
   };
 }
 
@@ -310,7 +310,7 @@ export interface LogitResult {
   reason?: string;
 }
 
-/** Binary logistic regression by IRLS (Newton–Raphson) with Wald SEs, as statsmodels Logit / R glm(binomial). */
+/** Binary logistic regression by IRLS (Newton-Raphson) with Wald SEs, as statsmodels Logit / R glm(binomial). */
 export function logit(X: readonly (readonly number[])[], y: readonly number[], maxIt = 50): LogitResult {
   const n = y.length;
   const fail = (reason: string, extra: Partial<LogitResult> = {}): LogitResult => ({ coef: null, se: null, z: null, p: null, or: null, ci: null, loglik: null, nullLoglik: null, mcFaddenR2: null, converged: false, iterations: 0, separation: false, method: "IRLS", reason, ...extra });
@@ -363,7 +363,7 @@ export function logit(X: readonly (readonly number[])[], y: readonly number[], m
         converged: true,
         iterations: it + 1,
         separation: false,
-        method: "IRLS (Newton–Raphson), Wald SE and z",
+        method: "IRLS (Newton-Raphson), Wald SE and z",
       };
     }
   }
@@ -452,7 +452,7 @@ export function twoWay(cells: readonly (readonly (readonly number[])[])[]): TwoW
     AB: row(rAB - ssW, dfAB),
     within: { ss: ssW, df: dfW, ms: msW },
     ...base,
-    method: balanced ? "balanced two-way; SS orthogonal (Types I/II/III coincide)" : "unbalanced: sequential (Type I) SS in order A, B, A×B — not SPSS Type III",
+    method: balanced ? "balanced two-way, SS orthogonal (Types I/II/III coincide)" : "unbalanced: sequential (Type I) SS in order A, B, A×B - not SPSS Type III",
   };
 }
 
@@ -472,7 +472,7 @@ export interface RmAnova {
   F: number | null;
   p: number | null;
   eta2p: number | null;
-  /** Greenhouse–Geisser ε (k > 2) and the p of F on (ε·df₁, ε·df₂). */
+  /** Greenhouse-Geisser ε (k > 2) and the p of F on (ε·df₁, ε·df₂). */
   epsGG: number | null;
   pGG: number | null;
   method: string;
@@ -482,12 +482,12 @@ export interface RmAnova {
 /**
  * One-way repeated-measures ANOVA from data[subject][condition] (complete cases). SS_total splits into
  * conditions, subjects and error (subject × condition); F = MS_cond / MS_err as R aov(y ~ cond +
- * Error(subj/cond)). Greenhouse–Geisser ε from the double-centred covariance matrix, as anova.mlm(test = "Spherical").
+ * Error(subj/cond)). Greenhouse-Geisser ε from the double-centred covariance matrix, as anova.mlm(test = "Spherical").
  */
 export function rmAnova(data: readonly (readonly number[])[]): RmAnova {
   const n = data.length;
   const k = n ? data[0].length : 0;
-  const method = "repeated-measures ANOVA (subjects × conditions); Greenhouse–Geisser ε from the condition covariance matrix";
+  const method = "repeated-measures ANOVA (subjects × conditions), Greenhouse-Geisser ε from the condition covariance matrix";
   const means = Array.from({ length: k }, (_, j) => (n ? sum(data.map((r) => r[j])) / n : NaN));
   const subjectMeans = data.map((r) => sum(r) / k);
   const grand = n && k ? sum(data.map((r) => sum(r))) / (n * k) : NaN;

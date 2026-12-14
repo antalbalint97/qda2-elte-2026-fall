@@ -271,7 +271,7 @@ export default function SopranosLab() {
               table={ZERO_ORDER}
               xName="early_late"
               yName="major_violence"
-              xCats={["Seasons 1–3", "Seasons 4–6"]}
+              xCats={["Seasons 1-3", "Seasons 4-6"]}
               yCats={["No major violence", "Major violence"]}
             />
             <SyntheticTag />
@@ -374,7 +374,7 @@ export default function SopranosLab() {
           <Exhibit label="Zero-order relationship (from the dataset)">
             <MiniTable
               caption="% of episodes with major violence"
-              head={["", "Seasons 1–3", "Seasons 4–6", "Difference"]}
+              head={["", "Seasons 1-3", "Seasons 4-6", "Difference"]}
               rows={[["All episodes", pct(EARLY_PCT), pct(LATE_PCT), `+${(LATE_PCT - EARLY_PCT).toFixed(1)} points`]]}
             />
             <SyntheticTag />
@@ -385,7 +385,7 @@ export default function SopranosLab() {
           <Exhibit label="Scenarios" title="Same X and Y, four hypothetical sets of partial tables">
             <p className="text-sm text-muted">
               <HypotheticalTag className="mr-2" />
-              The partial tables in scenarios A–D are invented to illustrate each pattern. They are not computed from the dataset.
+              The partial tables in scenarios A-D are invented to illustrate each pattern. They are not computed from the dataset.
             </p>
             <Card>
               <ChoiceQuestionView q={qLzA} />
@@ -680,7 +680,7 @@ export default function SopranosLab() {
                 caption={`Zero-order: early_late × major_violence (N = ${N})`}
                 head={["", "No major violence", "Major violence", "Total"]}
                 rows={ZERO_ORDER.map((r, i) => [
-                  i ? "Seasons 4–6" : "Seasons 1–3",
+                  i ? "Seasons 4-6" : "Seasons 1-3",
                   `${r[0]} (${pct((r[0] / (r[0] + r[1])) * 100)})`,
                   `${r[1]} (${pct((r[1] / (r[0] + r[1])) * 100)})`,
                   String(r[0] + r[1]),
@@ -688,7 +688,7 @@ export default function SopranosLab() {
               />
               <MiniTable
                 caption="Three-dimensional: % with major violence, by finale_episode"
-                head={["Layer (Z)", "Seasons 1–3", "Seasons 4–6", "n"]}
+                head={["Layer (Z)", "Seasons 1-3", "Seasons 4-6", "n"]}
                 rows={[
                   ["Ordinary episodes", pct(nfPct[0]), pct(nfPct[1]), String(nfN)],
                   ["Finales", pct(fiPct[0]), pct(fiPct[1]), String(fiN)],
@@ -713,8 +713,8 @@ export default function SopranosLab() {
           <WriteUp
             id="final-conclusion"
             rows={6}
-            prompt="Write your research conclusion in 3–4 sentences."
-            model={`In this (synthetic) dataset, episodes from seasons 4–6 were more likely to contain major violence than episodes from seasons 1–3 (${pct(LATE_PCT)} vs ${pct(EARLY_PCT)}; χ²(1) = ${ZERO_ORDER_TEST.chi2.toFixed(2)}, p ${P_TXT}, Cramer's V = ${V_TXT}), a weak-to-moderate association. Controlling for season finales left the relationship essentially unchanged: among ordinary episodes the difference was similar (${pct(nfPct[1])} vs ${pct(nfPct[0])}), and the finale table is too small (n = ${fiN}) to suggest otherwise, so the pattern is replication. Finale status is neither antecedent nor intervening and is practically unrelated to season period, so it cannot account for the relationship. The analysis shows an association that is not explained by finales; it does not show that later seasons caused more violence.`}
+            prompt="Write your research conclusion in 3-4 sentences."
+            model={`In this (synthetic) dataset, episodes from seasons 4-6 were more likely to contain major violence than episodes from seasons 1-3 (${pct(LATE_PCT)} vs ${pct(EARLY_PCT)}, χ²(1) = ${ZERO_ORDER_TEST.chi2.toFixed(2)}, p ${P_TXT}, Cramer's V = ${V_TXT}), a weak-to-moderate association. Controlling for season finales left the relationship essentially unchanged: among ordinary episodes the difference was similar (${pct(nfPct[1])} vs ${pct(nfPct[0])}), and the finale table is too small (n = ${fiN}) to suggest otherwise, so the pattern is replication. Finale status is neither antecedent nor intervening and is practically unrelated to season period, so it cannot account for the relationship. The analysis shows an association that is not explained by finales, it does not show that later seasons caused more violence.`}
             checklist={[
               "states the zero-order relationship with percentages within X",
               "reports χ², p and Cramer's V",

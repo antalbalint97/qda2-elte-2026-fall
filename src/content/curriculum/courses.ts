@@ -1,4 +1,4 @@
-// Ported from the QDA2 V3 design package (data/courses.js); ids preserved verbatim. Edit here — this file is the source of truth.
+// Ported from the QDA2 V3 design package (data/courses.js); ids preserved verbatim. Edit here - this file is the source of truth.
 // Course templates (Course → Unit → Lesson → BlockInstance). Drafts edited in the Course Builder never change these.
 import type { CourseTemplate } from "./types";
 
@@ -25,16 +25,16 @@ export const COURSE_TEMPLATES: CourseTemplate[] = [
    "Control for a third variable and classify the Lazarsfeld pattern",
    "Report results in a defensible, reproducible way"
   ],
-  "workload": "2 × 90 min per week + ~2 h self-study; 28 ECTS-hours contact",
+  "workload": "2 × 90 min per week + ~2 h self-study, 28 ECTS-hours contact",
   "software": [
    "SPSS (primary)",
    "R optional bridge in week 13"
   ],
   "assessment": {
    "formative": "Weekly quiz blocks (first attempt counts, local only)",
-   "final": "Independent research project on the course data set (weeks 13–14)"
+   "final": "Independent research project on the course data set (weeks 13-14)"
   },
-  "instructorNotes": "Mirrors the existing 9-module site plus the VRA lab. Weeks 1–2 may be compressed to one if QDA1 is fresh. Teach Welch by default; Levene demo is diagnostic, not a gate.",
+  "instructorNotes": "Mirrors the existing 9-module site plus the VRA lab. Weeks 1-2 may be compressed to one if QDA1 is fresh. Teach Welch by default, Levene demo is diagnostic, not a gate.",
   "units": [
    {
     "id": "u1",
@@ -551,10 +551,10 @@ export const COURSE_TEMPLATES: CourseTemplate[] = [
    "hu": "Survey-statisztika"
   },
   "description": "A 14-week course on design-based inference from complex samples: from total survey error through sampling designs, weights and calibration to design-based variance estimation and reproducible analysis in R.",
-  "audience": "MA students in sociology, survey methodology or applied statistics; QDA2 or an equivalent inference course assumed.",
+  "audience": "MA students in sociology, survey methodology or applied statistics, QDA2 or an equivalent inference course assumed.",
   "prerequisites": [
    "Descriptive statistics, sampling distributions, CIs and t/χ² tests",
-   "Basic R or willingness to learn it in weeks 1–4"
+   "Basic R or willingness to learn it in weeks 1-4"
   ],
   "outcomes": [
    "Decompose survey error and identify which components a design addresses",
@@ -570,9 +570,9 @@ export const COURSE_TEMPLATES: CourseTemplate[] = [
   ],
   "assessment": {
    "formative": "Two check blocks (weeks 6 and 10) and prediction blocks each lab",
-   "final": "Reproducible survey research project on an ESS extract (weeks 13–14)"
+   "final": "Reproducible survey research project on an ESS extract (weeks 13-14)"
   },
-  "instructorNotes": "Steps 1–12 of the Weighting Studio are spread over weeks 1–10; each week re-opens the same instrument with a different configuration. Never present SRS formulas for cluster samples without the deff qualification. Validate all lab numbers students report against R survey before grading.",
+  "instructorNotes": "Steps 1-12 of the Weighting Studio are spread over weeks 1-10, each week re-opens the same instrument with a different configuration. Never present SRS formulas for cluster samples without the deff qualification. Validate all lab numbers students report against R survey before grading.",
   "units": [
    {
     "id": "s1",
@@ -829,7 +829,7 @@ export const COURSE_TEMPLATES: CourseTemplate[] = [
        {
         "ref": "c.deff-neff",
         "variant": {
-         "notes": "Only the Kish n_eff part this week; deff returns in week 10."
+         "notes": "Only the Kish n_eff part this week, deff returns in week 10."
         }
        }
       ]
@@ -946,7 +946,7 @@ export const COURSE_TEMPLATES: CourseTemplate[] = [
        {
         "ref": "c.crosstab-percent",
         "variant": {
-         "notes": "Recap from QDA2; then weighted version."
+         "notes": "Recap from QDA2, then weighted version."
         }
        }
       ]
@@ -1003,7 +1003,7 @@ export const COURSE_TEMPLATES: CourseTemplate[] = [
        {
         "ref": "c.inclusion-weights",
         "variant": {
-         "body": "In a probability sample every unit k of the population has a known, nonzero chance of being selected: its inclusion probability πₖ. The design fixes πₖ before any data are collected; it is not estimated from the sample.\n\nThe design (base) weight is dₖ = 1/πₖ. A respondent with πₖ = 1/50 stands for 50 population units. Under simple random sampling every πₖ = n/N, so all weights are equal and weighting changes nothing. Under a disproportionate stratified design, units in oversampled strata have larger πₖ and therefore smaller weights.\n\nWeights correct for the unequal selection probabilities that the design itself created. On their own they cannot repair coverage error or nonresponse."
+         "body": "In a probability sample every unit k of the population has a known, nonzero chance of being selected: its inclusion probability πₖ. The design fixes πₖ before any data are collected, it is not estimated from the sample.\n\nThe design (base) weight is dₖ = 1/πₖ. A respondent with πₖ = 1/50 stands for 50 population units. Under simple random sampling every πₖ = n/N, so all weights are equal and weighting changes nothing. Under a disproportionate stratified design, units in oversampled strata have larger πₖ and therefore smaller weights.\n\nWeights correct for the unequal selection probabilities that the design itself created. On their own they cannot repair coverage error or nonresponse."
         }
        },
        {
@@ -1031,14 +1031,14 @@ export const COURSE_TEMPLATES: CourseTemplate[] = [
        {
         "ref": "m.ht-hajek",
         "variant": {
-         "body": "The Horvitz–Thompson estimator of the population total weights each sampled value by its design weight:\n\n$$\\hat{Y}_{HT} = \\sum_{k \\in s} \\frac{y_k}{\\pi_k} = \\sum_{k \\in s} d_k\\, y_k$$\n\nDividing by the known population size N gives the HT mean. The Hájek estimator divides by the estimated population size, the sum of the weights, instead:\n\n$$\\bar{y}_{H} = \\frac{\\sum_{k \\in s} d_k\\, y_k}{\\sum_{k \\in s} d_k}$$\n\nHT is exactly unbiased over repeated samples. Hájek is a ratio: approximately unbiased in large samples and usually more stable when the number of respondents is random (cluster designs, nonresponse). With equal weights both reduce to the ordinary sample mean."
+         "body": "The Horvitz-Thompson estimator of the population total weights each sampled value by its design weight:\n\n$$\\hat{Y}_{HT} = \\sum_{k \\in s} \\frac{y_k}{\\pi_k} = \\sum_{k \\in s} d_k\\, y_k$$\n\nDividing by the known population size N gives the HT mean. The Hájek estimator divides by the estimated population size, the sum of the weights, instead:\n\n$$\\bar{y}_{H} = \\frac{\\sum_{k \\in s} d_k\\, y_k}{\\sum_{k \\in s} d_k}$$\n\nHT is exactly unbiased over repeated samples. Hájek is a ratio: approximately unbiased in large samples and usually more stable when the number of respondents is random (cluster designs, nonresponse). With equal weights both reduce to the ordinary sample mean."
         }
        },
        {
         "ref": "rc.weighted-mean",
         "variant": {
          "config": {
-          "expected": "mean ≈ 5.43 with SE ≈ 0.18 and DEff ≈ 2.4; the unweighted mean is ≈ 5.48. Values from R 4.3.3 with the survey package on the same synthetic rows."
+          "expected": "mean ≈ 5.43 with SE ≈ 0.18 and DEff ≈ 2.4, the unweighted mean is ≈ 5.48. Values from R 4.3.3 with the survey package on the same synthetic rows."
          }
         }
        },

@@ -118,7 +118,7 @@ export const MODULES: ModuleMeta[] = [
     number: "11",
     title: "Which Test, When?",
     short: "Which test",
-    blurb: "Levene, Welch, Tukey, Games–Howell, KMO and Bartlett: what each test answers and when to use it.",
+    blurb: "Levene, Welch, Tukey, Games-Howell, KMO and Bartlett: what each test answers and when to use it.",
     chain: [4, 5, 6, 7],
   },
 ];

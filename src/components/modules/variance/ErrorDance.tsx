@@ -63,7 +63,7 @@ export function ErrorDance() {
         viewBox="0 0 640 300"
         className="mt-5 w-full"
         role="img"
-        aria-label={`One sample of ${n} simulated respondents with its fitted line and a band of plus or minus one residual SD (${fmt(f.residualSd)}). Behind it, the fitted lines of ${REPEATS} samples; their slopes vary with SD ${fmt(slopeSd, 2)}. Standard error of the slope in this sample ${fmt(f.seSlope, 2)}.`}
+        aria-label={`One sample of ${n} simulated respondents with its fitted line and a band of plus or minus one residual SD (${fmt(f.residualSd)}). Behind it, the fitted lines of ${REPEATS} samples, their slopes vary with SD ${fmt(slopeSd, 2)}. Standard error of the slope in this sample ${fmt(f.seSlope, 2)}.`}
       >
         <defs>
           <clipPath id={clip}>
@@ -116,8 +116,8 @@ export function ErrorDance() {
         </g>
       </svg>
       <p className="text-xs text-muted">
-        Dots = the first sample; thick black line = its fitted line; shaded ribbon = ± one residual SD around it; thin
-        grey lines = fitted lines of {REPEATS - 1} other samples; dashed line = the population line (known here only
+        Dots = the first sample, thick black line = its fitted line, shaded ribbon = ± one residual SD around it, thin
+        grey lines = fitted lines of {REPEATS - 1} other samples, dashed line = the population line (known here only
         because we invented the population).
       </p>
       <Announce>{`Error SD ${sigma}, n ${n}. Residual SD ${fmt(f.residualSd)}, slope ${fmt(f.slope, 2)}, standard error ${fmt(f.seSlope, 2)}, t ${fmt(f.t, 2)}, p ${formatP(f.p)}. Slopes across ${REPEATS} samples vary with SD ${fmt(slopeSd, 2)}.`}</Announce>
@@ -141,7 +141,7 @@ export function ErrorDance() {
         The residuals of one sample are our only window on the error term. Their SD ({fmt(f.residualSd)}) estimates
         how far people fall from the line, and from it we get the standard error: a prediction of how much the slope
         would wobble from sample to sample. Compare it with the wobble we can actually see ({fmt(slopeSd, 2)}). Bigger
-        errors widen the ribbon and the wobble; larger samples calm the wobble but not the ribbon. The t value is the
+        errors widen the ribbon and the wobble, larger samples calm the wobble but not the ribbon. The t value is the
         slope measured in standard errors, the same t that tests a Pearson correlation.
       </p>
     </Panel>

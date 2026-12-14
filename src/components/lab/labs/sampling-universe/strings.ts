@@ -22,7 +22,7 @@ const su_t_en = {
   "showTheory": "Show theory: σ/√n and the normal curve",
   "readouts": "Readouts",
   "task": "Task",
-  "synthetic": "Synthetic finite population with a known data-generating process (seeded). Values 0–100; the binary population has π = 0.32. Nothing here is an empirical finding.",
+  "synthetic": "Synthetic finite population with a known data-generating process (seeded). Values 0-100, the binary population has π = 0.32. Nothing here is an empirical finding.",
   "pops": {
     "normal": "Normal",
     "skewed": "Right-skewed",
@@ -37,14 +37,14 @@ const su_t_en = {
     "proportion": "Proportion p̂"
   },
   "help": {
-    "mean": "The mean of the sampling distribution sits on μ; its SD is the standard error σ/√n (times the finite-population correction).",
+    "mean": "The mean of the sampling distribution sits on μ, its SD is the standard error σ/√n (times the finite-population correction).",
     "median": "The median is also centred near the population median but is more variable than the mean for a normal population.",
     "var_n": "Dividing by n underestimates σ² on average by a factor (n − 1)/n: compare mean(s²) with σ².",
     "var_n1": "Dividing by n − 1 makes the sample variance unbiased for σ²: mean(s²) ≈ σ² over many samples.",
-    "proportion": "A proportion is the mean of a 0/1 variable; its SE is √(π(1 − π)/n)."
+    "proportion": "A proportion is the mean of a 0/1 variable, its SE is √(π(1 − π)/n)."
   },
   "hintEmpty": "press Draw",
-  "hintOne": "one sample; draw more to see how statistics vary",
+  "hintOne": "one sample, draw more to see how statistics vary",
   "hintMany": "the histogram of a statistic over repeated samples",
   "bootNote": "Bootstrap mode: the histogram now shows 500 resamples of the current sample, not new samples from the population. Compare its SD with s/√n.",
   "liveTpl": "{k} samples drawn. Current statistic {v}. Sampling distribution mean {m}, SD {sd}."
@@ -73,7 +73,7 @@ const su_t_hu: SuTStrings = {
   "showTheory": "Elmélet: σ/√n és a normális görbe",
   "readouts": "Kiolvasások",
   "task": "Feladat",
-  "synthetic": "Szintetikus véges populáció ismert adatgeneráló folyamattal (seedelt). Értékek 0–100; a bináris populációban π = 0,32. Semmi sem empirikus eredmény.",
+  "synthetic": "Szintetikus véges populáció ismert adatgeneráló folyamattal (seedelt). Értékek 0-100, a bináris populációban π = 0,32. Semmi sem empirikus eredmény.",
   "pops": {
     "normal": "Normális",
     "skewed": "Jobbra ferde",
@@ -88,14 +88,14 @@ const su_t_hu: SuTStrings = {
     "proportion": "Arány p̂"
   },
   "help": {
-    "mean": "A mintavételi eloszlás közepe μ-n ül; szórása a standard hiba σ/√n (szorozva a véges populációs korrekcióval).",
+    "mean": "A mintavételi eloszlás közepe μ-n ül, szórása a standard hiba σ/√n (szorozva a véges populációs korrekcióval).",
     "median": "A medián is a populációs medián körül ingadozik, de normális populációnál változékonyabb az átlagnál.",
     "var_n": "n-nel osztva átlagosan (n − 1)/n-szeresen alulbecsüljük σ²-et: hasonlítsd össze mean(s²)-et σ²-tel.",
     "var_n1": "n − 1-gyel osztva a mintavariancia torzítatlan σ²-re: sok minta átlagában mean(s²) ≈ σ².",
-    "proportion": "Az arány egy 0/1 változó átlaga; standard hibája √(π(1 − π)/n)."
+    "proportion": "Az arány egy 0/1 változó átlaga, standard hibája √(π(1 − π)/n)."
   },
   "hintEmpty": "nyomd meg a Húzás gombot",
-  "hintOne": "egy minta; húzz többet, hogy lásd az ingadozást",
+  "hintOne": "egy minta, húzz többet, hogy lásd az ingadozást",
   "hintMany": "a statisztika hisztogramja ismételt mintákból",
   "bootNote": "Bootstrap mód: a hisztogram most az aktuális minta 500 újramintázását mutatja, nem új populációs mintákat. Vesd össze a szórását s/√n-nel.",
   "liveTpl": "{k} minta. Aktuális statisztika {v}. Mintavételi eloszlás átlaga {m}, szórása {sd}."

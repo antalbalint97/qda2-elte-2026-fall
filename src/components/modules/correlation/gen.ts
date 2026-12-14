@@ -23,7 +23,7 @@ export function uShapeSample(seed: number, n: number) {
   const xs: number[] = [];
   const ys: number[] = [];
   for (let i = 0; i < n; i++) {
-    const age = 18 + rand() * 62; // 18–80
+    const age = 18 + rand() * 62; // 18-80
     xs.push(age);
     // inverted U: hours peak in middle age
     ys.push(Math.max(0, 40 - 0.045 * (age - 49) ** 2 + 4 * g()));

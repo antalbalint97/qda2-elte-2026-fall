@@ -8,7 +8,7 @@ const mi_t_en = {
   view: "View",
   views: { alpha: "Reliability", index: "Index & cuts", atten: "Attenuation" },
   items: "Items",
-  itemsNote: "tick to include; reverse-code negatively worded items",
+  itemsNote: "tick to include, reverse-code negatively worded items",
   include: "include",
   reverse: "reverse",
   negative: "negatively worded",
@@ -26,7 +26,7 @@ const mi_t_en = {
   hidden: "hidden until you predict",
   yourGuess: "your guess",
   scoring: "Index score",
-  scorings: { mean: "Mean (1–5)", sum: "Sum" },
+  scorings: { mean: "Mean (1-5)", sum: "Sum" },
   cut: "Threshold rule",
   cuts: { absolute: "Absolute", relative: "Terciles", percentile: "Outer quartiles" },
   hist: "Index distribution with category thresholds",
@@ -54,8 +54,8 @@ const mi_t_en = {
   alphas: "α clean → noisy",
   lead: {
     alpha: "An index is reliable when its items vary together. Cronbach's α compares the sum of the item variances with the variance of the total: the more the items covary, the larger the total is relative to its parts. Drop a weak item or reverse a negatively worded one and watch α move.",
-    index: "Average (or sum) the included items into one score, then cut it into categories. Absolute cuts fix the scale points; terciles and quartiles fix the share of people. Drag the thresholds.",
-    atten: "Add random error to every item and correlate the noisy index with a criterion. The observed correlation shrinks by √ρ_xx, the reliability of the noisy index; the relationship is still there, just hidden.",
+    index: "Average (or sum) the included items into one score, then cut it into categories. Absolute cuts fix the scale points, terciles and quartiles fix the share of people. Drag the thresholds.",
+    atten: "Add random error to every item and correlate the noisy index with a criterion. The observed correlation shrinks by √ρ_xx, the reliability of the noisy index, the relationship is still there, just hidden.",
   },
   formula: {
     alpha: ["α = k/(k−1) · (1 − Σ s²ᵢ / s²_total)", "s²_total = Σ s²ᵢ + 2 Σ_{i<j} cov(i, j)"],
@@ -64,13 +64,13 @@ const mi_t_en = {
   },
   insight: {
     alpha: "Forgetting to reverse a negatively worded item makes it covary negatively with the rest: the total's variance shrinks and α can fall below zero. That is a coding error, not low reliability.",
-    index: "The same people, different categories: quantile cuts guarantee group sizes, absolute cuts keep the meaning of the scale. Neither is 'right'; report which one you used.",
-    atten: "Unreliable measurement does not create relationships; it hides real ones. Correcting for attenuation needs an estimate of ρ_xx, for example α.",
+    index: "The same people, different categories: quantile cuts guarantee group sizes, absolute cuts keep the meaning of the scale. Neither is 'right', report which one you used.",
+    atten: "Unreliable measurement does not create relationships, it hides real ones. Correcting for attenuation needs an estimate of ρ_xx, for example α.",
   },
   methodNote:
-    "Course data sets: ds.index-120 (module 02 responses) and ds.efficacy-120 (one-factor model, seed 120). α, corrected item-total r, α-if-deleted and standardised α as SPSS Reliability Analysis. Attenuation: seeded normal error on every item; the criterion is Y = 0.6·z(clean index) + 0.8·noise, so its own reliability is 1.",
+    "Course data sets: ds.index-120 (module 02 responses) and ds.efficacy-120 (one-factor model, seed 120). α, corrected item-total r, α-if-deleted and standardised α as SPSS Reliability Analysis. Attenuation: seeded normal error on every item, the criterion is Y = 0.6·z(clean index) + 0.8·noise, so its own reliability is 1.",
   validation:
-    "α, α-if-deleted, corrected item-total r and standardised α match base R (covariance form) on four keyed item matrices to 1e-12, and the module 02 implementation agrees (tests/unit/measurement-lab.test.ts); a 20 000-case simulation confirms r_obs = r_true·√ρ_xx within 0.01.",
+    "α, α-if-deleted, corrected item-total r and standardised α match base R (covariance form) on four keyed item matrices to 1e-12, and the module 02 implementation agrees (tests/unit/measurement-lab.test.ts), a 20 000-case simulation confirms r_obs = r_true·√ρ_xx within 0.01.",
   live: "α = {a}",
 };
 type MiStrings = typeof mi_t_en;
@@ -82,7 +82,7 @@ const mi_t_hu: MiStrings = {
   view: "Nézet",
   views: { alpha: "Megbízhatóság", index: "Index és vágások", atten: "Attenuáció" },
   items: "Itemek",
-  itemsNote: "pipa = bevon; a negatív megfogalmazásúakat fordítsd meg",
+  itemsNote: "pipa = bevon, a negatív megfogalmazásúakat fordítsd meg",
   include: "bevon",
   reverse: "fordít",
   negative: "negatív megfogalmazás",
@@ -100,7 +100,7 @@ const mi_t_hu: MiStrings = {
   hidden: "rejtve, amíg nem tippelsz",
   yourGuess: "a tipped",
   scoring: "Indexpontszám",
-  scorings: { mean: "Átlag (1–5)", sum: "Összeg" },
+  scorings: { mean: "Átlag (1-5)", sum: "Összeg" },
   cut: "Határszabály",
   cuts: { absolute: "Abszolút", relative: "Tercilisek", percentile: "Külső kvartilisek" },
   hist: "Index-eloszlás kategóriahatárokkal",
@@ -128,19 +128,19 @@ const mi_t_hu: MiStrings = {
   alphas: "α tiszta → zajos",
   lead: {
     alpha: "Egy index akkor megbízható, ha az itemei együtt mozognak. A Cronbach-α az item-varianciák összegét veti össze az összeg varianciájával: minél inkább kovariálnak az itemek, annál nagyobb az összeg a részeihez képest. Hagyj ki egy gyenge itemet vagy fordíts meg egy negatív megfogalmazásút, és figyeld α-t.",
-    index: "Átlagold (vagy összegezd) a bevont itemeket egy pontszámmá, majd vágd kategóriákra. Az abszolút vágás a skálapontokat rögzíti; a tercilis és kvartilis az emberek arányát. Húzd a határokat.",
-    atten: "Adj véletlen hibát minden itemhez, és korreláltasd a zajos indexet egy kritériummal. A megfigyelt korreláció √ρ_xx-szeresére zsugorodik, ahol ρ_xx a zajos index megbízhatósága; az összefüggés megvan, csak elrejtve.",
+    index: "Átlagold (vagy összegezd) a bevont itemeket egy pontszámmá, majd vágd kategóriákra. Az abszolút vágás a skálapontokat rögzíti, a tercilis és kvartilis az emberek arányát. Húzd a határokat.",
+    atten: "Adj véletlen hibát minden itemhez, és korreláltasd a zajos indexet egy kritériummal. A megfigyelt korreláció √ρ_xx-szeresére zsugorodik, ahol ρ_xx a zajos index megbízhatósága, az összefüggés megvan, csak elrejtve.",
   },
   formula: mi_t_en.formula,
   insight: {
     alpha: "Ha elfelejtünk megfordítani egy negatív megfogalmazású itemet, az negatívan kovariál a többivel: az összeg varianciája zsugorodik, és α nulla alá is eshet. Ez kódolási hiba, nem alacsony megbízhatóság.",
-    index: "Ugyanazok az emberek, más kategóriák: a kvantilis-vágás a csoportméretet garantálja, az abszolút a skála jelentését őrzi. Egyik sem 'helyes'; írd le, melyiket használtad.",
-    atten: "A megbízhatatlan mérés nem hoz létre összefüggést; a valódit rejti el. Az attenuáció korrekciójához ρ_xx becslése kell, például α.",
+    index: "Ugyanazok az emberek, más kategóriák: a kvantilis-vágás a csoportméretet garantálja, az abszolút a skála jelentését őrzi. Egyik sem 'helyes', írd le, melyiket használtad.",
+    atten: "A megbízhatatlan mérés nem hoz létre összefüggést, a valódit rejti el. Az attenuáció korrekciójához ρ_xx becslése kell, például α.",
   },
   methodNote:
-    "Kurzus-adatok: ds.index-120 (a 2. modul válaszai) és ds.efficacy-120 (egyfaktoros modell, seed 120). α, korrigált item-totál r, α-ha-törölve és standardizált α az SPSS Reliability Analysis szerint. Attenuáció: seedelt normális hiba minden itemen; a kritérium Y = 0,6·z(tiszta index) + 0,8·zaj, így saját megbízhatósága 1.",
+    "Kurzus-adatok: ds.index-120 (a 2. modul válaszai) és ds.efficacy-120 (egyfaktoros modell, seed 120). α, korrigált item-totál r, α-ha-törölve és standardizált α az SPSS Reliability Analysis szerint. Attenuáció: seedelt normális hiba minden itemen, a kritérium Y = 0,6·z(tiszta index) + 0,8·zaj, így saját megbízhatósága 1.",
   validation:
-    "Az α, α-ha-törölve, korrigált item-totál r és standardizált α 1e-12 pontossággal egyezik a base R (kovariancia-alak) eredményével négy kódolt itemmátrixon, és a 2. modul implementációja is egyezik (tests/unit/measurement-lab.test.ts); egy 20 000 esetes szimuláció 0,01-en belül igazolja: r_megf = r_valódi·√ρ_xx.",
+    "Az α, α-ha-törölve, korrigált item-totál r és standardizált α 1e-12 pontossággal egyezik a base R (kovariancia-alak) eredményével négy kódolt itemmátrixon, és a 2. modul implementációja is egyezik (tests/unit/measurement-lab.test.ts), egy 20 000 esetes szimuláció 0,01-en belül igazolja: r_megf = r_valódi·√ρ_xx.",
   live: "α = {a}",
 };
 

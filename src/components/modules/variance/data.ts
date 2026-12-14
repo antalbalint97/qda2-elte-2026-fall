@@ -10,7 +10,7 @@ export interface TrustGroup {
   values: number[];
 }
 
-/** Four groups of 20 respondents rating trust in parliament (0–10). All have mean 5 and median 5. */
+/** Four groups of 20 respondents rating trust in parliament (0-10). All have mean 5 and median 5. */
 export const TRUST_GROUPS: TrustGroup[] = [
   {
     id: "consensus",
@@ -47,7 +47,7 @@ export const BOOKS = [2, 4, 5, 7, 9, 15];
 export const BOOK_LABELS = ["A", "B", "C", "D", "E", "F"];
 export const BOOK_RANGE = { min: 0, max: 20 };
 
-/** Weekly hours of news use (X) and a political knowledge score 0–100 (Y) for eight respondents. */
+/** Weekly hours of news use (X) and a political knowledge score 0-100 (Y) for eight respondents. */
 export const NEWS = {
   x: [1, 2, 3, 5, 6, 8, 10, 12],
   y: [28, 45, 33, 52, 47, 60, 74, 66],
@@ -62,7 +62,7 @@ export const SPREAD_SEED = 8;
 
 export type SpreadPattern = "constant" | "grows" | "shrinks";
 
-/** Error SD at a given x for each pattern. All three have the same average error SD (10) across 0–14. */
+/** Error SD at a given x for each pattern. All three have the same average error SD (10) across 0-14. */
 export function errorSd(pattern: SpreadPattern, x: number, sigma = 10): number {
   const k = x / POP.xMax; // 0 … 1
   if (pattern === "grows") return sigma * (0.15 + 1.7 * k);

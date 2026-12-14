@@ -53,8 +53,8 @@ export default function Page() {
           <ul className="list-disc space-y-1.5 pl-5">
             <li>
               <strong>Learning progress</strong>: for each quiz question you answer, its identifier, the topic, whether
-              your first attempt was correct, how many attempts you made and when you first answered it; your current
-              and best answer streak; your own &ldquo;review / OK&rdquo; ratings of topics; which optional advanced
+              your first attempt was correct, how many attempts you made and when you first answered it, your current
+              and best answer streak, your own &ldquo;review / OK&rdquo; ratings of topics, which optional advanced
               topics you marked as explored.
             </li>
             <li>
@@ -85,7 +85,7 @@ export default function Page() {
         <Section id="network" title="3. What leaves your browser">
           <p>
             Your browser downloads the site&apos;s pages, scripts, styles and fonts from this site&apos;s own address.
-            Fonts and mathematical notation are served from the same address; no external content networks, font
+            Fonts and mathematical notation are served from the same address, no external content networks, font
             services or third-party scripts are used. Moving between pages fetches further page content from the same
             address. None of these requests contain your answers, notes or progress.
           </p>
@@ -99,7 +99,7 @@ export default function Page() {
             page and R blocks in course lessons) runs R inside your browser tab. The R runtime is downloaded from this
             site&apos;s own address the first time you press Run. The code you type and its output stay in the tab and
             are not saved or sent. Only if you ask for the <strong>survey</strong> package does your browser download
-            it from the webR package repository (repo.r-wasm.org, run by the webR project); that server then receives an
+            it from the webR package repository (repo.r-wasm.org, run by the webR project), that server then receives an
             ordinary download request from your browser, including your IP address, but not your code or data.
           </p>
         </Section>
@@ -113,7 +113,7 @@ export default function Page() {
             any information about you to these requests.
           </p>
           <p>
-            How long the provider keeps such data, and on what basis, is governed by the provider&apos;s own terms; see{" "}
+            How long the provider keeps such data, and on what basis, is governed by the provider&apos;s own terms, see{" "}
             <a href={SITE.host.privacyUrl} className="text-accent underline underline-offset-2 hover:no-underline" rel="noopener noreferrer">
               {SITE.host.name}&apos;s privacy policy
             </a>

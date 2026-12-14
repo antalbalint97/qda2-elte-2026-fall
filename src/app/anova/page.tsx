@@ -36,8 +36,8 @@ export default function AnovaPage() {
         <div className="grid gap-4 md:grid-cols-3">
           {[
             ["Crosstab", "Observed counts versus expected counts under independence.", "χ² and Cramér’s V"],
-            ["Correlation", "Two variables moving together, relative to their own spread.", "Pearson r; Spearman ρ"],
-            ["ANOVA", "Distance between group means, relative to variation within groups.", "F; η²"],
+            ["Correlation", "Two variables moving together, relative to their own spread.", "Pearson r, Spearman ρ"],
+            ["ANOVA", "Distance between group means, relative to variation within groups.", "F, η²"],
           ].map(([head, sub, metric]) => (
             <div className="rounded-xl border border-line bg-surface p-5" key={head}>
               <h3 className="tracking-tight text-xl font-semibold text-ink">{head}</h3>
@@ -84,7 +84,7 @@ export default function AnovaPage() {
               <li>SPSS: Analyze → Compare Means → One-Way ANOVA. Request Descriptives, homogeneity of variance, and Welch.</li>
               <li>Check sample sizes, missing-value codes, outliers, independence and the within-group distribution.</li>
               <li>Use Levene as a diagnostic, not as proof of equal variances. If group variances differ materially, Welch&rsquo;s ANOVA is a useful alternative.</li>
-              <li>An omnibus significant result says at least one group mean differs; use suitable post-hoc comparisons to locate differences (e.g. Tukey for the standard setting, Games–Howell under unequal variances).</li>
+              <li>An omnibus significant result says at least one group mean differs, use suitable post-hoc comparisons to locate differences (e.g. Tukey for the standard setting, Games-Howell under unequal variances).</li>
               <li>Report the means, N, F or Welch test, degrees of freedom, p, and an appropriate effect size.</li>
             </ol>
           </div>
@@ -94,7 +94,7 @@ export default function AnovaPage() {
               <p><strong className="text-ink">Independent t-test:</strong> two independent groups, one outcome.</p>
               <p><strong className="text-ink">Paired t-test:</strong> two measurements of the same people (or matched pairs).</p>
               <p><strong className="text-ink">One-way ANOVA:</strong> one grouping factor, typically three or more independent groups (two also works).</p>
-              <p><strong className="text-ink">Two-way ANOVA:</strong> two grouping factors; evaluates main effects and potentially their interaction.</p>
+              <p><strong className="text-ink">Two-way ANOVA:</strong> two grouping factors, evaluates main effects and potentially their interaction.</p>
               <p><strong className="text-ink">Full sample vs subsamples:</strong> a stratified/control-variable analysis, not the definition of one-way versus two-way ANOVA.</p>
             </div>
           </div>

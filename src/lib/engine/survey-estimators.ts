@@ -1,11 +1,11 @@
-// Design-based survey estimation: Horvitz–Thompson and Hájek estimators, weight adjustment
+// Design-based survey estimation: Horvitz-Thompson and Hájek estimators, weight adjustment
 // (post-stratification, raking, linear calibration), Taylor-linearised and replicate variances,
-// domain estimation, design effects and Rao–Scott. Every result names its method; undefined → null.
+// domain estimation, design effects and Rao-Scott. Every result names its method; undefined → null.
 //
 // Validation (tests/unit/survey.test.ts, scripts/validation/survey_reference.R): HT/Hájek means,
 // linearised variances with and without FPC, JKn, domain variance, post-stratification and GREG
-// reproduce R `survey` on fixtures F1–F10 and on a stratified cluster survey (domain means, JKn/JK1,
-// Rao–Scott, svyglm, raking and GREG weight vectors); see SURVEY_VALIDATION for what is NOT validated.
+// reproduce R `survey` on fixtures F1-F10 and on a stratified cluster survey (domain means, JKn/JK1,
+// Rao-Scott, svyglm, raking and GREG weight vectors); see SURVEY_VALIDATION for what is NOT validated.
 import { chiSquare } from "./inference";
 import { describe } from "./descriptives";
 import { chi2Sf, fP } from "./distributions";
@@ -160,7 +160,7 @@ export function linearizedVarMean(resp: readonly { y: number; w: number; stratum
 export function naiveVar(resp: readonly { y: number; r?: boolean }[]): VarianceEstimate {
   const r = resp.filter((s) => s.r !== false);
   const v = describe(r.map((s) => s.y)).variance;
-  return { v: v === null ? null : v / r.length, se: v === null ? null : Math.sqrt(v / r.length), method: "naive s²/n — ignores weights, strata and clusters" };
+  return { v: v === null ? null : v / r.length, se: v === null ? null : Math.sqrt(v / r.length), method: "naive s²/n - ignores weights, strata and clusters" };
 }
 /**
  * Closed-form variance of the mean for the design that produced `sel` (with fpc, on the respondents):
@@ -188,14 +188,14 @@ export function closedFormVar(resp: readonly { y: number; stratum: string; psu: 
     });
     return out(clusterVarMean([...byC.values()].map((ys) => ({ ys })), sel.info.A), "one-stage cluster ratio-mean variance (1 − a/A)s²_e/(a·m̄²)");
   }
-  return out(null, "no closed form for two-stage; see the linearised estimate");
+  return out(null, "no closed form for two-stage, see the linearised estimate");
 }
 
 /**
  * Design effect of the Hájek mean as R `svymean(..., deff = )` computes it: V_design / V_SRS with
  * S²_w = n/(n − 1)·Σw(y − ȳ_w)²/Σw (R `svyvar`), N̂ = Σw and
- *   replace = true  (R deff = "replace"): V_SRS = S²_w/n — pairs with the with-replacement (no-fpc) V_design;
- *   replace = false (R deff = TRUE):      V_SRS = (1 − n/N̂)·S²_w/n — pairs with a V_design that has an fpc.
+ *   replace = true  (R deff = "replace"): V_SRS = S²_w/n - pairs with the with-replacement (no-fpc) V_design;
+ *   replace = false (R deff = TRUE):      V_SRS = (1 − n/N̂)·S²_w/n - pairs with a V_design that has an fpc.
  */
 export function designEffect(resp: readonly { y: number; w: number; r?: boolean }[], vDesign: number | null, replace = true): number | null {
   const r = resp.filter((s) => s.r !== false);
@@ -322,7 +322,7 @@ export function svyTotalVar(obs: readonly SurveyObs[], opt: { fpc?: boolean } = 
     nPSU,
     nStrata: byH.size,
     lonely,
-    method: (opt.fpc ? "stratified ultimate-cluster with FPC (1−n_h/N_h) at the PSU stage" : "stratified ultimate-cluster, with-replacement approximation") + (lonely ? `; ${lonely} single-PSU stratum/strata contribute 0 (R would stop: lonely PSU)` : ""),
+    method: (opt.fpc ? "stratified ultimate-cluster with FPC (1−n_h/N_h) at the PSU stage" : "stratified ultimate-cluster, with-replacement approximation") + (lonely ? `, ${lonely} single-PSU stratum/strata contribute 0 (R would stop: lonely PSU)` : ""),
   };
 }
 
@@ -355,7 +355,7 @@ export function svyMean(obs: readonly SurveyObs[], opt: { fpc?: boolean } = {}):
     lonely: v.lonely,
     nPSU: v.nPSU,
     nStrata: v.nStrata,
-    method: "Hájek mean; Taylor linearisation; " + v.method + "; deff as svymean(deff = TRUE)",
+    method: "Hájek mean, Taylor linearisation, " + v.method + ", deff as svymean(deff = TRUE)",
   };
 }
 
@@ -366,7 +366,7 @@ export function svyDomainMean<T extends SurveyObs>(obs: readonly T[], inDomain: 
   if (!(W > 0)) return { est: null, se: null, n: 0, method: "empty domain", reason: "empty domain" };
   const est = sum(dom.map((o) => o.w * o.y)) / W;
   const v = svyTotalVar(obs.map((o) => ({ ...o, y: inDomain(o) ? (o.y - est) / W : 0 })), opt);
-  return { est, se: v.se, n: dom.length, method: "domain mean via zero-outside-domain linearisation; " + v.method };
+  return { est, se: v.se, n: dom.length, method: "domain mean via zero-outside-domain linearisation, " + v.method };
 }
 
 export interface ReplicateWeights {
@@ -449,7 +449,7 @@ export function svyTotalCov(obs: readonly SurveyObs[], Y: readonly (readonly num
 }
 
 /**
- * Rao–Scott tests of independence for a two-way table, following R survey::svychisq exactly:
+ * Rao-Scott tests of independence for a two-way table, following R survey::svychisq exactly:
  * Pearson X² on the weighted table rescaled to n; first-order: p from X²/mean(diag Δ) on (r−1)(c−1) df
  * (statistic = "Chisq"); second-order: F = X²/trace(Δ) on (d₀, d₀·ν) df (statistic = "F", R's default).
  */
@@ -459,7 +459,7 @@ export function raoScott<T extends SurveyObs>(obs: readonly T[], rowOf: (o: T) =
   const nr = rl.length;
   const nc = cl.length;
   const N = obs.length;
-  const method = "Rao–Scott (R survey::svychisq conventions): first-order X²/δ̄ and second-order F";
+  const method = "Rao-Scott (R survey::svychisq conventions): first-order X²/δ̄ and second-order F";
   if (nr < 2 || nc < 2) return { pearson: null, df: 0, meanDelta: null, chisqP: null, F: null, ndf: null, ddf: null, Fp: null, method, reason: "need at least two levels of each variable" };
   // cell index with rows varying fastest (R interaction() order)
   const cell = (o: T) => rl.indexOf(rowOf(o)) + nr * cl.indexOf(colOf(o));
@@ -535,7 +535,7 @@ export function svyGlm<T extends SurveyObs>(obs: readonly T[], xOf: (o: T) => nu
     }
   const cov = matmul(matmul(bread, V), bread);
   const seDesign = cov.map((r, j) => Math.sqrt(Math.max(0, r[j])));
-  return { ...f, seDesign, tDesign: f.coef.map((b, j) => b / seDesign[j]), method: "weighted OLS; design-based sandwich SE (linearised score totals, ultimate-cluster)" };
+  return { ...f, seDesign, tDesign: f.coef.map((b, j) => b / seDesign[j]), method: "weighted OLS, design-based sandwich SE (linearised score totals, ultimate-cluster)" };
 }
 
 /** Linear (GREG) calibration: w = d(1 + x'λ), λ = (Σ d x x')⁻¹(T − Σ d x). */
@@ -602,17 +602,17 @@ export const SURVEY_VALIDATION: Record<string, { state: ValidationState; referen
   postStratify: { state: "validated", reference: "R postStratify (F5)", note: "weights reproduce class counts" },
   greg: { state: "validated", reference: "R calibrate(calfun = 'linear') (F7, weight vector in survey.test.ts)", note: "linear calibration" },
   raking: { state: "validated", reference: "R rake() run to convergence (weight vector)", note: "unbounded raking" },
-  rakingBounded: { state: "unvalidated", reference: "R calibrate(bounds =)", note: "rakeBounded() truncation algorithm differs from survey::calibrate; use calibration.ts calibrate()" },
+  rakingBounded: { state: "unvalidated", reference: "R calibrate(bounds =)", note: "rakeBounded() truncation algorithm differs from survey::calibrate, use calibration.ts calibrate()" },
   calibrateGrake: { state: "validated", reference: "R calibrate(calfun = 'linear' / 'raking', bounds =) on the Weighting & Calibration Lab samples (calibration-reference.json)", note: "calibration.ts calibrate(): port of survey:::grake" },
   calibrationVariance: { state: "validated", reference: "R svymean on postStratify() / calibrate() designs (calibration-reference.json)", note: "calibration.ts calibratedMean(): residual projection, with-replacement SRS of respondents" },
-  deff: { state: "validated", reference: "R svymean(deff = \"replace\" / TRUE) on studio samples (studio-reference.json)", note: "designEffect(); with-replacement SRS comparison pairs with the no-fpc SE" },
+  deff: { state: "validated", reference: "R svymean(deff = \"replace\" / TRUE) on studio samples (studio-reference.json)", note: "designEffect(), with-replacement SRS comparison pairs with the no-fpc SE" },
   closedForms: { state: "validated", reference: "R svymean with first-stage fpc on studio samples", note: "SRSWOR, stratified and one-stage cluster closed forms" },
-  adjustedVariance: { state: "unvalidated", reference: "R postStratify() / rake() designs", note: "after post-stratification or raking the SE treats the adjusted weights as fixed design weights; the calibration step is ignored" },
-  raoScott: { state: "validated", reference: "R svychisq(statistic = 'Chisq' and 'F')", note: "first- and second-order Rao–Scott" },
+  adjustedVariance: { state: "unvalidated", reference: "R postStratify() / rake() designs", note: "after post-stratification or raking the SE treats the adjusted weights as fixed design weights, the calibration step is ignored" },
+  raoScott: { state: "validated", reference: "R svychisq(statistic = 'Chisq' and 'F')", note: "first- and second-order Rao-Scott" },
   replicate: { state: "validated", reference: "R as.svrepdesign(type = 'JK1' / 'JKn')", note: "Hájek mean, replicate-mean centring" },
   twoStage: { state: "unvalidated", reference: "R svydesign(ids = ~psu + id, fpc = ~A + M)", note: "two-stage variance shown with the ultimate-cluster approximation" },
   svyGlm: { state: "validated", reference: "R svyglm (gaussian)", note: "coefficients and design-based SEs" },
   ppsInclusion: { state: "validated", reference: "sampling::inclusionprobabilities (F10)", note: "inclusion probabilities" },
-  brr: { state: "validated", reference: "R as.svrepdesign(type = 'BRR') on Complex Survey Lab samples (complex-survey-reference.json)", note: "brrWeights() in complex-survey-lab/model.ts; survey::hadamard matrices for up to 8 strata" },
-  ppsVariance: { state: "unvalidated", reference: "—", note: "PPS-WOR design variance (joint π) is not implemented" },
+  brr: { state: "validated", reference: "R as.svrepdesign(type = 'BRR') on Complex Survey Lab samples (complex-survey-reference.json)", note: "brrWeights() in complex-survey-lab/model.ts, survey::hadamard matrices for up to 8 strata" },
+  ppsVariance: { state: "unvalidated", reference: "-", note: "PPS-WOR design variance (joint π) is not implemented" },
 };

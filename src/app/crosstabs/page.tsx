@@ -102,7 +102,7 @@ export default function Page() {
               headers={["", "Value", "df", "Asymptotic Sig. (2-sided)"]}
               rows={[
                 ["Pearson Chi-Square", { v: t.chi2.toFixed(3), hl: 1 }, String(t.df), { v: ".000", hl: 2 }],
-                ["Likelihood Ratio", { v: "—", dim: true }, { v: "2", dim: true }, { v: ".000", dim: true }],
+                ["Likelihood Ratio", { v: "-", dim: true }, { v: "2", dim: true }, { v: ".000", dim: true }],
                 ["N of Valid Cases", "1600", "", ""],
               ]}
               annotations={{
@@ -123,9 +123,9 @@ export default function Page() {
             />
           </div>
           <Callout tone="note" title="Reporting">
-            Speaking a foreign language differs by age group: 62.4% of 18–34-year-olds, 45.0% of 35–54-year-olds and
+            Speaking a foreign language differs by age group: 62.4% of 18-34-year-olds, 45.0% of 35-54-year-olds and
             24.0% of those aged 55+ speak one (χ²({t.df}) = {t.chi2.toFixed(1)}, p &lt; .001, Cramer&apos;s V ={" "}
-            {noLeadingZero(t.cramersV)}). The association is moderate; the data do not show why it exists.
+            {noLeadingZero(t.cramersV)}). The association is moderate, the data do not show why it exists.
           </Callout>
         </div>
       </Step>

@@ -33,7 +33,7 @@ function cutsFor(method: CutMethod, h: number): Cuts {
 }
 
 const range = (cuts: Cuts, c: number) =>
-  c === 0 ? `1.00 – ${fmt(cuts.upper[0])}` : c === 1 ? `${fmt(cuts.upper[0] + 0.01)} – ${fmt(cuts.upper[1])}` : `${fmt(cuts.upper[1] + 0.01)} – 5.00`;
+  c === 0 ? `1.00 - ${fmt(cuts.upper[0])}` : c === 1 ? `${fmt(cuts.upper[0] + 0.01)} - ${fmt(cuts.upper[1])}` : `${fmt(cuts.upper[1] + 0.01)} - 5.00`;
 
 /** Histogram of the final index with three categories drawn by three different rules. */
 export function IndexCutter() {
@@ -51,7 +51,7 @@ export function IndexCutter() {
     <Panel>
       <h3 className="tracking-tight text-xl font-semibold text-ink">Three ways to cut the same index</h3>
       <p className="mt-1 max-w-2xl text-sm text-muted">
-        The final index (mean of T1–T5, T3 and T5 reversed) for the 120 respondents. It runs from 1 to 5 in steps of
+        The final index (mean of T1-T5, T3 and T5 reversed) for the 120 respondents. It runs from 1 to 5 in steps of
         0.2. Sample mean: {fmt(MEAN)}. Choose how to turn it into three categories.
       </p>
       <div className="mt-4 flex flex-wrap items-end gap-6">
@@ -85,7 +85,7 @@ export function IndexCutter() {
         viewBox={`0 0 340 ${method === "percentile" ? 215 : 172}`}
         className="mt-5 w-full max-w-2xl"
         role="img"
-        aria-label={`Histogram of the index with ${method} categories: ${cuts.labels.map((l, i) => `${l} ${counts[i]}`).join("; ")}.`}
+        aria-label={`Histogram of the index with ${method} categories: ${cuts.labels.map((l, i) => `${l} ${counts[i]}`).join(", ")}.`}
       >
         {/* neutral point and sample mean */}
         <line x1={X(3)} x2={X(3)} y1={14} y2={H + 4} stroke="var(--muted)" strokeDasharray="2 3" />

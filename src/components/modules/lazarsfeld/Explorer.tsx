@@ -83,7 +83,7 @@ export function Explorer() {
           )}
           {split && !revealed && (
             <p>
-              Each group on the right is a <Term k="partial">partial table</Term>: the X–Y relationship within one
+              Each group on the right is a <Term k="partial">partial table</Term>: the X-Y relationship within one
               category of <Term k="control">Z</Term>. Compare each partial difference with the zero-order difference.
             </p>
           )}

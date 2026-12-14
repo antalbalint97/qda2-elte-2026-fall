@@ -147,7 +147,7 @@ export default function LinalgPcaStudio(props: LabProps) {
           { label: t.lambda2, value: fmt(pr.values[1], 3) },
           { label: t.trace, value: `${fmt(pr.values[0] + pr.values[1], 3)} = ${fmt(pr.S[0][0] + pr.S[1][1], 3)}` },
           { label: t.pc1, value: `${fmt(pr.pc1Deg, 1)}°` },
-          { label: t.r, value: r === null ? "—" : fmt(r, 3) },
+          { label: t.r, value: r === null ? "-" : fmt(r, 3) },
           { label: t.covScores, value: fmt(Math.abs(pr.covScores) < 1e-12 ? 0 : pr.covScores, 3) },
         ]
       : P.view === "items" && items?.pc
@@ -161,9 +161,9 @@ export default function LinalgPcaStudio(props: LabProps) {
           ? [
               { label: t.det, value: fmt(mi.det, 3) },
               { label: t.tr, value: fmt(mi.trace, 3) },
-              { label: t.eigvals, value: mi.eig.length ? mi.eig.map((e) => fmt(e.value, 3)).join(", ") : "—", note: mi.eig.length ? undefined : t.complex },
+              { label: t.eigvals, value: mi.eig.length ? mi.eig.map((e) => fmt(e.value, 3)).join(", ") : "-", note: mi.eig.length ? undefined : t.complex },
               { label: t.Av, value: `(${fmt(Av[0], 2)}, ${fmt(Av[1], 2)})`, tone: "residual" },
-              ...(P.mapCloud && ASAt ? [{ label: t.sigmaAfter, value: `[${fmt(ASAt[0][0], 2)} ${fmt(ASAt[0][1], 2)}; ${fmt(ASAt[1][0], 2)} ${fmt(ASAt[1][1], 2)}]` }] : []),
+              ...(P.mapCloud && ASAt ? [{ label: t.sigmaAfter, value: `[${fmt(ASAt[0][0], 2)} ${fmt(ASAt[0][1], 2)}, ${fmt(ASAt[1][0], 2)} ${fmt(ASAt[1][1], 2)}]` }] : []),
             ]
           : km && cur
             ? [
@@ -173,7 +173,7 @@ export default function LinalgPcaStudio(props: LabProps) {
                 { label: t.iters, value: `${steps.length}${km.converged ? "" : " (max)"}` },
               ]
             : [];
-  const live = P.view === "probe" && pr ? t.live.replace("{th}", String(P.theta)).replace("{v}", fmt(pr.varAlong, 3)) : readouts.map((x) => `${x.label}: ${x.value}`).join("; ");
+  const live = P.view === "probe" && pr ? t.live.replace("{th}", String(P.theta)).replace("{v}", fmt(pr.varAlong, 3)) : readouts.map((x) => `${x.label}: ${x.value}`).join(", ");
 
   const demos: TeachDemo[] = [
     { title: lang === "hu" ? "Két item, r = 0,8" : "Two items, r = .8", note: t.insight.probe, apply: () => setMany({ view: "probe", rho: 0.8, standardize: true, theta: 0 }) },
@@ -259,7 +259,7 @@ export default function LinalgPcaStudio(props: LabProps) {
                 interactive
                 onPointerMove={probeDrag.move}
                 onPointerUp={probeDrag.end}
-                summary={`${t.cloud}: θ = ${P.theta}°, Var = ${fmt(pr.varAlong, 3)}; PC1 at ${fmt(pr.pc1Deg, 1)}° with λ₁ = ${fmt(pr.values[0], 3)}, λ₂ = ${fmt(pr.values[1], 3)}.`}
+                summary={`${t.cloud}: θ = ${P.theta}°, Var = ${fmt(pr.varAlong, 3)}, PC1 at ${fmt(pr.pc1Deg, 1)}° with λ₁ = ${fmt(pr.values[0], 3)}, λ₂ = ${fmt(pr.values[1], 3)}.`}
                 table={{ caption: t.cloud, columns: ["x", "y", "proj"], rows: pr.xs.map((x, i) => [fmt(x, 3), fmt(pr.ys[i], 3), fmt(pr.proj[i], 3)]) }}
               >
                 <line x1={20} x2={440} y1={230} y2={230} stroke="var(--grid)" />
@@ -309,7 +309,7 @@ export default function LinalgPcaStudio(props: LabProps) {
               <h2 className="text-xs font-semibold uppercase tracking-wider text-muted">{t.curve}</h2>
               <AccessibleVisualization
                 viewBox="0 0 360 280"
-                summary={`${t.curve}: maximum λ₁ = ${fmt(pr.values[0], 3)} at ${fmt(pr.pc1Deg, 1)}°, minimum λ₂ = ${fmt(pr.values[1], 3)}; now ${fmt(pr.varAlong, 3)} at ${P.theta}°.`}
+                summary={`${t.curve}: maximum λ₁ = ${fmt(pr.values[0], 3)} at ${fmt(pr.pc1Deg, 1)}°, minimum λ₂ = ${fmt(pr.values[1], 3)}, now ${fmt(pr.varAlong, 3)} at ${P.theta}°.`}
                 table={{ caption: t.curve, columns: ["θ", "Var"], rows: curve.filter((_, i) => i % 5 === 0).map((c) => [`${c.deg}°`, fmt(c.v, 3)]) }}
               >
                 <line x1={40} x2={340} y1={250} y2={250} stroke="var(--border-strong)" />
@@ -374,7 +374,7 @@ export default function LinalgPcaStudio(props: LabProps) {
                 <h2 className="text-xs font-semibold uppercase tracking-wider text-muted">{t.loadingPlot}</h2>
                 <AccessibleVisualization
                   viewBox="0 0 300 300"
-                  summary={`${t.loadingPlot}: ${items.names.map((n, j) => `${n} (${fmt(sign(0) * loadings[0][j], 2)}, ${fmt(sign(1) * loadings[1][j], 2)})`).join("; ")}.`}
+                  summary={`${t.loadingPlot}: ${items.names.map((n, j) => `${n} (${fmt(sign(0) * loadings[0][j], 2)}, ${fmt(sign(1) * loadings[1][j], 2)})`).join(", ")}.`}
                 >
                   <circle cx={150} cy={150} r={120} fill="none" stroke="var(--grid)" />
                   <line x1={20} x2={280} y1={150} y2={150} stroke="var(--grid)" />
@@ -445,7 +445,7 @@ export default function LinalgPcaStudio(props: LabProps) {
                           {P.method === "paf" &&
                             Array.from({ length: P.factors }, (_, k) => (
                               <td key={`f${k}`} className="py-1 pr-2 text-right font-mono">
-                                {faL[k] ? fmt(fsign(k) * faL[k][j], 3) : "—"}
+                                {faL[k] ? fmt(fsign(k) * faL[k][j], 3) : "-"}
                               </td>
                             ))}
                           <td className={h >= 1 ? "py-1 pr-2 text-right font-mono text-attention-ink" : "py-1 pr-2 text-right font-mono"}>{fmt(h, 3)}</td>
@@ -476,7 +476,7 @@ export default function LinalgPcaStudio(props: LabProps) {
                 interactive
                 onPointerMove={vecDrag.move}
                 onPointerUp={vecDrag.end}
-                summary={`${t.plane}: v = (${fmt(P.vec[0], 2)}, ${fmt(P.vec[1], 2)}), Av = (${fmt(Av[0], 2)}, ${fmt(Av[1], 2)}); det ${fmt(mi.det, 3)}; ${mi.eig.length ? mi.eig.map((e) => `λ ${fmt(e.value, 3)} along (${fmt(e.vector[0], 2)}, ${fmt(e.vector[1], 2)})`).join(", ") : t.complex}`}
+                summary={`${t.plane}: v = (${fmt(P.vec[0], 2)}, ${fmt(P.vec[1], 2)}), Av = (${fmt(Av[0], 2)}, ${fmt(Av[1], 2)}), det ${fmt(mi.det, 3)}, ${mi.eig.length ? mi.eig.map((e) => `λ ${fmt(e.value, 3)} along (${fmt(e.vector[0], 2)}, ${fmt(e.vector[1], 2)})`).join(", ") : t.complex}`}
               >
                 {[-3, -2, -1, 1, 2, 3].map((g) => (
                   <g key={g}>
@@ -588,7 +588,7 @@ export default function LinalgPcaStudio(props: LabProps) {
               <h2 className="text-xs font-semibold uppercase tracking-wider text-muted">{t.blobs}</h2>
               <AccessibleVisualization
                 viewBox="0 0 460 400"
-                summary={`${t.blobs}: k = ${P.k}, ${t.stepLabel} ${si + 1}/${steps.length}, SSW = ${fmt(cur.ssw, 2)}; ${cur.centroids.map((c, j) => `${j + 1}: (${fmt(c[0], 2)}, ${fmt(c[1], 2)}), n = ${cur.assign.filter((a) => a === j).length}`).join("; ")}.`}
+                summary={`${t.blobs}: k = ${P.k}, ${t.stepLabel} ${si + 1}/${steps.length}, SSW = ${fmt(cur.ssw, 2)}, ${cur.centroids.map((c, j) => `${j + 1}: (${fmt(c[0], 2)}, ${fmt(c[1], 2)}), n = ${cur.assign.filter((a) => a === j).length}`).join(", ")}.`}
                 table={{ caption: t.blobs, columns: ["x", "y", "cluster"], rows: blobs.map((p, i) => [fmt(p[0], 3), fmt(p[1], 3), String(cur.assign[i] + 1)]) }}
               >
                 {blobs.map((p, i) => (

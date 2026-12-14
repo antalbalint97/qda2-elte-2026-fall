@@ -1,7 +1,7 @@
 "use client";
 
 // Variance → Regression → ANOVA (flagship lab). Port of the V3 prototype "QDA2 Lab.dc.html"; geometry and
-// formulas follow HANDOFF.md §2–7. The same fifteen observations drive all three stages: editing a point in
+// formulas follow HANDOFF.md §2-7. The same fifteen observations drive all three stages: editing a point in
 // one stage changes it everywhere (Y everywhere, X in stage 2, group in stage 3).
 import { describe } from "@/lib/engine/descriptives";
 import { fmt, fmtP } from "@/lib/engine/format";
@@ -55,7 +55,7 @@ export interface Obs {
   g: 0 | 1 | 2;
 }
 
-// HANDOFF §2 dataset (synthetic): weekly news hours X, political knowledge Y (0–100), education group.
+// HANDOFF §2 dataset (synthetic): weekly news hours X, political knowledge Y (0-100), education group.
 export const VRA_X = [1, 2, 3, 4, 6, 3, 5, 6, 8, 9, 5, 7, 9, 11, 13];
 export const VRA_G: (0 | 1 | 2)[] = [0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2];
 export const VRA_SCENARIOS: Record<Scenario, number[]> = {
@@ -413,7 +413,7 @@ export default function VraLab(props: LabProps) {
       { terms: [term("SST", "sst"), "=", "Σ(yᵢ −", term("ȳ", "mean", true), ")²"], value: f2(f.sst) },
     ];
     if (P.pred === "ols" && f.slope !== null)
-      rows.push({ terms: [term("SST", "sst"), "=", term("SSR", "ssr"), "+", term("SSE", "sse"), ";", term("R²", "r2"), "= SSR / SST"], value: `${f1(f.sst)} = ${f1(f.ssr)} + ${f1(f.sse)}; R² = ${fmt(f.r2, 3)}` });
+      rows.push({ terms: [term("SST", "sst"), "=", term("SSR", "ssr"), "+", term("SSE", "sse"), ",", term("R²", "r2"), "= SSR / SST"], value: `${f1(f.sst)} = ${f1(f.ssr)} + ${f1(f.sse)}, R² = ${fmt(f.r2, 3)}` });
     decompTitle = t.decompS2;
     if (P.pred === "mean") {
       bars = [{ label: `SST (= SSE ${t.predMean.toLowerCase()})`, total: f.sst, segs: [{ value: f.sst ?? 0, label: "SST", tone: "residual" }] }];
@@ -449,7 +449,7 @@ export default function VraLab(props: LabProps) {
       { terms: [term("SS between", "between"), "=", "Σ nⱼ(", term("ȳⱼ", "gmean", true), "−", term("ȳ", "grand", true), ")²"], value: f2(an.ssb) },
       { terms: [term("SS within", "within"), "=", "ΣΣ(yᵢⱼ −", term("ȳⱼ", "gmean", true), ")²"], value: f2(an.ssw) },
       { terms: [term("F", "F"), "=", term("MS between", "msb"), "/", term("MS within", "msw"), "=", `(SSB / ${an.dfB}) / (SSW / ${an.dfW})`], value: f2(an.F) },
-      { terms: [term("η²", "eta"), "= SSB / SST", ";", term("p", "p"), `= P(F${an.dfB},${an.dfW} ≥ F)`], value: `${fmt(an.eta2, 3)}; p ${fmtP(an.p).startsWith("<") ? "" : "= "}${fmtP(an.p)}` },
+      { terms: [term("η²", "eta"), "= SSB / SST", ",", term("p", "p"), `= P(F${an.dfB},${an.dfW} ≥ F)`], value: `${fmt(an.eta2, 3)}, p ${fmtP(an.p).startsWith("<") ? "" : "= "}${fmtP(an.p)}` },
     ];
     decompTitle = t.decompS3;
     bars = [
@@ -642,7 +642,7 @@ export default function VraLab(props: LabProps) {
           <g className={trClass} style={{ transform: `translate(${gr.cx}px, ${gr.mPy}px)` }} aria-hidden>
             <line x1={-70} x2={70} y1={0} y2={0} stroke="var(--model)" strokeWidth={on("gmean") ? 5 : 3} strokeLinecap="round" />
             <text x={gr.right ? -74 : 74} y={gr.near ? 16 : 4} fontSize={11} fill="var(--model-ink)" textAnchor={gr.right ? "end" : "start"}>
-              {gr.m === null ? "—" : `ȳ${gr.g + 1} = ${f1(gr.m)}`}
+              {gr.m === null ? "-" : `ȳ${gr.g + 1} = ${f1(gr.m)}`}
             </text>
           </g>
           <text x={gr.cx} y={458} textAnchor="middle" fontSize={12} fill="var(--ink)" className="font-sans" aria-hidden>

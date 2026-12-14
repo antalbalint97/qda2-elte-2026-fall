@@ -111,7 +111,7 @@ export function TopicsMap() {
                   return (
                     <li key={x.id} className={cn("flex flex-col rounded-[10px] border bg-surface px-4 pb-3.5 pt-3.5", "border-line")}>
                       <div className="flex items-center justify-between font-mono text-[11px] text-faint">
-                        <span>{moduleNumber(x) ?? "–"}</span>
+                        <span>{moduleNumber(x) ?? "-"}</span>
                         <span aria-hidden className={cn("h-2 w-2 rounded-full", lab ? "bg-model" : "bg-data")} />
                       </div>
                       <h3 className="mt-2 text-base font-semibold leading-snug text-ink">{x.title[lang]}</h3>

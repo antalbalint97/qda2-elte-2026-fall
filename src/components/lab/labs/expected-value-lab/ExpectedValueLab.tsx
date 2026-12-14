@@ -122,13 +122,13 @@ export default function ExpectedValueLab(props: LabProps) {
   const pNeg = rv.outcomes.filter((o) => o.x < 0).reduce((a, o) => a + o.p, 0);
   const hidden = t.hidden;
   const readouts: Readout[] = [
-    { label: "E[X]", value: !ok ? "—" : showE ? ff(E) : "?", tone: "residual", note: showE ? undefined : hidden },
-    { label: "Var(X)", value: !ok ? "—" : showE ? ff(rv.Var as number) : "?", tone: "explained" },
-    { label: "SD(X)", value: !ok ? "—" : ff(SD), tone: "explained" },
-    { label: "SD(X̄ₙ) = SD/√n", value: !ok ? "—" : ff(SD / Math.sqrt(N)) },
-    { label: t.runningMean, value: sim?.mean != null ? ff(sim.mean) : "—", tone: "model" },
-    { label: "x̄ₙ − E", value: sim?.mean != null && showE ? ff(sim.mean - E) : "—" },
-    { label: t.pNeg, value: ok ? fmt(pNeg, 3) : "—" },
+    { label: "E[X]", value: !ok ? "-" : showE ? ff(E) : "?", tone: "residual", note: showE ? undefined : hidden },
+    { label: "Var(X)", value: !ok ? "-" : showE ? ff(rv.Var as number) : "?", tone: "explained" },
+    { label: "SD(X)", value: !ok ? "-" : ff(SD), tone: "explained" },
+    { label: "SD(X̄ₙ) = SD/√n", value: !ok ? "-" : ff(SD / Math.sqrt(N)) },
+    { label: t.runningMean, value: sim?.mean != null ? ff(sim.mean) : "-", tone: "model" },
+    { label: "x̄ₙ − E", value: sim?.mean != null && showE ? ff(sim.mean - E) : "-" },
+    { label: t.pNeg, value: ok ? fmt(pNeg, 3) : "-" },
   ];
   // Running mean announced at milestones (10, 100, 1 000, 10 000 draws): the current N is a milestone.
   const live = sim?.mean != null ? (showE ? t.live.replace("{e}", ff(E)) : t.liveHidden).replace("{n}", N.toLocaleString("en-US")).replace("{m}", ff(sim.mean)) : "";
@@ -275,7 +275,7 @@ export default function ExpectedValueLab(props: LabProps) {
       title={t.title}
       aside={aside}
       demos={demos}
-      method={lang === "hu" ? "Pontos összegek a kifizetés-táblán; seedelt diszkrét mintavétel (inverz eloszlásfüggvény)" : "Exact sums over the payoff table; seeded discrete sampling (inverse CDF)"}
+      method={lang === "hu" ? "Pontos összegek a kifizetés-táblán, seedelt diszkrét mintavétel (inverz eloszlásfüggvény)" : "Exact sums over the payoff table, seeded discrete sampling (inverse CDF)"}
       validation={lang === "hu" ? "E, Var a beépített játékokra zárt alakkal ellenőrizve (tests/unit)" : "E and Var checked against closed forms for the preset games (tests/unit)"}
       below={
         <div>
@@ -300,7 +300,7 @@ export default function ExpectedValueLab(props: LabProps) {
             onPointerMove={drag.move}
             onPointerUp={drag.end}
             viewBox="0 0 760 312"
-            summary={`${t.balance}. ${out.map((o, i) => `${o.label || o.x}: x = ${ff(o.x)}, p = ${fmt(rv.outcomes[i]?.p ?? 0, 3)}`).join("; ")}.${ok && showE ? ` E[X] = ${ff(E)}, SD = ${ff(SD)}.` : ""}`}
+            summary={`${t.balance}. ${out.map((o, i) => `${o.label || o.x}: x = ${ff(o.x)}, p = ${fmt(rv.outcomes[i]?.p ?? 0, 3)}`).join(", ")}.${ok && showE ? ` E[X] = ${ff(E)}, SD = ${ff(SD)}.` : ""}`}
             table={{
               caption: t.table,
               columns: [t.outcome, "x", "p", "x·p"],
@@ -413,7 +413,7 @@ export default function ExpectedValueLab(props: LabProps) {
             <p className="text-xs text-muted">{t.dashed}</p>
             <AccessibleVisualization
               viewBox="0 0 420 222"
-              summary={`${t.hist}. ${out.map((o, i) => `${o.label || o.x}: ${fmt(counts[i] / N, 3)} vs ${fmt(rv.outcomes[i]?.p ?? 0, 3)}`).join("; ")}`}
+              summary={`${t.hist}. ${out.map((o, i) => `${o.label || o.x}: ${fmt(counts[i] / N, 3)} vs ${fmt(rv.outcomes[i]?.p ?? 0, 3)}`).join(", ")}`}
               table={{
                 caption: t.hist,
                 columns: [t.outcome, "x", lang === "hu" ? "darab" : "count", "p̂", "p"],

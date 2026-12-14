@@ -62,7 +62,7 @@ export function ChiDemo() {
             </div>
           </dl>
           <p className="col-span-3 text-xs text-faint">
-            χ² and p react to N; V stays at about {noLeadingZero(t.cramersV)} because the pattern is the same.
+            χ² and p react to N, V stays at about {noLeadingZero(t.cramersV)} because the pattern is the same.
           </p>
           <Announce>{`N = ${nText}: chi-square ${t.chi2.toFixed(1)}, p ${formatP(t.p)}, Cramer's V ${noLeadingZero(t.cramersV)}.`}</Announce>
         </div>

@@ -161,7 +161,7 @@ export default function MathStudio(props: LabProps) {
   const readouts: Readout[] =
     T === "functions"
       ? [
-          { label: "g(x₀)", value: Number.isFinite(gx0) ? fmt(gx0, 3) : "—" },
+          { label: "g(x₀)", value: Number.isFinite(gx0) ? fmt(gx0, 3) : "-" },
           { label: "a, b, c, d", value: `${P.a}, ${P.b}, ${P.c}, ${P.d}` },
         ]
       : T === "log"
@@ -172,18 +172,18 @@ export default function MathStudio(props: LabProps) {
           ]
         : T === "derivative"
           ? [
-              { label: R.gx, value: Number.isFinite(gx0) ? fmt(gx0, 4) : "—" },
-              { label: R.num, value: slope.numeric === null ? "—" : fmt(slope.numeric, 6), tone: "explained", note: slope.reason ? (slope.reason === "kink" ? t.kink : t.domain) : undefined },
-              { label: R.an, value: slope.analytic === null ? "—" : fmt(slope.analytic, 6) },
-              { label: R.diff, value: slope.numeric !== null && slope.analytic !== null ? Math.abs(slope.numeric - slope.analytic).toExponential(1) : "—" },
-              { label: `${R.sec} = ${fmt(h, 3)}`, value: Number.isFinite(sec) ? fmt(sec, 4) : "—", tone: "residual" },
+              { label: R.gx, value: Number.isFinite(gx0) ? fmt(gx0, 4) : "-" },
+              { label: R.num, value: slope.numeric === null ? "-" : fmt(slope.numeric, 6), tone: "explained", note: slope.reason ? (slope.reason === "kink" ? t.kink : t.domain) : undefined },
+              { label: R.an, value: slope.analytic === null ? "-" : fmt(slope.analytic, 6) },
+              { label: R.diff, value: slope.numeric !== null && slope.analytic !== null ? Math.abs(slope.numeric - slope.analytic).toExponential(1) : "-" },
+              { label: `${R.sec} = ${fmt(h, 3)}`, value: Number.isFinite(sec) ? fmt(sec, 4) : "-", tone: "residual" },
             ]
           : T === "integral"
             ? [
-                { label: `${R.riemann} (${P.nRect}, ${t.rules[P.rule]})`, value: area.riemann === null ? "—" : fmt(area.riemann, 5), tone: "explained" },
-                { label: R.simpson, value: area.simpson === null ? "—" : fmt(area.simpson, 6) },
-                { label: R.exact, value: area.exact === null ? "—" : fmt(area.exact, 6), tone: "model" },
-                { label: R.err, value: area.riemann !== null && area.exact !== null ? fmt(area.riemann - area.exact, 5) : "—", note: area.reason ? t.domain : undefined },
+                { label: `${R.riemann} (${P.nRect}, ${t.rules[P.rule]})`, value: area.riemann === null ? "-" : fmt(area.riemann, 5), tone: "explained" },
+                { label: R.simpson, value: area.simpson === null ? "-" : fmt(area.simpson, 6) },
+                { label: R.exact, value: area.exact === null ? "-" : fmt(area.exact, 6), tone: "model" },
+                { label: R.err, value: area.riemann !== null && area.exact !== null ? fmt(area.riemann - area.exact, 5) : "-", note: area.reason ? t.domain : undefined },
               ]
             : T === "sum"
               ? [
@@ -206,9 +206,9 @@ export default function MathStudio(props: LabProps) {
                     { label: R.logL, value: Number.isFinite(lk.logL) ? fmt(lk.logL, 3) : "−∞" },
                     { label: R.pHat, value: fmt(lk.pHat, 3), tone: "model" },
                     { label: R.score, value: fmt(lk.score, 3) },
-                    { label: R.se, value: lk.se === null ? "—" : fmt(lk.se, 3) },
+                    { label: R.se, value: lk.se === null ? "-" : fmt(lk.se, 3) },
                   ];
-  const live = readouts.map((r) => `${r.label}: ${r.value}`).join("; ");
+  const live = readouts.map((r) => `${r.label}: ${r.value}`).join(", ");
 
   const demos: TeachDemo[] = [
     { title: lang === "hu" ? "Parabola eltolása" : "Shift a parabola", note: t.lead.functions, apply: () => setMany({ topic: "functions", fn: "quad", a: 1, b: 1, c: 1, d: -1 }) },
@@ -347,10 +347,10 @@ export default function MathStudio(props: LabProps) {
               onPointerUp={fnDrag.end}
               summary={
                 T === "log"
-                  ? `y = eˣ, y = ln x and y = x; x₀ = ${P.x0}, ln x₀ = ${fmt(Math.log(P.x0), 3)}.`
-                  : `${t.transform} with f = ${t.fns[P.fn]}, a = ${P.a}, b = ${P.b}, c = ${P.c}, d = ${P.d}. ${readouts.map((r) => `${r.label}: ${r.value}`).join("; ")}`
+                  ? `y = eˣ, y = ln x and y = x, x₀ = ${P.x0}, ln x₀ = ${fmt(Math.log(P.x0), 3)}.`
+                  : `${t.transform} with f = ${t.fns[P.fn]}, a = ${P.a}, b = ${P.b}, c = ${P.c}, d = ${P.d}. ${readouts.map((r) => `${r.label}: ${r.value}`).join(", ")}`
               }
-              table={fnTopic ? { caption: t.plot, columns: ["x", "g(x)"], rows: Array.from({ length: 17 }, (_, i) => -4 + i * 0.5).map((x) => [fmt(x, 1), Number.isFinite(G(x)) ? fmt(G(x), 4) : "—"]) } : undefined}
+              table={fnTopic ? { caption: t.plot, columns: ["x", "g(x)"], rows: Array.from({ length: 17 }, (_, i) => -4 + i * 0.5).map((x) => [fmt(x, 1), Number.isFinite(G(x)) ? fmt(G(x), 4) : "-"]) } : undefined}
             >
               {axes}
               {rects.map((r, i) => (
@@ -458,7 +458,7 @@ export default function MathStudio(props: LabProps) {
                   const CX = (c: number) => r2(30 + (c / 14) * 310);
                   const CY = (v: number) => r2(150 - (v / vMax) * 130);
                   return (
-                    <AccessibleVisualization viewBox="0 0 360 170" summary={`${t.ssCurve}: minimum ${fmt(ex.ss, 2)} at c = x̄ = ${fmt(ex.mean, 2)}; c = ${P.center}: ${fmt(ssAround(sumX, P.center), 2)}.`}>
+                    <AccessibleVisualization viewBox="0 0 360 170" summary={`${t.ssCurve}: minimum ${fmt(ex.ss, 2)} at c = x̄ = ${fmt(ex.mean, 2)}, c = ${P.center}: ${fmt(ssAround(sumX, P.center), 2)}.`}>
                       <line x1={30} x2={340} y1={150} y2={150} stroke="var(--border-strong)" />
                       <path d={cs.map((c, i) => `${i ? "L" : "M"}${CX(c)},${CY(vs[i])}`).join(" ")} fill="none" stroke="var(--residual)" strokeWidth={2} />
                       <circle cx={CX(ex.mean)} cy={CY(ex.ss)} r={4} fill="var(--model)" />
@@ -482,7 +482,7 @@ export default function MathStudio(props: LabProps) {
                   interactive
                   onPointerMove={bowlDrag.move}
                   onPointerUp={bowlDrag.end}
-                  summary={`${t.bowlMap}: a = ${P.ba}, b = ${P.bb}, SSE = ${fmt(bw.sse, 1)}; minimum ${fmt(OLS.sse, 1)} at (${fmt(OLS.a, 2)}, ${fmt(OLS.b, 2)}).`}
+                  summary={`${t.bowlMap}: a = ${P.ba}, b = ${P.bb}, SSE = ${fmt(bw.sse, 1)}, minimum ${fmt(OLS.sse, 1)} at (${fmt(OLS.a, 2)}, ${fmt(OLS.b, 2)}).`}
                 >
                   <defs>
                     <clipPath id={clipId}>
@@ -522,7 +522,7 @@ export default function MathStudio(props: LabProps) {
             </div>
             <section className="lg:w-1/2">
               <h2 className="text-xs font-semibold uppercase tracking-wider text-muted">{t.slice}</h2>
-              <AccessibleVisualization viewBox="0 0 360 190" svgRef={sliceRef} interactive onPointerMove={sliceDrag.move} onPointerUp={sliceDrag.end} summary={`${t.slice}: a = ${P.ba}; at b = ${P.bb} SSE = ${fmt(bw.sse, 1)} and ∂SSE/∂b = ${fmt(bw.grad[1], 1)}.`}>
+              <AccessibleVisualization viewBox="0 0 360 190" svgRef={sliceRef} interactive onPointerMove={sliceDrag.move} onPointerUp={sliceDrag.end} summary={`${t.slice}: a = ${P.ba}, at b = ${P.bb} SSE = ${fmt(bw.sse, 1)} and ∂SSE/∂b = ${fmt(bw.grad[1], 1)}.`}>
                 <line x1={40} x2={340} y1={170} y2={170} stroke="var(--border-strong)" />
                 <path d={slice.map((s, i) => `${i ? "L" : "M"}${SX(s.b)},${SY(s.sse)}`).join(" ")} fill="none" stroke="var(--residual)" strokeWidth={2} />
                 {(() => {
@@ -540,7 +540,7 @@ export default function MathStudio(props: LabProps) {
           <div className="grid gap-4 lg:grid-cols-2">
             <section>
               <h2 className="text-xs font-semibold uppercase tracking-wider text-muted">{t.likCurve}</h2>
-              <AccessibleVisualization viewBox="0 0 360 200" svgRef={likRef} interactive onPointerMove={likDrag.move} onPointerUp={likDrag.end} summary={`${t.likCurve}: k = ${P.k}, n = ${P.n}; maximum at p̂ = ${fmt(lk.pHat, 3)}; L(${P.p}) = ${lk.L.toExponential(3)}.`} table={{ caption: t.likCurve, columns: ["p", "L(p)", "ℓ(p)"], rows: grid.filter((_, i) => i % 5 === 4).map((q) => [fmt(q, 2), likelihoodAt(P.k, P.n, q).L.toExponential(3), fmt(likelihoodAt(P.k, P.n, q).logL, 3)]) }}>
+              <AccessibleVisualization viewBox="0 0 360 200" svgRef={likRef} interactive onPointerMove={likDrag.move} onPointerUp={likDrag.end} summary={`${t.likCurve}: k = ${P.k}, n = ${P.n}, maximum at p̂ = ${fmt(lk.pHat, 3)}, L(${P.p}) = ${lk.L.toExponential(3)}.`} table={{ caption: t.likCurve, columns: ["p", "L(p)", "ℓ(p)"], rows: grid.filter((_, i) => i % 5 === 4).map((q) => [fmt(q, 2), likelihoodAt(P.k, P.n, q).L.toExponential(3), fmt(likelihoodAt(P.k, P.n, q).logL, 3)]) }}>
                 <line x1={40} x2={340} y1={170} y2={170} stroke="var(--border-strong)" />
                 <path d={grid.map((q, i) => `${i ? "L" : "M"}${PX(q)},${LY(lks[i].L)}`).join(" ")} fill="none" stroke="var(--ink)" strokeWidth={2} />
                 <line x1={PX(lk.pHat)} x2={PX(lk.pHat)} y1={20} y2={170} stroke="var(--model)" strokeDasharray="4 3" />

@@ -58,7 +58,7 @@ export function ResidualSquares() {
             onChange={setOwnSlope}
             display={fmt(ownSlope)}
             valueText={`slope ${fmt(ownSlope)} points per hour`}
-            hint="The line always passes through the point (mean of X, mean of Y); the slider tilts it."
+            hint="The line always passes through the point (mean of X, mean of Y), the slider tilts it."
           />
         </div>
       )}
@@ -121,7 +121,7 @@ export function ResidualSquares() {
         ))}
       </svg>
       <p className="text-xs text-muted">
-        Dots = respondents; the thick line = the prediction (dashed when it is simply the mean of Y). Each vertical line
+        Dots = respondents, the thick line = the prediction (dashed when it is simply the mean of Y). Each vertical line
         is a respondent&rsquo;s error, observed minus predicted, and each square has that error as its side.
       </p>
       <Announce>{`Prediction: ${refName}. Sum of squared errors ${fmt(ss)}, ${Math.round(share * 100)} percent of the total ${fmt(FIT.ssTotal)}.`}</Announce>

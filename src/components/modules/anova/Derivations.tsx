@@ -46,7 +46,7 @@ const SYMBOLS: Array<[string, ReactNode]> = [
   [
     "x_i,\\ y_{ij}",
     <>
-      Subscripts name a case: <Tex>x_i</Tex> is person i&rsquo;s value; <Tex>{"y_{ij}"}</Tex> is person i in group j.
+      Subscripts name a case: <Tex>x_i</Tex> is person i&rsquo;s value, <Tex>{"y_{ij}"}</Tex> is person i in group j.
     </>,
   ],
 ];
@@ -56,7 +56,7 @@ export function SymbolKey() {
     <div className="rounded-xl border border-line bg-surface p-5">
       <h3 className="font-semibold text-ink">Reading the formulas</h3>
       <p className="mt-1 text-sm text-muted">
-        Every formula below is just a recipe. These six symbols are all you need; each step also says the recipe in
+        Every formula below is just a recipe. These six symbols are all you need, each step also says the recipe in
         words.
       </p>
       <dl className="mt-4 grid gap-x-6 gap-y-3 text-sm sm:grid-cols-2">
@@ -182,7 +182,7 @@ export function CramerDerivation() {
       </Walk>
       <Callout className="mt-6" title="What we can say">
         Study intensity and passing are associated (χ²(2) = {fmt(chi, 2)}, p = .036, V = .33). The p-value tests
-        independence; V describes the strength; the row percentages show the direction. None of these shows that
+        independence, V describes the strength, the row percentages show the direction. None of these shows that
         studying more causes passing.
       </Callout>
     </section>
@@ -223,8 +223,7 @@ export function CorrelationDerivation() {
     <section>
       <h3 className="tracking-tight text-xl font-semibold text-ink">B. Pearson and Spearman, one row at a time</h3>
       <p className="mt-2 text-muted">
-        Six students: weekly study hours (x) and exam score (y). Pearson&rsquo;s r uses the original numbers;
-        Spearman&rsquo;s ρ uses only their ranks.
+        Six students: weekly study hours (x) and exam score (y). Pearson&rsquo;s r uses the original numbers, Spearman&rsquo;s ρ uses only their ranks.
       </p>
       <Walk>
         <WalkStep n={1} title="Find the two means">
@@ -233,7 +232,7 @@ export function CorrelationDerivation() {
         <WalkStep n={2} title="How far is each student from the means, and do the distances point the same way?">
           <p>
             For each student, subtract the mean from both values. Then multiply the two distances. If a student is
-            above average on both (or below on both), the product is positive; if above on one and below on the
+            above average on both (or below on both), the product is positive, if above on one and below on the
             other, it is negative. Mostly positive products mean a positive association.
           </p>
           <MiniTable
@@ -261,7 +260,7 @@ export function CorrelationDerivation() {
               [<B key="s">Sum</B>, "", "", "0", "0", <B key="a">{fmt(sp, 1)}</B>, <B key="b">{fmt(sx, 1)}</B>, <B key="c">{fmt(sy, 3)}</B>],
             ]}
           />
-          <p className="text-sm">The distances themselves always add up to 0; that is why we need products and squares.</p>
+          <p className="text-sm">The distances themselves always add up to 0, that is why we need products and squares.</p>
         </WalkStep>
         <WalkStep n={3} title="Put the sums into the formula">
           <p>
@@ -286,13 +285,13 @@ export function CorrelationDerivation() {
           <TexBlock>{String.raw`\begin{aligned} \rho &= 1 - \frac{6 \sum d_i^2}{n\,(n^2 - 1)} \\[6pt] &= 1 - \frac{6 \times ${sd2}}{6 \times (36 - 1)} = 1 - \frac{${6 * sd2}}{${n * (n * n - 1)}} \\[6pt] &= 1 - ${t((6 * sd2) / (n * (n * n - 1)))} = ${t(rho)} \end{aligned}`}</TexBlock>
           <p className="text-sm">
             With tied values, SPSS gives the tied cases the average of their ranks and computes Pearson&rsquo;s r on
-            the ranks; the result is then slightly different from this shortcut.
+            the ranks, the result is then slightly different from this shortcut.
           </p>
         </WalkStep>
       </Walk>
       <Callout className="mt-6" title="What we can say">
         Both coefficients show a strong positive association (r = .96, ρ = .94): students who studied more tended to
-        score higher. Correlation is not proof of causation; always look at the scatterplot and the variable coding.
+        score higher. Correlation is not proof of causation, always look at the scatterplot and the variable coding.
       </Callout>
     </section>
   );
@@ -417,8 +416,8 @@ export function AnovaDerivation() {
         <WalkStep n={8} title="Is F large enough? The p-value">
           <p>
             For F with df = (2, 8), values above 4.459 occur in fewer than 5% of samples if the population means are
-            equal; values above 18.49 occur in fewer than 0.1%. Our F = {fmt(r.f, 2)} is above both, so p &lt; .001.
-            The exact value is p = .00029; SPSS rounds it and prints Sig. = .000, which you report as p &lt; .001.
+            equal, values above 18.49 occur in fewer than 0.1%. Our F = {fmt(r.f, 2)} is above both, so p &lt; .001.
+            The exact value is p = .00029, SPSS rounds it and prints Sig. = .000, which you report as p &lt; .001.
           </p>
         </WalkStep>
         <WalkStep n={9} title="Effect size: eta squared">

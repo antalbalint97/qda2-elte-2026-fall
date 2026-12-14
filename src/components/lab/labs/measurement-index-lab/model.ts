@@ -33,7 +33,7 @@ export function itemSet(set: ItemSet): Items {
   };
 }
 
-/** Included items, reverse-coded where asked (x → 6 − x on the 1–5 scale). */
+/** Included items, reverse-coded where asked (x → 6 − x on the 1-5 scale). */
 export function keyed(it: Items, include: readonly string[], reverse: readonly string[]) {
   const idx = it.names.map((_, i) => i).filter((i) => include.includes(it.names[i]));
   return { idx, cols: idx.map((i) => (reverse.includes(it.names[i]) ? it.data[i].map((v) => 6 - v) : it.data[i])) };
@@ -52,7 +52,7 @@ export function indexScores(cols: readonly number[][], scoring: Scoring): number
   });
 }
 
-/** Thresholds c₁ < c₂: absolute (scale points, given on the 1–5 mean scale), terciles or the outer quartiles. */
+/** Thresholds c₁ < c₂: absolute (scale points, given on the 1-5 mean scale), terciles or the outer quartiles. */
 export function thresholds(index: readonly number[], rule: CutRule, abs: readonly [number, number], k: number, scoring: Scoring): [number, number] {
   if (rule === "absolute") {
     const c = abs.map((v) => (scoring === "mean" ? v : v * k)).sort((a, b) => a - b);

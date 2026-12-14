@@ -177,7 +177,7 @@ function DatasetBlock({ block, ctx }: { block: EmbeddedBlock; ctx: BlockCtx }) {
           <dt className="text-muted">{t.kind}</dt>
           <dd className="text-ink">{prov.kind}</dd>
           <dt className="text-muted">{t.rows}</dt>
-          <dd className="text-ink">{prov.n ?? "—"}</dd>
+          <dd className="text-ink">{prov.n ?? "-"}</dd>
           <dt className="text-muted">{t.generator}</dt>
           <dd className="text-ink">{prov.generator}</dd>
           <dt className="text-muted">{t.license}</dt>

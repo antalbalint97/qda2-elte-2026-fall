@@ -68,7 +68,7 @@ export default function LazarsfeldSimpsonLab(props: LabProps) {
   });
   const match = guess !== null && (guess === pattern || (pattern === "explanation" && guess === "interpretation"));
   const showPattern = !P.hideAnswer || guess !== null;
-  const dTxt = (d: number | null) => (d === null ? "—" : `${d > 0 ? "+" : ""}${fmt(d, 1)} pp`);
+  const dTxt = (d: number | null) => (d === null ? "-" : `${d > 0 ? "+" : ""}${fmt(d, 1)} pp`);
 
   const svgRef = useRef<SVGSVGElement>(null);
   const drag = useSvgDrag<{ z: number; xi: number }>(svgRef, (id, pt) => setTables(setPartialPct(tables, id.z, id.xi, (BASE_Y - pt.y) / 1.9)));
@@ -83,8 +83,8 @@ export default function LazarsfeldSimpsonLab(props: LabProps) {
     { label: "d₀", value: dTxt(R.zeroDiff), tone: "residual" },
     { label: `d (${nm.z0})`, value: dTxt(R.partialDiff[0]) },
     { label: `d (${nm.z1})`, value: dTxt(R.partialDiff[1]) },
-    { label: t.meanPartial, value: R.partialDiff.some((d) => d === null) ? "—" : dTxt(((R.partialDiff[0] as number) + (R.partialDiff[1] as number)) / 2), tone: "muted" },
-    { label: t.pattern, value: !pattern ? "—" : showPattern ? t.patterns[pattern] : "?", tone: "model", note: showPattern ? undefined : t.hiddenPattern },
+    { label: t.meanPartial, value: R.partialDiff.some((d) => d === null) ? "-" : dTxt(((R.partialDiff[0] as number) + (R.partialDiff[1] as number)) / 2), tone: "muted" },
+    { label: t.pattern, value: !pattern ? "-" : showPattern ? t.patterns[pattern] : "?", tone: "model", note: showPattern ? undefined : t.hiddenPattern },
     { label: t.identity, value: identityOk ? "✓" : "✗", tone: identityOk ? "explained" : "residual" },
   ];
   const live = t.live.replace("{d0}", dTxt(R.zeroDiff)).replace("{d1}", dTxt(R.partialDiff[0])).replace("{d2}", dTxt(R.partialDiff[1]));
@@ -176,7 +176,7 @@ export default function LazarsfeldSimpsonLab(props: LabProps) {
       aside={aside}
       demos={demos}
       synthetic={P.scenario !== "simpson" || edited}
-      method={lang === "hu" ? "Parciális táblák; nulladrendű = cellánkénti összeg; %-különbségek" : "Partial tables; zero-order = cell-wise sum; % differences"}
+      method={lang === "hu" ? "Parciális táblák, nulladrendű = cellánkénti összeg, %-különbségek" : "Partial tables, zero-order = cell-wise sum, % differences"}
       validation={lang === "hu" ? "Aggregátum = súlyozott parciálisok (1e-12) és a publikált vesekő-példa megfordulása (tests/unit)" : "Aggregate = weighted partials (1e-12) and the published kidney-stone reversal (tests/unit)"}
       toolbar={
         <SelectControl<ScenarioId>
@@ -217,7 +217,7 @@ export default function LazarsfeldSimpsonLab(props: LabProps) {
             table={{
               caption: t.panels,
               columns: ["", "% Y=1 | X=1", "% Y=1 | X=0", "d", "n"],
-              rows: panels.map((p) => [p.title, p.pct[0] === null ? "—" : fmt(p.pct[0], 1), p.pct[1] === null ? "—" : fmt(p.pct[1], 1), dTxt(p.diff), p.n]),
+              rows: panels.map((p) => [p.title, p.pct[0] === null ? "-" : fmt(p.pct[0], 1), p.pct[1] === null ? "-" : fmt(p.pct[1], 1), dTxt(p.diff), p.n]),
             }}
           >
             {panels.map((p, i) => {
@@ -233,7 +233,7 @@ export default function LazarsfeldSimpsonLab(props: LabProps) {
                     <g key={xi}>
                       <rect x={x + 40 + xi * 90} y={Y(p.pct[xi])} width={66} height={BASE_Y - Y(p.pct[xi])} rx={3} fill={xi === 0 ? "var(--data)" : "var(--surface-3)"} stroke={xi === 0 ? "none" : "var(--border-strong)"} />
                       <text x={x + 73 + xi * 90} y={Y(p.pct[xi]) - 8} textAnchor="middle" fontSize={10.5} fill={xi === 0 ? "var(--data-ink)" : "var(--muted)"} className="font-mono">
-                        {p.pct[xi] === null ? "—" : `${fmt(p.pct[xi], 1)} %`}
+                        {p.pct[xi] === null ? "-" : `${fmt(p.pct[xi], 1)} %`}
                       </text>
                       <text x={x + 73 + xi * 90} y={BASE_Y + 16} textAnchor="middle" fontSize={10} fill="var(--muted)" className="font-mono">
                         {xLabel(xi)}
@@ -280,7 +280,7 @@ export default function LazarsfeldSimpsonLab(props: LabProps) {
               onPointerMove={compDrag.move}
               onPointerUp={compDrag.end}
               viewBox="0 0 740 130"
-              summary={`${t.composition}: ${[0, 1].map((xi) => `${xLabel(xi)}: ${R.composition[1][xi]} / ${R.composition[0][xi] + R.composition[1][xi]} in ${nm.z1}`).join("; ")}`}
+              summary={`${t.composition}: ${[0, 1].map((xi) => `${xLabel(xi)}: ${R.composition[1][xi]} / ${R.composition[0][xi] + R.composition[1][xi]} in ${nm.z1}`).join(", ")}`}
             >
               {[0, 1].map((xi) => {
                 const n0 = R.composition[0][xi];
@@ -362,7 +362,7 @@ export default function LazarsfeldSimpsonLab(props: LabProps) {
                             />
                           </td>
                         ))}
-                        <td className="text-right font-mono text-xs text-muted">{R.partialPct[z][xi] === null ? "—" : fmt(R.partialPct[z][xi], 1)}</td>
+                        <td className="text-right font-mono text-xs text-muted">{R.partialPct[z][xi] === null ? "-" : fmt(R.partialPct[z][xi], 1)}</td>
                       </tr>
                     ))}
                   </tbody>

@@ -1,4 +1,4 @@
-/** Published classroom SPSS values transcribed from QA2_5_composite_variables_v05, pp. 10–16.
+/** Published classroom SPSS values transcribed from QA2_5_composite_variables_v05, pp. 10-16.
  * Intermediate 4-item output was not supplied. Do not invent it. */
 export const INITIAL = [
   { id: "V40", name: "International companies damage local business", communality: .278 },

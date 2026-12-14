@@ -92,11 +92,11 @@ export function MathPanel() {
           <p>
             If H₀ is true and the data meet the test&apos;s assumptions, the t statistic follows a known reference
             distribution: the t distribution with n − 1 degrees of freedom. It looks like the normal curve but with
-            heavier tails for small samples; for large n it is practically normal.
+            heavier tails for small samples, for large n it is practically normal.
           </p>
           <p>
             The p-value is the <strong>tail probability</strong> under that reference distribution: the share of the
-            area beyond the observed t (both tails for a two-sided test). No calculus is needed to use it; SPSS reads the
+            area beyond the observed t (both tails for a two-sided test). No calculus is needed to use it, SPSS reads the
             area off the distribution for you and prints it as <span className="font-mono">Sig. (2-tailed)</span>.
           </p>
           <p>

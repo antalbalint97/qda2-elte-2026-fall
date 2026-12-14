@@ -108,8 +108,8 @@ export default function CorrRegLab(props: LabProps) {
             { label: "SE(b₁)", value: lg.se[1], digits: 3 },
             { label: "z · p", value: `${fmt(lg.z[1], 2)} · ${fmtP(lg.p[1])}` },
             { label: "OR = e^b₁", value: lg.or[1], digits: 3, tone: "explained" },
-            { label: "log-likelihood", value: lg.loglik ?? "—", digits: 2 },
-            { label: "McFadden R²", value: lg.mcFaddenR2 ?? "—", digits: 3 },
+            { label: "log-likelihood", value: lg.loglik ?? "-", digits: 2 },
+            { label: "McFadden R²", value: lg.mcFaddenR2 ?? "-", digits: 3 },
             { label: "n₁ / n₀", value: `${bin.filter(Boolean).length} / ${bin.filter((b) => !b).length}` },
           ]
         : [];
@@ -118,26 +118,26 @@ export default function CorrRegLab(props: LabProps) {
     readouts = multi?.coef
       ? [
           { label: "R² · adj R²", value: `${fmt(multi.r2, 3)} · ${fmt(multi.adjR2, 3)}`, tone: "explained" },
-          { label: lang === "hu" ? "kétváltozós R² · adj R²" : "bivariate R² · adj R²", value: simple.coef ? `${fmt(simple.r2, 3)} · ${fmt(simple.adjR2, 3)}` : "—" },
+          { label: lang === "hu" ? "kétváltozós R² · adj R²" : "bivariate R² · adj R²", value: simple.coef ? `${fmt(simple.r2, 3)} · ${fmt(simple.adjR2, 3)}` : "-" },
           { label: "F · p", value: `${fmt(multi.F, 2)} · ${fmtP(multi.Fp)}` },
           { label: "σ̂", value: multi.sigma, digits: 2 },
-          { label: "VIF(x)", value: multi.vif?.[0] ?? "—", digits: 2 },
+          { label: "VIF(x)", value: multi.vif?.[0] ?? "-", digits: 2 },
         ]
       : [];
     method = multi?.coef ? multi.method : "";
   } else {
     readouts = [
-      { label: "r (Pearson)", value: pr.r ?? "—", digits: 3, tone: "data" },
-      { label: "t · p", value: pr.t === null ? "—" : `${fmt(pr.t, 2)} · ${fmtP(pr.p)}` },
-      { label: "95 % CI (Fisher z)", value: pr.ci ? `[${fmt(pr.ci[0], 2)}, ${fmt(pr.ci[1], 2)}]` : "—" },
-      { label: "ρ (Spearman)", value: sp.r ?? "—", digits: 3, tone: "explained" },
-      { label: "cov(x, y)", value: cov ?? "—", digits: 2 },
-      { label: "b · SE(b)", value: simple.coef ? `${fmt(simple.coef[1], 3)} · ${fmt(simple.se[1], 3)}` : "—", tone: "model" },
-      { label: "a", value: f.intercept ?? "—", digits: 2, tone: "model" },
-      { label: "R²", value: f.r2 ?? "—", digits: 3, tone: "model" },
-      { label: "SSE · SST", value: f.sse === null || f.sst === null ? "—" : `${fmt(f.sse, 0)} · ${fmt(f.sst, 0)}`, tone: "residual" },
+      { label: "r (Pearson)", value: pr.r ?? "-", digits: 3, tone: "data" },
+      { label: "t · p", value: pr.t === null ? "-" : `${fmt(pr.t, 2)} · ${fmtP(pr.p)}` },
+      { label: "95 % CI (Fisher z)", value: pr.ci ? `[${fmt(pr.ci[0], 2)}, ${fmt(pr.ci[1], 2)}]` : "-" },
+      { label: "ρ (Spearman)", value: sp.r ?? "-", digits: 3, tone: "explained" },
+      { label: "cov(x, y)", value: cov ?? "-", digits: 2 },
+      { label: "b · SE(b)", value: simple.coef ? `${fmt(simple.coef[1], 3)} · ${fmt(simple.se[1], 3)}` : "-", tone: "model" },
+      { label: "a", value: f.intercept ?? "-", digits: 2, tone: "model" },
+      { label: "R²", value: f.r2 ?? "-", digits: 3, tone: "model" },
+      { label: "SSE · SST", value: f.sse === null || f.sst === null ? "-" : `${fmt(f.sse, 0)} · ${fmt(f.sst, 0)}`, tone: "residual" },
     ];
-    method = `${pr.method}; ${sp.method}`;
+    method = `${pr.method}, ${sp.method}`;
   }
   const live = t.live.replace("{r}", fmt(pr.r, 3)).replace("{b}", fmt(f.slope, 2)).replace("{r2}", fmt(f.r2, 3));
   const ptFill = (i: number) => (view === "multi" ? (gs[i] ? "var(--explained)" : "var(--data)") : view === "logit" ? (bin[i] ? "var(--model)" : "var(--faint)") : "var(--data)");
@@ -156,7 +156,7 @@ export default function CorrRegLab(props: LabProps) {
     <>
       <Panel title={t.readouts}>
         <StatisticReadout items={readouts} size="sm" />
-        {view === "logit" && !lg?.coef && <LabNote tone="warn">{t.notConverged.replace("{why}", lg?.reason ?? (lg?.separation ? "separation" : "—"))}</LabNote>}
+        {view === "logit" && !lg?.coef && <LabNote tone="warn">{t.notConverged.replace("{why}", lg?.reason ?? (lg?.separation ? "separation" : "-"))}</LabNote>}
         {view === "multi" && multi && !multi.coef && <LabNote tone="warn">{t.singular.replace("{why}", multi.reason)}</LabNote>}
       </Panel>
       <Panel title={t.scatter}>
@@ -224,11 +224,11 @@ export default function CorrRegLab(props: LabProps) {
           onPointerMove={drag.move}
           onPointerUp={drag.end}
           viewBox="0 0 780 450"
-          summary={`${t.scatter}: n = ${pts.length}; ${live}`}
+          summary={`${t.scatter}: n = ${pts.length}, ${live}`}
           table={{
             caption: t.pointTable,
             columns: ["#", "x", "y", ...(view === "multi" ? [t.group] : []), ...(view === "logit" ? ["y > median"] : ["e"])],
-            rows: pts.map((q, i) => [i + 1, q[0], q[1], ...(view === "multi" ? [q[2]] : []), ...(view === "logit" ? [bin[i]] : [resid[i] === undefined ? "—" : fmt(resid[i], 1)])]),
+            rows: pts.map((q, i) => [i + 1, q[0], q[1], ...(view === "multi" ? [q[2]] : []), ...(view === "logit" ? [bin[i]] : [resid[i] === undefined ? "-" : fmt(resid[i], 1)])]),
           }}
         >
           {[0, 25, 50, 75, 100].map((v) => (

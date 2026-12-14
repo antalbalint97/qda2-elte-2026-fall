@@ -41,7 +41,7 @@ const OUTPUT_QS: ChoiceQuestion[] = [
       { id: "31", label: "31% of trust is explained by education", why: "r is not a percentage. (r² = .10 would be the share of shared variance, and even that is not ‘explained’ in a causal sense.)" },
     ],
     correct: "moderate",
-    explanation: "Using this course's convention (0–.20 weak, .21–.40 moderate, .41–1 strong), |r| = .31 is a moderate association.",
+    explanation: "Using this course's convention (0-.20 weak, .21-.40 moderate, .41-1 strong), |r| = .31 is a moderate association.",
   },
   {
     kind: "choice",
@@ -51,7 +51,7 @@ const OUTPUT_QS: ChoiceQuestion[] = [
     prompt: "Is it statistically significant at α = .05?",
     options: [
       { id: "yes", label: "Yes, Sig. < .001" },
-      { id: "no", label: "No, Sig. is .000 so p is zero", why: "SPSS rounds to three decimals; .000 means p < .001, which is far below .05." },
+      { id: "no", label: "No, Sig. is .000 so p is zero", why: "SPSS rounds to three decimals, .000 means p < .001, which is far below .05." },
     ],
     correct: "yes",
     explanation: "Sig. (2-tailed) = .000 means p < .001, so we reject H₀: ρ = 0. With N = 1,412 even modest correlations are significant.",
@@ -64,7 +64,7 @@ const OUTPUT_QS: ChoiceQuestion[] = [
     prompt: "Can we conclude that education increases trust in parliament?",
     options: [
       { id: "yes", label: "Yes, the correlation is significant", why: "Significance does not establish causation. Cross-sectional correlation shows association only." },
-      { id: "no", label: "No; education is associated with trust, but r alone does not establish causation" },
+      { id: "no", label: "No, education is associated with trust, but r alone does not establish causation" },
     ],
     correct: "no",
     explanation:
@@ -142,10 +142,10 @@ export default function Page() {
           <BeforeSpss
             items={[
               { q: "What is the research question?", a: "Is education associated with trust in parliament?" },
-              { q: "What are X and Y?", a: <><Role r="X">years of education</Role> <Role r="Y">trust in parliament (0–10)</Role></> },
+              { q: "What are X and Y?", a: <><Role r="X">years of education</Role> <Role r="Y">trust in parliament (0-10)</Role></> },
               { q: "Measurement levels?", a: "Both treated as scale." },
               { q: "Compare or associate?", a: "Associate: two scale variables, no groups." },
-              { q: "Which method?", a: "Pearson (scatterplot roughly linear); Spearman as a robustness check." },
+              { q: "Which method?", a: "Pearson (scatterplot roughly linear), Spearman as a robustness check." },
             ]}
           />
           <MenuPath path={["Analyze", "Correlate", "Bivariate"]} />

@@ -90,7 +90,7 @@ export default function Page() {
             rows={[["Interview length (min)", { v: "2.06", hl: 1 }, "24", { v: ".050", hl: 2 }, { v: "4.00", hl: 3 }]]}
             annotations={{
               1: "The test statistic: the difference measured in standard errors.",
-              2: "The p-value. ‘.000’ in SPSS means p < .001; never report p = 0.",
+              2: "The p-value. ‘.000’ in SPSS means p < .001, never report p = 0.",
               3: "The effect in original units (minutes). This, not Sig., tells you how big the difference is.",
             }}
           />

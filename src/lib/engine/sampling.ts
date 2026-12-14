@@ -7,7 +7,7 @@ import { gaussian, rng, sampleIndices, type Rand } from "./rng";
 export type PopulationShape = "normal" | "skewed" | "bimodal" | "binary";
 export const POPULATION_SHAPES: PopulationShape[] = ["normal", "skewed", "bimodal", "binary"];
 
-/** A finite population on a 0–100 scale (binary → 0/1, π = 0.32). Known data-generating process, seeded. */
+/** A finite population on a 0-100 scale (binary → 0/1, π = 0.32). Known data-generating process, seeded. */
 export function makePopulation(shape: PopulationShape, N: number, seed: number): number[] {
   const r = rng(seed);
   const z = gaussian(r);
@@ -116,7 +116,7 @@ export interface ClusteredPopulation {
 
 /**
  * The CI Explorer population: `makePopulation` plus a normal cluster effect (SD `effectSd`, seeded with
- * seed + 99) added to every unit of a cluster and clamped to 0–100. Binary populations get no effect.
+ * seed + 99) added to every unit of a cluster and clamped to 0-100. Binary populations get no effect.
  */
 export function makeClusteredPopulation(shape: PopulationShape, N: number, seed: number, K = 50, effectSd = 8): ClusteredPopulation {
   const base = makePopulation(shape, N, seed);

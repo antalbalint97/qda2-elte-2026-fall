@@ -78,7 +78,7 @@ export function PairedDiagram() {
     { b: 70, a: 72 },
   ];
   return (
-    <svg viewBox={`0 0 ${W} 150`} className="w-full" role="img" aria-label="Paired-samples t-test: two measurements from the same people; the test uses each person's difference">
+    <svg viewBox={`0 0 ${W} 150`} className="w-full" role="img" aria-label="Paired-samples t-test: two measurements from the same people, the test uses each person's difference">
       {people.map((p, i) => {
         const y = 20 + i * 25;
         return (

@@ -39,7 +39,7 @@ export const qPolInterest: ChoiceQuestion = {
     nominal:
       "You treated the categories as unordered, but ‘very interested’ clearly means more interest than ‘fairly interested’. The categories have an order.",
     scale:
-      "You treated the codes 1–4 as real quantities. The numbers are only labels for ordered answers: the distance between ‘not at all’ and ‘not very’ need not equal the distance between ‘fairly’ and ‘very’.",
+      "You treated the codes 1-4 as real quantities. The numbers are only labels for ordered answers: the distance between ‘not at all’ and ‘not very’ need not equal the distance between ‘fairly’ and ‘very’.",
   }),
   correct: "ordinal",
   explanation:
@@ -69,7 +69,7 @@ export const qLevelVsRole: ChoiceQuestion = {
   format: "Binary choice",
   prompt: "True or false: a variable's measurement level changes depending on whether it is used as X or as Z.",
   options: [
-    { id: "true", label: "True", why: "You mixed up measurement level and variable role. The role comes from the research question; the level comes from how the variable is measured." },
+    { id: "true", label: "True", why: "You mixed up measurement level and variable role. The role comes from the research question, the level comes from how the variable is measured." },
     { id: "false", label: "False" },
   ],
   correct: "false",
@@ -85,12 +85,12 @@ export const qAgeRole: ChoiceQuestion = {
   prompt:
     "Research question: “Do men and women differ in trust in parliament, and does this difference hold within each age group?” What is the role of age?",
   options: XYZ({
-    X: "Age is not the variable whose categories we compare first; gender is. Gender is X.",
+    X: "Age is not the variable whose categories we compare first, gender is. Gender is X.",
     Y: "The outcome we compare is trust in parliament, so trust is Y.",
   }),
   correct: "Z",
   explanation:
-    "Gender is X, trust in parliament is Y, and age is the variable within whose categories we re-examine the X–Y relationship. That makes age the control variable Z.",
+    "Gender is X, trust in parliament is Y, and age is the variable within whose categories we re-examine the X-Y relationship. That makes age the control variable Z.",
 };
 
 /* ---------------- Crosstabs ---------------- */
@@ -149,7 +149,7 @@ export const qChiV: ChoiceQuestion = {
     {
       id: "strong",
       label: "There is a strong association, because p < .001.",
-      why: "You confused statistical significance with effect size. A tiny p comes easily from a huge N; strength is read from Cramer's V, which is only .07.",
+      why: "You confused statistical significance with effect size. A tiny p comes easily from a huge N, strength is read from Cramer's V, which is only .07.",
     },
     { id: "weak", label: "There is statistically significant evidence of an association, but it is weak." },
     {
@@ -173,7 +173,7 @@ export const qMissing: ChoiceQuestion = {
   id: "c-missing",
   concept: "crosstab-percent",
   format: "Multiple choice",
-  prompt: "Trust in parliament has the codes 1–4 plus 8 = don't know and 9 = refused. What should happen before you run the crosstab?",
+  prompt: "Trust in parliament has the codes 1-4 plus 8 = don't know and 9 = refused. What should happen before you run the crosstab?",
   options: [
     {
       id: "keep",
@@ -206,7 +206,7 @@ export const qExpected: ChoiceQuestion = {
     },
     {
       id: "unreliable",
-      label: "The χ² approximation may be unreliable; consider merging sparse categories.",
+      label: "The χ² approximation may be unreliable, consider merging sparse categories.",
     },
     {
       id: "weak",
@@ -236,7 +236,7 @@ export const qPMeaning: ChoiceQuestion = {
     {
       id: "chance",
       label: "There is a 3% probability that the result is due to chance.",
-      why: "This is a common misreading. p is not the probability that ‘chance’ produced the result; it is how unusual the result would be if H₀ were true.",
+      why: "This is a common misreading. p is not the probability that ‘chance’ produced the result, it is how unusual the result would be if H₀ were true.",
     },
     { id: "correct", label: "If H₀ were true, a result at least this extreme would occur about 3% of the time." },
     {
@@ -256,7 +256,7 @@ export const qStudyAB: ChoiceQuestion = {
   concept: "effect-size",
   format: "Interpret p",
   prompt:
-    "Study A: mean difference 0.4 points on a 0–100 scale, N = 50,000, p < .001. Study B: mean difference 6 points, N = 40, p = .08. Which study found the larger effect?",
+    "Study A: mean difference 0.4 points on a 0-100 scale, N = 50,000, p < .001. Study B: mean difference 6 points, N = 40, p = .08. Which study found the larger effect?",
   options: [
     {
       id: "a",
@@ -300,7 +300,7 @@ export const qPNonSig: ChoiceQuestion = {
       label: "The null hypothesis is true: the groups have equal means.",
       why: "A non-significant result does not prove H₀. It only means the data are not unusual enough under H₀ to reject it.",
     },
-    { id: "fail", label: "We cannot reject H₀; the data do not provide sufficient evidence of a difference." },
+    { id: "fail", label: "We cannot reject H₀, the data do not provide sufficient evidence of a difference." },
     {
       id: "twenty",
       label: "The groups differ by 20%.",
@@ -334,7 +334,7 @@ export const qLzReplication: ChoiceQuestion = {
   prompt: "X = education, Y = political participation, Z = gender. Which pattern does the table show?",
   context: lzTable("Women", "Men", ["22%|47%", "21%|45%", "23%|49%", "+25 pp|+24 pp|+26 pp"]),
   options: PATTERNS({
-    spec: "Specification needs the X–Y relationship to differ between the partial tables. Here it is +24 and +26 points: practically the same.",
+    spec: "Specification needs the X-Y relationship to differ between the partial tables. Here it is +24 and +26 points: practically the same.",
     expl: "Explanation needs the relationship to weaken or disappear in the partial tables. It stays at about +25 points.",
     interp: "Interpretation needs the relationship to weaken or disappear. It stays at about +25 points.",
   }),
@@ -357,7 +357,7 @@ export const qLzSpecification: ChoiceQuestion = {
   }),
   correct: "spec",
   explanation:
-    "The X–Y relationship differs substantially between the categories of Z (+3 vs +44 points). Z specifies the conditions under which the association appears.",
+    "The X-Y relationship differs substantially between the categories of Z (+3 vs +44 points). Z specifies the conditions under which the association appears.",
 };
 
 export const qLzAntecedent: ChoiceQuestion = {
@@ -385,7 +385,7 @@ export const qLzInterpretation: ChoiceQuestion = {
   concept: "lazarsfeld-pattern",
   format: "Identify Lazarsfeld pattern",
   prompt:
-    "X = education, Y = political participation, Z = political interest (proposed mechanism: education → interest → participation). Within each level of interest, the education–participation relationship nearly disappears. Which pattern is this?",
+    "X = education, Y = political participation, Z = political interest (proposed mechanism: education → interest → participation). Within each level of interest, the education-participation relationship nearly disappears. Which pattern is this?",
   options: PATTERNS({
     rep: "Replication requires the relationship to stay the same. Here it nearly disappears.",
     spec: "Specification requires the relationship to differ between subgroups. Here it weakens in all of them.",
@@ -440,12 +440,12 @@ export const LAZARSFELD_SEQUENCE: OrderQuestion = {
     {
       id: "2d",
       label: "Prepare and analyse the two-dimensional crosstab.",
-      why: "The zero-order X–Y relationship is the baseline. Every Lazarsfeld pattern is defined relative to it.",
+      why: "The zero-order X-Y relationship is the baseline. Every Lazarsfeld pattern is defined relative to it.",
     },
     {
       id: "3d",
       label: "Analyse the three-dimensional crosstab: inspect the partial tables and compare them with the zero-order relationship.",
-      why: "Now hold Z constant. Each partial table shows the X–Y relationship within one category of Z.",
+      why: "Now hold Z constant. Each partial table shows the X-Y relationship within one category of Z.",
     },
     {
       id: "sum",
@@ -465,7 +465,7 @@ export const qCorrOutput: ChoiceQuestion = {
   id: "k-output",
   concept: "correlation",
   format: "Interpret SPSS output",
-  prompt: "Daily hours of TV viewing and trust in other people (0–10). How do you read this output?",
+  prompt: "Daily hours of TV viewing and trust in other people (0-10). How do you read this output?",
   context: (
     <SpssOutput
       title="Correlations"
@@ -482,7 +482,7 @@ export const qCorrOutput: ChoiceQuestion = {
     {
       id: "weakneg",
       label: "Weak negative association, not significant.",
-      why: "Sig. < .001 is well below .05, so the association is statistically significant; under this course's convention, |r| = .42 is strong.",
+      why: "Sig. < .001 is well below .05, so the association is statistically significant, under this course's convention, |r| = .42 is strong.",
     },
     {
       id: "cause",
@@ -516,7 +516,7 @@ export const qCorrU: ChoiceQuestion = {
     {
       id: "weak",
       label: "There is a weak positive relationship.",
-      why: "With r = .03 the linear association is practically zero; the shape of the cloud, not r, is the important information here.",
+      why: "With r = .03 the linear association is practically zero, the shape of the cloud, not r, is the important information here.",
     },
   ],
   correct: "nonlin",
@@ -528,7 +528,7 @@ export const qPearsonSpearmanOrd: ChoiceQuestion = {
   id: "k-spearman",
   concept: "pearson-spearman",
   format: "Choose method",
-  prompt: "Political interest (1–4, ordered categories) and level of education (6 ordered categories). Which correlation?",
+  prompt: "Political interest (1-4, ordered categories) and level of education (6 ordered categories). Which correlation?",
   options: [
     {
       id: "pearson",
@@ -546,7 +546,7 @@ export const qPearsonScale: ChoiceQuestion = {
   id: "k-pearson",
   concept: "pearson-spearman",
   format: "Choose method",
-  prompt: "Weekly working hours and monthly net income, both scale; the scatterplot looks roughly linear. Which correlation?",
+  prompt: "Weekly working hours and monthly net income, both scale, the scatterplot looks roughly linear. Which correlation?",
   options: [
     { id: "pearson", label: "Pearson" },
     {
@@ -575,7 +575,7 @@ export const qCorrCause: ChoiceQuestion = {
   ],
   correct: "no",
   explanation:
-    "We can say education and income are positively associated (strong under this course's convention, statistically significant). Causal claims need a design that supports them; correlation alone does not.",
+    "We can say education and income are positively associated (strong under this course's convention, statistically significant). Causal claims need a design that supports them, correlation alone does not.",
 };
 
 /* ---------------- t-tests ---------------- */
@@ -585,9 +585,9 @@ export const qTPaired: ChoiceQuestion = {
   id: "t-paired",
   concept: "t-test-choice",
   format: "Choose t-test",
-  prompt: "Each respondent rates both the education system and the healthcare system on a 0–10 scale. Do the ratings differ?",
+  prompt: "Each respondent rates both the education system and the healthcare system on a 0-10 scale. Do the ratings differ?",
   options: TTESTS({
-    one: "There is no fixed reference value here; we compare two ratings with each other.",
+    one: "There is no fixed reference value here, we compare two ratings with each other.",
     ind: "You chose an independent-samples t-test, but the two values come from the same respondents.",
   }),
   correct: "paired",
@@ -603,7 +603,7 @@ export const qTOne: ChoiceQuestion = {
   prompt: "Is the average interview completion time equal to 60 minutes?",
   options: TTESTS({
     ind: "There is only one group of interviews. The comparison is with a fixed value (60), not with another group.",
-    paired: "There are not two measurements per interview; there is one variable compared with a fixed value.",
+    paired: "There are not two measurements per interview, there is one variable compared with a fixed value.",
   }),
   correct: "one",
   explanation: "One sample mean compared with a known or theoretical value (60 minutes): one-sample t-test.",
@@ -614,10 +614,10 @@ export const qTInd: ChoiceQuestion = {
   id: "t-ind",
   concept: "t-test-choice",
   format: "Choose t-test",
-  prompt: "Do politically interested and politically uninterested respondents differ in happiness (0–10)?",
+  prompt: "Do politically interested and politically uninterested respondents differ in happiness (0-10)?",
   options: TTESTS({
-    one: "We are not comparing with a fixed number; we compare two groups' means.",
-    paired: "Each respondent belongs to only one group; the two groups contain different people.",
+    one: "We are not comparing with a fixed number, we compare two groups' means.",
+    paired: "Each respondent belongs to only one group, the two groups contain different people.",
   }),
   correct: "ind",
   explanation:
@@ -660,7 +660,7 @@ export const qTOutput: ChoiceQuestion = {
     />
   ),
   options: [
-    { id: "sig", label: "Interested respondents are on average 0.31 points happier; the difference is statistically significant (p = .033)." },
+    { id: "sig", label: "Interested respondents are on average 0.31 points happier, the difference is statistically significant (p = .033)." },
     {
       id: "cause",
       label: "Political interest makes people 0.31 points happier.",
@@ -674,7 +674,7 @@ export const qTOutput: ChoiceQuestion = {
   ],
   correct: "sig",
   explanation:
-    "Levene's p = .41 ≥ .05, so read the ‘Equal variances assumed’ row: t(1198) = 2.14, p = .033, mean difference 0.31 on a 0–10 scale. Significant, but a small difference substantively.",
+    "Levene's p = .41 ≥ .05, so read the ‘Equal variances assumed’ row: t(1198) = 2.14, p = .033, mean difference 0.31 on a 0-10 scale. Significant, but a small difference substantively.",
 };
 
 export const qEffectSize: ChoiceQuestion = {
@@ -697,7 +697,7 @@ export const qEffectSize: ChoiceQuestion = {
     },
   ],
   correct: "tiny",
-  explanation: "Significant does not mean large. With a huge N, even d = 0.08 is significant; relative to the spread of scores it is negligible.",
+  explanation: "Significant does not mean large. With a huge N, even d = 0.08 is significant, relative to the spread of scores it is negligible.",
 };
 
 /* ---------------- ANOVA ---------------- */
@@ -719,7 +719,7 @@ export const qAnovaGrandMean: ChoiceQuestion = {
     {
       id: "median",
       label: "The grand mean is the median of the group means.",
-      why: "The grand mean is an ordinary mean of every observation; medians play no part in the ANOVA decomposition.",
+      why: "The grand mean is an ordinary mean of every observation, medians play no part in the ANOVA decomposition.",
     },
   ],
   correct: "weighted",
@@ -790,7 +790,7 @@ export const qAnovaLargeN: ChoiceQuestion = {
     {
       id: "strong",
       label: "A strong association, because p is very small.",
-      why: "You confused significance with strength. p depends on sample size; r = .03 is a negligible linear association.",
+      why: "You confused significance with strength. p depends on sample size, r = .03 is a negligible linear association.",
     },
     { id: "tiny", label: "A statistically significant but negligible association." },
     {
@@ -810,10 +810,10 @@ export const qAnovaPaired: ChoiceQuestion = {
   concept: "t-test-choice",
   format: "Choose method",
   prompt:
-    "The same respondents rate how much cars and how much industry contribute to air pollution (0–10). Which method compares the two ratings?",
+    "The same respondents rate how much cars and how much industry contribute to air pollution (0-10). Which method compares the two ratings?",
   options: [
     ...TTESTS({
-      one: "There is no fixed reference value; the two ratings are compared with each other.",
+      one: "There is no fixed reference value, the two ratings are compared with each other.",
       ind: "The two ratings come from the same respondents, so they are not two independent groups.",
     }),
     {
@@ -833,7 +833,7 @@ export const qAnovaTwoWay: ChoiceQuestion = {
   concept: "anova",
   format: "Choose method",
   prompt:
-    "Life satisfaction (0–10) is compared by education (3 levels) and by gender. What can a two-way ANOVA answer that a one-way ANOVA by education cannot?",
+    "Life satisfaction (0-10) is compared by education (3 levels) and by gender. What can a two-way ANOVA answer that a one-way ANOVA by education cannot?",
   options: [
     { id: "interaction", label: "Whether the education differences depend on gender (an interaction)." },
     {
@@ -865,7 +865,7 @@ export const qVarSameMean: ChoiceQuestion = {
   concept: "variance",
   format: "Interpret a summary",
   prompt:
-    "Two seminar groups both have a mean of 5.0 and a median of 5 on a 0–10 trust scale. What can you conclude about how similar the two groups' answers are?",
+    "Two seminar groups both have a mean of 5.0 and a median of 5 on a 0-10 trust scale. What can you conclude about how similar the two groups' answers are?",
   options: [
     {
       id: "nothing",
@@ -884,7 +884,7 @@ export const qVarSameMean: ChoiceQuestion = {
     {
       id: "consensus",
       label: "Most respondents in both groups answered 5.",
-      why: "The median says half answered 5 or less and half 5 or more; it does not say how many answered exactly 5.",
+      why: "The median says half answered 5 or less and half 5 or more, it does not say how many answered exactly 5.",
     },
   ],
   correct: "nothing",
@@ -914,7 +914,7 @@ export const qVarOutlier: ChoiceQuestion = {
     {
       id: "variance",
       label: "The variance",
-      why: "The variance is the average squared deviation; squaring makes one extreme value count enormously.",
+      why: "The variance is the average squared deviation, squaring makes one extreme value count enormously.",
     },
   ],
   correct: "median",
@@ -948,7 +948,7 @@ export const qVarWhySquare: ChoiceQuestion = {
   ],
   correct: "zero",
   explanation:
-    "The mean is the point where deviations balance, so they sum to zero. Squaring makes every deviation positive (and weights large ones more); dividing the sum of squares by n − 1 gives the variance.",
+    "The mean is the point where deviations balance, so they sum to zero. Squaring makes every deviation positive (and weights large ones more), dividing the sum of squares by n − 1 gives the variance.",
 };
 
 export const qVarSdUnit: ChoiceQuestion = {
@@ -977,7 +977,7 @@ export const qVarSdUnit: ChoiceQuestion = {
   ],
   correct: "five",
   explanation:
-    "Variance = area of the average square (books²); SD = √variance = its side, in the variable's own unit. That is why the SD is the one we report next to the mean.",
+    "Variance = area of the average square (books²), SD = √variance = its side, in the variable's own unit. That is why the SD is the one we report next to the mean.",
 };
 
 export const qVarResidual: ChoiceQuestion = {
@@ -995,7 +995,7 @@ export const qVarResidual: ChoiceQuestion = {
     },
     {
       id: "share",
-      label: "75% of the variation in knowledge scores (sum of squares) is associated with news hours in this sample (r² = .75); 100 is the residual, unexplained part.",
+      label: "75% of the variation in knowledge scores (sum of squares) is associated with news hours in this sample (r² = .75), 100 is the residual, unexplained part.",
     },
     {
       id: "points",
@@ -1062,7 +1062,7 @@ export const qVarHetero: ChoiceQuestion = {
     {
       id: "negative",
       label: "The correlation between X and Y is negative.",
-      why: "Residuals always centre on zero; their funnel shape says nothing about the direction of the relationship.",
+      why: "Residuals always centre on zero, their funnel shape says nothing about the direction of the relationship.",
     },
     {
       id: "hetero",
@@ -1213,7 +1213,7 @@ export const qIdxWhichDrop: ChoiceQuestion = {
     {
       id: "none",
       label: "None: .66 is acceptable",
-      why: "By the usual rule of thumb .66 is only questionable; .70 is the lower limit of acceptable.",
+      why: "By the usual rule of thumb .66 is only questionable, .70 is the lower limit of acceptable.",
     },
   ],
   correct: "C",
@@ -1237,7 +1237,7 @@ export const qIdxHighAlpha: ChoiceQuestion = {
     {
       id: "error",
       label: "It must be a calculation error, alpha cannot be that high",
-      why: "Alpha can be anywhere up to 1 (and even below 0). .96 is possible; it is just a reason to look at the items.",
+      why: "Alpha can be anywhere up to 1 (and even below 0). .96 is possible, it is just a reason to look at the items.",
     },
   ],
   correct: "check",
@@ -1250,12 +1250,12 @@ export const qIdxSameScore: ChoiceQuestion = {
   id: "i-same-score",
   concept: "index",
   format: "Interpret index",
-  prompt: "Respondent A answers 3, 3, 3, 3 on four items; respondent B answers 1, 5, 1, 5. Both get the index score 3.00. What follows?",
+  prompt: "Respondent A answers 3, 3, 3, 3 on four items, respondent B answers 1, 5, 1, 5. Both get the index score 3.00. What follows?",
   options: [
     {
       id: "same",
       label: "Their attitudes are identical",
-      why: "Only their average is identical. A is consistently in the middle; B agrees strongly with half the items and rejects the others.",
+      why: "Only their average is identical. A is consistently in the middle, B agrees strongly with half the items and rejects the others.",
     },
     { id: "lost", label: "The index has lost information: different answer patterns are summarised by the same number" },
     {
@@ -1275,7 +1275,7 @@ export const qIdxRelative: ChoiceQuestion = {
   concept: "index",
   format: "Categorise",
   prompt:
-    "A 1–5 trust index has a sample mean of 3.9. Respondent K scores 3.3. Absolute limits are 1–2.49 / 2.50–3.50 / 3.51–5; relative limits are mean ± 0.5. Where does K go?",
+    "A 1-5 trust index has a sample mean of 3.9. Respondent K scores 3.3. Absolute limits are 1-2.49 / 2.50-3.50 / 3.51-5, relative limits are mean ± 0.5. Where does K go?",
   options: [
     {
       id: "both-mid",
@@ -1286,7 +1286,7 @@ export const qIdxRelative: ChoiceQuestion = {
     {
       id: "both-low",
       label: "Lowest category in both versions",
-      why: "On the absolute scale 3.3 lies in 2.50–3.50, the band around the neutral answer 3: that is the middle category.",
+      why: "On the absolute scale 3.3 lies in 2.50-3.50, the band around the neutral answer 3: that is the middle category.",
     },
   ],
   correct: "mixed-below",
@@ -1304,12 +1304,12 @@ export const INDEX_PIPELINE: OrderQuestion = {
     {
       id: "freq",
       label: "Run Frequencies on the items and set codes such as ‘don't know’ as missing.",
-      why: "Codes like 8 or 9 are not answers on a 1–5 scale. Left in, they would distort every variance and correlation that follows.",
+      why: "Codes like 8 or 9 are not answers on a 1-5 scale. Left in, they would distort every variance and correlation that follows.",
     },
     {
       id: "rev",
       label: "Reverse-score the items worded in the opposite direction (Recode into Different Variables).",
-      why: "Alpha only makes sense once all items point the same way; otherwise opposite items cancel each other out.",
+      why: "Alpha only makes sense once all items point the same way, otherwise opposite items cancel each other out.",
     },
     {
       id: "alpha",

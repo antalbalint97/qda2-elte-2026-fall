@@ -156,15 +156,15 @@ export default function SurveyDesignStudio(props: LabProps) {
     { label: t.frameBias, value: fmt(pl.frameMean - pop.truth, 2), tone: Math.abs(pl.frameMean - pop.truth) > 0.05 ? "attention" : "muted" },
     { label: t.realisedN, value: String(dr.sample.length) },
     { label: t.sumPi, value: fmt(pl.sumPi, 2), note: P.stages === 2 ? "E[n]" : "= n" },
-    { label: t.estimate, value: an.est === null ? "—" : fmt(an.est, 2), tone: "model" },
+    { label: t.estimate, value: an.est === null ? "-" : fmt(an.est, 2), tone: "model" },
     { label: t.truth, value: fmt(pop.truth, 2), tone: "data" },
-    { label: t.seSample, value: an.se === null ? "—" : fmt(an.se, 3), tone: "residual" },
+    { label: t.seSample, value: an.se === null ? "-" : fmt(an.se, 3), tone: "residual" },
     ex !== null ? { label: t.seExact, value: fmt(ex, 3), tone: "explained" } : { label: t.seSim.replace("{r}", String(sim.reps)), value: fmt(sim.se, 3), tone: "explained" },
-    { label: t.seSrs, value: seSrs === null ? "—" : fmt(seSrs, 3) },
-    { label: t.deff, value: deff === null ? "—" : fmt(deff, 2) },
-    { label: t.simBias, value: sim.mean === null ? "—" : fmt(sim.mean - pop.truth, 2), note: `${sim.reps}×` },
+    { label: t.seSrs, value: seSrs === null ? "-" : fmt(seSrs, 3) },
+    { label: t.deff, value: deff === null ? "-" : fmt(deff, 2) },
+    { label: t.simBias, value: sim.mean === null ? "-" : fmt(sim.mean - pop.truth, 2), note: `${sim.reps}×` },
   ];
-  const live = t.live.replace("{n}", String(dr.sample.length)).replace("{e}", an.est === null ? "—" : fmt(an.est, 2)).replace("{se}", an.se === null ? "—" : fmt(an.se, 3));
+  const live = t.live.replace("{n}", String(dr.sample.length)).replace("{e}", an.est === null ? "-" : fmt(an.est, 2)).replace("{se}", an.se === null ? "-" : fmt(an.se, 3));
 
   const demos: TeachDemo[] = [
     { title: lang === "hu" ? "Lefedettségi hiba" : "Coverage error", note: t.insight["1-1"], apply: () => setMany({ strata: 1, stages: 1, pps: false, n: 160, coverage: [1, 1, 0.3] }) },
@@ -175,10 +175,10 @@ export default function SurveyDesignStudio(props: LabProps) {
 
   const piRange = (h: number) => {
     const vals = pl.groups.flatMap((gg) => gg.units).filter((u) => u.h === h).map((u) => pl.pik.get(u.id) as number);
-    if (!vals.length) return "—";
+    if (!vals.length) return "-";
     const lo = Math.min(...vals);
     const hi = Math.max(...vals);
-    return hi - lo < 1e-9 ? fmt(lo, 4) : `${fmt(lo, 4)}–${fmt(hi, 4)}`;
+    return hi - lo < 1e-9 ? fmt(lo, 4) : `${fmt(lo, 4)}-${fmt(hi, 4)}`;
   };
 
   const aside = (
@@ -260,7 +260,7 @@ export default function SurveyDesignStudio(props: LabProps) {
           <AccessibleVisualization
             interactive
             viewBox="0 0 760 340"
-            summary={`${t.map}. ${[0, 1, 2].map((h) => `${typeName(h)}: N = ${pl.frame[h].Npop}, ${t.Nh} = ${pl.frame[h].N}`).join("; ")}. ${t.realisedN}: ${dr.sample.length}.`}
+            summary={`${t.map}. ${[0, 1, 2].map((h) => `${typeName(h)}: N = ${pl.frame[h].Npop}, ${t.Nh} = ${pl.frame[h].N}`).join(", ")}. ${t.realisedN}: ${dr.sample.length}.`}
             table={{
               caption: t.map,
               columns: [t.psu, t.stratum, "M", "M (frame)", P.stages === 2 ? "π_PSU" : t.pi, t.realisedN],
@@ -398,7 +398,7 @@ export default function SurveyDesignStudio(props: LabProps) {
                     ))}
                   </ol>
                   <p className="mt-2 font-mono text-ink">
-                    π_k = {piK === null ? "—" : fmt(piK, 4)} · w_k = 1/π_k = {piK ? fmt(1 / piK, 2) : "—"}
+                    π_k = {piK === null ? "-" : fmt(piK, 4)} · w_k = 1/π_k = {piK ? fmt(1 / piK, 2) : "-"}
                   </p>
                 </>
               ) : (
@@ -438,7 +438,7 @@ export default function SurveyDesignStudio(props: LabProps) {
                     </td>
                   )}
                   <td className="py-1 text-right">{piRange(h)}</td>
-                  <td className="py-1 text-right">{an.domains[h].est === null ? "—" : `${fmt(an.domains[h].est as number, 1)} ± ${an.domains[h].se === null ? "—" : fmt(an.domains[h].se as number, 2)}`}</td>
+                  <td className="py-1 text-right">{an.domains[h].est === null ? "-" : `${fmt(an.domains[h].est as number, 1)} ± ${an.domains[h].se === null ? "-" : fmt(an.domains[h].se as number, 2)}`}</td>
                 </tr>
               ))}
               <tr className="border-t-2 border-line font-semibold">
@@ -453,7 +453,7 @@ export default function SurveyDesignStudio(props: LabProps) {
                   </td>
                 )}
                 <td className="py-1 text-right">Σ = {fmt(pl.sumPi, 1)}</td>
-                <td className="py-1 text-right">{an.est === null ? "—" : `${fmt(an.est, 1)} ± ${an.se === null ? "—" : fmt(an.se, 2)}`}</td>
+                <td className="py-1 text-right">{an.est === null ? "-" : `${fmt(an.est, 1)} ± ${an.se === null ? "-" : fmt(an.se, 2)}`}</td>
               </tr>
             </tbody>
           </table>

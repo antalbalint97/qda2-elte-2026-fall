@@ -49,7 +49,7 @@ export const median = (xs: readonly number[]): number | null => quantile(xs, 0.5
 
 export interface Skewness {
   g1: number;
-  /** Adjusted Fisher–Pearson coefficient reported by SPSS and Excel. */
+  /** Adjusted Fisher-Pearson coefficient reported by SPSS and Excel. */
   G1: number;
   method: string;
 }
@@ -61,7 +61,7 @@ export function skewness(xs: readonly number[]): Skewness | null {
   if (m2 === 0) return null;
   const m3 = sum(xs.map((x) => (x - m) ** 3)) / n;
   const g1 = m3 / m2 ** 1.5;
-  return { g1, G1: (g1 * Math.sqrt(n * (n - 1))) / (n - 2), method: "g1 = m3/m2^1.5; G1 adjusted (SPSS/Excel)" };
+  return { g1, G1: (g1 * Math.sqrt(n * (n - 1))) / (n - 2), method: "g1 = m3/m2^1.5, G1 adjusted (SPSS/Excel)" };
 }
 
 /** Excess kurtosis g2 = m4/m2² − 3 (biased, as scipy.stats.kurtosis default). */
@@ -118,7 +118,7 @@ export interface HistogramBin {
   count: number;
   density: number;
 }
-/** Equal-width histogram; without `bins` the Freedman–Diaconis width is used (Sturges when IQR = 0). */
+/** Equal-width histogram; without `bins` the Freedman-Diaconis width is used (Sturges when IQR = 0). */
 export function histogram(xs: readonly number[], bins?: number, lo?: number, hi?: number): { bins: HistogramBin[]; width: number } {
   const n = xs.length;
   if (!n) return { bins: [], width: 0 };
