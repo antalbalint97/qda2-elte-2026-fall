@@ -20,34 +20,48 @@ function Section({ id, title, children }: { id: string; title: string; children:
   );
 }
 
-function Table({ head, rows }: { head: string[]; rows: string[][] }) {
+function Table({ head, rows, caption, note }: { head: string[]; rows: string[][]; caption?: string; note?: string }) {
   return (
-    <div className="overflow-x-auto rounded-xl border border-line">
-      <table className="w-full text-left text-sm">
-        <thead className="bg-surface-2 text-ink">
-          <tr>
-            {head.map((h) => (
-              <th key={h} className="px-3 py-2 font-semibold">
-                {h}
-              </th>
-            ))}
-          </tr>
-        </thead>
-        <tbody className="divide-y divide-line">
-          {rows.map((r, i) => (
-            <tr key={i}>
-              {r.map((c, j) => (
-                <td key={j} className="px-3 py-2 align-top">
-                  {c}
-                </td>
+    <figure className="space-y-2">
+      {caption && <figcaption className="text-sm font-semibold text-ink">{caption}</figcaption>}
+      <div className="overflow-x-auto rounded-xl border border-line">
+        <table className="w-full text-left text-sm">
+          <thead className="bg-surface-2 text-ink">
+            <tr>
+              {head.map((h, i) => (
+                <th key={i} className="px-3 py-2 font-semibold">
+                  {h}
+                </th>
               ))}
             </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
+          </thead>
+          <tbody className="divide-y divide-line">
+            {rows.map((r, i) =>
+              r[0].startsWith("§") ? (
+                <tr key={i} className="bg-surface">
+                  <td colSpan={head.length} className="px-3 py-2 font-semibold text-ink">
+                    {r[0].slice(1)}
+                  </td>
+                </tr>
+              ) : (
+                <tr key={i}>
+                  {r.map((c, j) => (
+                    <td key={j} className={j === 0 ? "px-3 py-2 align-top" : "px-3 py-2 align-top tabular-nums"}>
+                      {c}
+                    </td>
+                  ))}
+                </tr>
+              ),
+            )}
+          </tbody>
+        </table>
+      </div>
+      {note && <p className="text-xs italic text-faint">{note}</p>}
+    </figure>
   );
 }
+
+const SOURCE = "Source: ESS Round X, Hungary, own calculation, weighted, N = …";
 
 const MAP: string[][] = [
   ["Introduction", "1. Introduction: topic and research questions"],
@@ -90,9 +104,9 @@ export default function Page() {
         </a>
       </div>
 
-      <Callout tone="key" title="Deadline" className="mt-8">
-        Submit three files on Canvas by <strong>Thursday, 17 December 2026</strong>: the paper (.docx, not PDF), the
-        commented SPSS syntax (.sps) and the matching output (.spv).
+      <Callout tone="key" title="What to submit" className="mt-8">
+        Submit three files on Canvas by the deadline: the paper (.docx, not PDF), the commented SPSS syntax (.sps) and
+        the matching output (.spv).
       </Callout>
 
       <div className="mt-12 space-y-12">
@@ -182,13 +196,67 @@ export default function Page() {
             Put your own tables in the paper, numbered and titled, and refer to each in the text. Never paste raw SPSS
             output. Every table needs a source line, e.g. <em>Source: ESS Round X, Hungary, own calculation, weighted, N = …</em>
           </p>
-          <ul className="list-disc space-y-1 pl-5">
-            <li><strong>Table 1.</strong> Variables used: ESS item, role, categories after recoding, valid N.</li>
-            <li><strong>Table 2.</strong> The principal component: communalities, loadings, explained variance.</li>
-            <li><strong>Table 3.</strong> Y by X, controlled for Z: percentages for all respondents and for each Z category, with χ² and Cramér’s V.</li>
-            <li><strong>Table 4.</strong> Mean component score by group: N, mean, SD, Levene, the overall test, η² and the significant pairwise differences.</li>
-          </ul>
-          <p>The downloadable version contains empty templates for all four tables.</p>
+          <p>Use these empty templates: replace each … with your own variables and numbers.</p>
+          <div className="space-y-8 pt-2">
+            <Table
+              caption="Table 1. Variables used in the analysis"
+              head={["Variable", "ESS item", "Role", "Categories after recoding", "Valid N"]}
+              rows={[
+                ["…", "…", "Dependent (crosstab)", "1 = …, 2 = …, 3 = …", "…"],
+                ["…", "…", "Independent", "…", "…"],
+                ["…", "…", "Control", "…", "…"],
+                ["Component score", "items …", "Dependent (ANOVA)", "continuous, mean 0, SD 1", "…"],
+              ]}
+              note={SOURCE}
+            />
+            <Table
+              caption="Table 2. The principal component"
+              head={["Item", "Communality", "Loading"]}
+              rows={[
+                ["…", "…", "…"],
+                ["…", "…", "…"],
+                ["…", "…", "…"],
+                ["Explained variance of PC1", "", "…%"],
+              ]}
+              note={SOURCE}
+            />
+            <Table
+              caption="Table 3. Y by X, controlled for Z (column percentages)"
+              head={["", "X = 1", "X = 2", "X = 3", "Total"]}
+              rows={[
+                ["§All respondents"],
+                ["Y = 1", "…%", "…%", "…%", "…%"],
+                ["Y = 2", "…%", "…%", "…%", "…%"],
+                ["Y = 3", "…%", "…%", "…%", "…%"],
+                ["χ² (df), p · Cramér’s V", "", "", "", "…"],
+                ["§Z = 1"],
+                ["Y = 1", "…%", "…%", "…%", "…%"],
+                ["Y = 2", "…%", "…%", "…%", "…%"],
+                ["Y = 3", "…%", "…%", "…%", "…%"],
+                ["χ² (df), p · Cramér’s V", "", "", "", "…"],
+                ["§Z = 2"],
+                ["Y = 1", "…%", "…%", "…%", "…%"],
+                ["Y = 2", "…%", "…%", "…%", "…%"],
+                ["Y = 3", "…%", "…%", "…%", "…%"],
+                ["χ² (df), p · Cramér’s V", "", "", "", "…"],
+              ]}
+              note={SOURCE}
+            />
+            <Table
+              caption="Table 4. Mean component score by group (one-way ANOVA)"
+              head={["Group", "N", "Mean", "SD"]}
+              rows={[
+                ["…", "…", "…", "…"],
+                ["…", "…", "…", "…"],
+                ["…", "…", "…", "…"],
+                ["Levene’s test", "", "", "p = …"],
+                ["Overall test (F or Welch)", "", "", "… (df), p = …"],
+                ["η²", "", "", "…"],
+                ["Significant pairwise differences (post hoc: …)", "", "", "…"],
+              ]}
+              note={SOURCE}
+            />
+          </div>
         </Section>
 
         <Section id="words" title="Writing a result in words">
