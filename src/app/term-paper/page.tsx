@@ -79,11 +79,7 @@ export default function Page() {
       <p className="mt-4 text-lg leading-relaxed text-muted">
         Your final term paper should read like a short empirical journal article. Our model is the paper we discussed in
         class: Fodor, É., Gregor, A., Koltai, J. and Kováts, E. (2021) ‘The impact of COVID-19 on the gender division of
-        childcare work in Hungary’, <em>European Societies</em>, 23(S1), S95–S110 (
-        <a href="https://doi.org/10.1080/14616696.2020.1817522" className="underline underline-offset-2 hover:text-ink">
-          doi:10.1080/14616696.2020.1817522
-        </a>
-        ).
+        childcare work in Hungary’, <em>European Societies</em>, 23(S1), S95–S110, doi:10.1080/14616696.2020.1817522.
       </p>
       <div className="mt-6 flex flex-wrap gap-3">
         <a href={PDF} download className="rounded-lg bg-accent px-4 py-2 text-sm font-semibold text-accent-ink hover:opacity-90">
