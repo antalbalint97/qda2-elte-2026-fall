@@ -83,6 +83,7 @@ export function isAppRoute(path: string | null): boolean {
 
 const PRIMARY = [
   { href: "/topics", label: "Topics" },
+  { href: "/term-paper", label: "Term paper" },
   { href: "/labs", label: "Labs" },
   { href: "/atlas", label: "Concept Atlas" },
   { href: "/r", label: "R" },
